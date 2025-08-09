@@ -6,6 +6,7 @@ import CheckoutPage from "../pages/CheckoutPage";
 import Products from "../pages/Products";
 import ThankYouPage from "../pages/ThankYouPage";
 import CartItem from "../components/cart/CartItem";
+import Checkout from "../components/Checkout-12/Checkout";
 
 
 const router = createBrowserRouter([
@@ -37,6 +38,10 @@ const router = createBrowserRouter([
                 path: '/cart',
                 element: <CartItem />
             },
+            {
+                path: '/test',
+                element: <Checkout />
+            }
         ]
     },
 ]);
