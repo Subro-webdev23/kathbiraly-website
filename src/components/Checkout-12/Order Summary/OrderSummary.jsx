@@ -1,11 +1,16 @@
+import { Delete } from 'lucide-react';
 import React from 'react';
+import { LuTrash2 } from 'react-icons/lu';
 
 const OrderSummary = ({ odi, paidThrough }) => {
     return (
         <div className="lg:w-4/12 border-3 rounded-xl border-gray-200 p-8">
             <div className="flex justify-between items-center mb-6">
                 <h2 className="text-2xl font-bold text-gray-800">Order Summary</h2>
-                <a href="#" className="text-blue-600 text-sm hover:underline">Track Order</a>
+                {
+                    odi || paidThrough ? <a href="#" className="text-blue-600 text-sm hover:underline">Track Order</a> : ''
+                }
+
             </div>
             <p className="text-gray-600 text-sm mb-2">{odi}</p>
             <p className="text-gray-600 text-sm mb-6">{paidThrough}</p>
@@ -19,6 +24,7 @@ const OrderSummary = ({ odi, paidThrough }) => {
                         <p className="text-gray-500 text-sm">৳ 450 x 1</p>
                     </div>
                     <p className="text-gray-800 font-semibold text-lg">৳ 450.00</p>
+                    {odi || paidThrough ? "" : <button className="text-red-500 cursor-pointer ml-4"><LuTrash2 /></button>}
                 </div>
                 <div className="flex items-center">
                     <img src="https://placehold.co/70x70/E0E0E0/333333?text=C" alt="Black Slim-Fit Chinos" className="w-16 h-16 rounded-md mr-4 object-cover" />
@@ -27,6 +33,7 @@ const OrderSummary = ({ odi, paidThrough }) => {
                         <p className="text-gray-500 text-sm">৳ 1100 x 2</p>
                     </div>
                     <p className="text-gray-800 font-semibold text-lg">৳ 2,200.00</p>
+                    {odi || paidThrough ? "" : <button className="text-red-500 cursor-pointer ml-4"><LuTrash2 /></button>}
                 </div>
                 <div className="flex items-center">
                     <img src="https://placehold.co/70x70/E0E0E0/333333?text=O" alt="TW Onion Oil" className="w-16 h-16 rounded-md mr-4 object-cover" />
@@ -35,6 +42,7 @@ const OrderSummary = ({ odi, paidThrough }) => {
                         <p className="text-gray-500 text-sm">৳ 2500 x 1</p>
                     </div>
                     <p className="text-gray-800 font-semibold text-lg">৳ 1,400</p>
+                    {odi || paidThrough ? "" : <button className="text-red-500 cursor-pointer ml-4"><LuTrash2 /></button>}
                 </div>
             </div>
 
