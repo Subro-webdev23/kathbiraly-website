@@ -17,7 +17,7 @@ const Women = () => {
                 </h2>
                 <Link
                     to={"/products?category=women"}
-                    className="bg-amber-500 px-5 py-2 rounded-md font-bold text-white"
+                    className="btn-secondary"
                 >
                     View All
                 </Link>

@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, ShoppingCart, Star } from 'lucide-react';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 const Discounted = () => {
     const products = [
@@ -49,51 +49,27 @@ const Discounted = () => {
         },
     ];
 
-    const [timeLeft, setTimeLeft] = useState({
-        hours: '00',
-        minutes: '00',
-        seconds: '00'
-    });
 
-    useEffect(() => {
-        // Simple countdown for demonstration (23 hours, 11 minutes, 1 second initially)
-        let totalSeconds = (23 * 3600) + (11 * 60) + 1;
 
-        const timer = setInterval(() => {
-            if (totalSeconds <= 0) {
-                clearInterval(timer);
-                return;
-            }
-
-            totalSeconds--;
-            const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
-            const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
-            const seconds = String(totalSeconds % 60).padStart(2, '0');
-
-            setTimeLeft({ hours, minutes, seconds });
-        }, 1000);
-
-        return () => clearInterval(timer);
-    }, []);
 
     return (
         <div className="  flex items-center justify-center py-20 ">
-            <div className="rounded-3xl bg-[#feeaeb] shadow-xl p-4 sm:p-6 lg:p-8 w-full border-2 border-transparent"
-                style={{ borderImage: 'linear-gradient(to right, #ff6b6b, #ffcb6b, #ff8c6b) 1' }}>
+            <div className="rounded-3xl bg-[#fe9a0008]  p-4 sm:p-6 lg:p-8 w-full border-2 border-transparent"
+                style={{ borderImage: 'linear-gradient(to right, #F2AC1E) 1' }}>
                 {/* Header Section */}
                 <div className="flex flex-col md:flex-row items-center justify-between mb-8 space-y-4 md:space-y-0">
                     <h2 className="text-xl sm:text-2xl font-bold text-gray-800 text-center md:text-left">
-                        Let's Grab <span className="text-red-600">Flat 35% Discount</span> on Selected Items
+                        Let's Grab <span className="text-[#fe9a00]">Flat 35% Discount</span> on Selected Items
                     </h2>
 
                     <div className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6">
-                        <div className="flex items-center space-x-2 text-lg font-semibold text-gray-700">
+                        {/* <div className="flex items-center space-x-2 text-lg font-semibold text-gray-700">
                             Ends in:
                             <span className="bg-red-500 text-white px-2 py-1 rounded-md text-sm sm:text-base">{timeLeft.hours}</span>:
                             <span className="bg-red-500 text-white px-2 py-1 rounded-md text-sm sm:text-base">{timeLeft.minutes}</span>:
                             <span className="bg-red-500 text-white px-2 py-1 rounded-md text-sm sm:text-base">{timeLeft.seconds}</span>
-                        </div>
-                        <button className="bg-red-500 text-white px-5 py-2 rounded-full font-semibold hover:bg-red-600 transition-colors shadow-lg text-sm sm:text-base">
+                        </div> */}
+                        <button className="btn-primary ">
                             View Full Collection
                         </button>
                         <div className="flex space-x-2">
@@ -110,9 +86,9 @@ const Discounted = () => {
                 {/* Product Cards Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     {products.map((product) => (
-                        <div key={product.id} className="bg-white rounded-2xl shadow-md overflow-hidden relative border-2 border-gray-200 hover:shadow-lg transition-shadow duration-300">
+                        <div key={product.id} className="bg-white group rounded-2xl shadow-md overflow-hidden relative border-2 border-gray-200 hover:shadow-lg transition-shadow duration-300">
                             {/* Discount Badge */}
-                            <div className="absolute top-3 left-3 bg-gradient-to-r from-pink-500 to-fuchsia-600 text-white text-xs font-bold px-3 py-1 rounded-full z-10">
+                            <div className="absolute top-3 left-3 bg-[#F05C21] text-white text-xs font-bold px-3 py-1 rounded-full z-10">
                                 -{product.discount}
                             </div>
 
@@ -120,7 +96,7 @@ const Discounted = () => {
                             <img
                                 src={product.image}
                                 alt={product.name}
-                                className="w-full h-48 object-cover rounded-t-xl"
+                                className="w-full h-48 object-cover group-hover:scale-110 transition duration-300 rounded-t-xl"
 
                             />
 
