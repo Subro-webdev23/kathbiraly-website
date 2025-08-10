@@ -10,6 +10,7 @@ import Checkout from "../components/Checkout-12/Checkout";
 import PaymentMethod from "../components/Checkout-12/Payment Method/PaymentMethod";
 import PaymentSuccess from "../components/Checkout-12/Payment Success/PaymentSuccess";
 import Discounted from "../components/Checkout-12/Discounted/Discounted";
+import ProductDetails from "../components/ProductDetails/ProductDetails";
 
 
 const router = createBrowserRouter([
@@ -52,6 +53,12 @@ const router = createBrowserRouter([
                 element: <Checkout>
                     <PaymentSuccess />
                     <Discounted />
+                </Checkout>
+            },
+            {
+                path: '/product-details',
+                element: <Checkout>
+                    <ProductDetails />
                 </Checkout>
             }
         ]
