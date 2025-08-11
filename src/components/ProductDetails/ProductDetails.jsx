@@ -6,6 +6,7 @@ import watch4 from './../../assets/watch4.png'
 import ProductImage from './Product Image/ProductImage';
 import ProductActions from './Product Actions/ProductActions';
 import ProductOverview from './Product Overview/ProductOverview';
+import SimilarProducts from './Similar Products/SimilarProducts';
 
 const ProductDetails = () => {
     const product = {
@@ -29,6 +30,17 @@ const ProductDetails = () => {
             outsideDhaka: "2-3 working days",
         },
         phoneNumber: "+880 1328 519 407",
+        brand: "Omega",
+        model: "ChronoMaster 3000",
+        skuNumber: "CM3000-2023",
+        mainColor: "Black",
+        warrantyDetails: "1 year manufacturer warranty 2 years service warranty",
+        weight: "65 grams",
+        materialType: "Lightweight Alloy (65 grams)",
+        dimensions: "125 x 68 x 50",
+        connectivity: "N/A",
+        waterResistance: "Up to 50 meters",
+        battery: "High-capacity battery designed for wristwatches, ensuring long-lasting performance and reliability."
     };
 
 
@@ -43,7 +55,8 @@ const ProductDetails = () => {
 
             </div>
             {/* Product Overview */}
-            <ProductOverview />
+            <ProductOverview product={product} />
+            <SimilarProducts />
         </div>
     );
 };

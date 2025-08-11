@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import ProductDescription from './ProductDescription';
 import ProductReviewRating from './ProductReviewRating';
 
-const ProductOverview = () => {
+const ProductOverview = ({ product }) => {
     const [activeTab, setActiveTab] = useState('description');
     return (
         <div className='my-10'>
@@ -35,7 +35,7 @@ const ProductOverview = () => {
             <div className="flex flex-col lg:flex-row gap-10">
                 {activeTab === 'description' && (
                     <div className="text-gray-700 leading-relaxed">
-                        <ProductDescription />
+                        <ProductDescription product={product} />
                     </div>
                 )}
                 {activeTab === 'reviews' &&
