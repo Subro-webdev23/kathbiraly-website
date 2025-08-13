@@ -3,7 +3,7 @@ import React from 'react';
 const CompanyInfoCard = ({ icon: Icon, text, desc }) => {
     return (
         <div className='border-2 text-center  border-gray-200 rounded-2xl p-6'>
-            <div className=''>
+            <div className='flex justify-center'>
                 <Icon className="h-16  w-16 stroke-1" />
             </div>
             <div className='mt-3'>
