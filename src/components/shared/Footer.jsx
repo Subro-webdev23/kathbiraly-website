@@ -178,16 +178,16 @@ const Footer = () => {
           <div className="flex items-center gap-4">
             {/* Payment icons: replace with real SVGs or images */}
             <div className="flex items-center gap-2">
-              <div className="w-8 h-5 bg-gradient-to-r from-[#eb001b] to-[#f79e1b] rounded-sm flex items-center justify-center text-[8px] font-bold text-white">
+              <div className="w-15 h-5 bg-gradient-to-r from-[#eb001b] to-[#f79e1b] rounded-sm flex items-center justify-center text-[8px] font-bold text-white">
                 MASTERCARD
               </div>
-              <div className="w-8 h-5 bg-[#1e76ff] rounded-sm flex items-center justify-center text-[8px] font-bold text-white">
+              <div className="w-14 h-5 bg-[#1e76ff] rounded-sm flex items-center justify-center text-[8px] font-bold text-white">
                 VISA
               </div>
-              <div className="w-8 h-5 bg-[#ec1c75] rounded-sm flex items-center justify-center text-[8px] font-bold text-white">
+              <div className="w-14 h-5 bg-[#ec1c75] rounded-sm flex items-center justify-center text-[8px] font-bold text-white">
                 bKash
               </div>
-              <div className="w-8 h-5 bg-[#ff4f00] rounded-sm flex items-center justify-center text-[8px] font-bold text-white">
+              <div className="w-14 h-5 bg-[#ff4f00] rounded-sm flex items-center justify-center text-[8px] font-bold text-white">
                 Nagad
               </div>
             </div>
