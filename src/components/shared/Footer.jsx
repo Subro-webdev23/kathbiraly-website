@@ -3,16 +3,16 @@ import { FaFacebookF, FaInstagram, FaYoutube } from "react-icons/fa";
 const Footer = () => {
   return (
     <footer className="bg-[#0f1f3c] text-[#f5f7fa]">
-      <div className="max-w-full px-6 md:px-12 lg:px-24 py-14">
+      <div className="max-w-7xl mx-auto px-6  py-14">
         <div className="flex flex-col md:flex-row gap-10 md:gap-20">
           {/* Left block: Logo + Info + Socials */}
           <div className="flex-1 min-w-[220px]">
             <div className="flex items-center gap-2 mb-3">
               {/* Replace with actual logo */}
-              <div className="w-24 h-24">
-                <img  src="/logo.png" alt="" />
+              <div className="w-56 h-24 object-cover">
+                <img src="/Kathbiralylogo1.png" alt="" />
               </div>
-             
+
             </div>
             <p className="text-sm mb-4">
               Kathbiraly is a fastest growing ecommerce site in Bangladesh
@@ -65,7 +65,7 @@ const Footer = () => {
               <ul className="space-y-2 text-sm">
                 <li>
                   <a
-                    href="#"
+                    href="/about-us"
                     className="hover:underline hover:text-white transition"
                   >
                     About Us
@@ -73,26 +73,26 @@ const Footer = () => {
                 </li>
                 <li>
                   <a
-                    href="#"
+                    href="/contact-us"
                     className="hover:underline hover:text-white transition"
                   >
-                    Our Customer
+                    Contact Us
                   </a>
                 </li>
                 <li>
                   <a
-                    href="#"
+                    href="/return-refund"
                     className="hover:underline hover:text-white transition"
                   >
-                    Vouchers
+                    Return & Refund
                   </a>
                 </li>
                 <li>
                   <a
-                    href="#"
+                    href="/privacy-policy"
                     className="hover:underline hover:text-white transition"
                   >
-                    Get Discounts
+                    Privacy Policy
                   </a>
                 </li>
                 <li>

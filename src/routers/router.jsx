@@ -11,6 +11,11 @@ import PaymentMethod from "../components/Checkout-12/Payment Method/PaymentMetho
 import PaymentSuccess from "../components/Checkout-12/Payment Success/PaymentSuccess";
 import Discounted from "../components/Checkout-12/Discounted/Discounted";
 import ProductDetails from "../components/ProductDetails/ProductDetails";
+import ShippingAddress from "../components/Checkout-12/ShippingAddress/ShippingAddress";
+import AboutUs from "../pages/AboutUs";
+import ReturnRefund from "../pages/ReturnRefund";
+import PrivacyPolicy from "../pages/PrivacyPolicy";
+import ContactUs from "../pages/ContactUs";
 
 
 const router = createBrowserRouter([
@@ -43,6 +48,12 @@ const router = createBrowserRouter([
                 element: <CartItem />
             },
             {
+                path: '/shipping',
+                element: <Checkout>
+                    <ShippingAddress />
+                </Checkout>
+            },
+            {
                 path: '/payment-method',
                 element: <Checkout >
                     <PaymentMethod />
@@ -56,10 +67,32 @@ const router = createBrowserRouter([
                 </Checkout>
             },
             {
+                path: '/product-details/:id',
+                element: <Checkout>
+                    <ProductDetails />
+                </Checkout>
+            },
+            {
                 path: '/product-details',
                 element: <Checkout>
                     <ProductDetails />
                 </Checkout>
+            },
+            {
+                path: '/about-us',
+                element: <AboutUs />
+            },
+            {
+                path: '/return-refund',
+                element: <ReturnRefund />
+            },
+            {
+                path: '/privacy-policy',
+                element: <PrivacyPolicy />
+            },
+            {
+                path: '/contact-us',
+                element: <ContactUs />
             }
         ]
     },

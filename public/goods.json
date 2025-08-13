@@ -1,0 +1,150 @@
+[
+    {
+        "id": 1,
+        "name": "Omega Wrist Watch | ChronoMaster 3000",
+        "discount": "35% Off",
+        "rating": 4.1,
+        "reviews": 332,
+        "currentPrice": "8,950",
+        "oldPrice": "14,800",
+        "inStock": 24,
+        "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+        "images": [
+            "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+            "https://i.ibb.co.com/zHRv3R0j/product-jpeg.jpg",
+            "https://i.ibb.co.com/1YNhHkkg/product-1000x1000.jpg",
+            "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "70 Tk",
+            "outsideDhaka": "130 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1-2 working days",
+            "outsideDhaka": "2-3 working days"
+        },
+        "phoneNumber": "+880 1328 519 407",
+        "brand": "Omega",
+        "model": "ChronoMaster 3000",
+        "skuNumber": "CM3000-2023",
+        "mainColor": "Black",
+        "warrantyDetails": "1 year manufacturer warranty 2 years service warranty",
+        "weight": "65 grams",
+        "materialType": "Lightweight Alloy (65 grams)",
+        "dimensions": "125 x 68 x 50",
+        "connectivity": "N/A",
+        "waterResistance": "Up to 50 meters",
+        "battery": "High-capacity battery designed for wristwatches, ensuring long-lasting performance and reliability."
+    },
+    {
+        "id": 2,
+        "name": "Samsung Galaxy Buds Pro | Wireless Earbuds",
+        "discount": "20% Off",
+        "rating": 4.6,
+        "reviews": 1487,
+        "currentPrice": "12,800",
+        "oldPrice": "16,000",
+        "inStock": 45,
+        "image": "https://i.ibb.co.com/20zBWHt2/516q8ox-G1-SL-AC-SL1500.webp",
+        "images": [
+            "https://i.ibb.co.com/20zBWHt2/516q8ox-G1-SL-AC-SL1500.webp",
+            "https://i.ibb.co.com/TqMCdYGv/61x-OJu-PQIj-L-AC-SL1500.webp",
+            "https://i.ibb.co.com/Y4f37JLC/51-Wa-O91z7-WL-AC-SL1500.webp",
+            "https://i.ibb.co.com/KzBBjRb7/719p0ey-Zi-SL-AC-SL1500.webp"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "50 Tk",
+            "outsideDhaka": "100 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1-2 working days",
+            "outsideDhaka": "2-4 working days"
+        },
+        "phoneNumber": "+880 1723 456 789",
+        "brand": "Samsung",
+        "model": "Galaxy Buds Pro",
+        "skuNumber": "GBP-2024",
+        "mainColor": "Phantom Black",
+        "warrantyDetails": "1 year official warranty",
+        "weight": "6.3 grams (per earbud)",
+        "materialType": "Premium Plastic with Matte Finish",
+        "dimensions": "19.5 x 20.5 x 20.8 mm",
+        "connectivity": "Bluetooth 5.0",
+        "waterResistance": "IPX7 (Waterproof up to 1 meter for 30 minutes)",
+        "battery": "Up to 8 hours playback + 20 hours with charging case"
+    },
+    {
+        "id": 3,
+        "name": "Apple MacBook Air M2 | 13-inch | Air M2",
+        "discount": "15% Off",
+        "rating": 4.8,
+        "reviews": 895,
+        "currentPrice": "142,000",
+        "oldPrice": "167,000",
+        "inStock": 15,
+        "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8",
+        "images": [
+            "https://images.unsplash.com/photo-1517336714731-489689fd1ca8",
+            "https://images.unsplash.com/photo-1527430253228-e93688616381",
+            "https://i.ibb.co.com/3m2Pfzzd/macbook-air-spacegray-custom-mac-bd-46186b07-82ad-4235-803b-b000e50a2d03-540x.webp",
+            "https://i.ibb.co.com/tpzXkdDx/macbook-air-m2-midnight-custom-mac-bd-b82010cb-9405-4654-a165-9576a249e4e0-540x.webp"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "150 Tk",
+            "outsideDhaka": "250 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1-2 working days",
+            "outsideDhaka": "2-5 working days"
+        },
+        "phoneNumber": "+880 1987 654 321",
+        "brand": "Apple",
+        "model": "MacBook Air M2 2023",
+        "skuNumber": "MBA-M2-13-2023",
+        "mainColor": "Midnight",
+        "warrantyDetails": "1 year Apple warranty",
+        "weight": "1.24 kg",
+        "materialType": "Recycled Aluminum",
+        "dimensions": "304.1 x 215 x 11.3 mm",
+        "connectivity": "Wi-Fi 6, Bluetooth 5.3",
+        "waterResistance": "Not water-resistant",
+        "battery": "Up to 18 hours of web browsing"
+    },
+    {
+        "id": 4,
+        "name": "Canon EOS R10 | Mirrorless Camera",
+        "discount": "10% Off",
+        "rating": 4.7,
+        "reviews": 642,
+        "currentPrice": "98,500",
+        "oldPrice": "110,000",
+        "inStock": 10,
+        "image": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f",
+        "images": [
+            "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f",
+            "https://i.ibb.co.com/PzMFg1js/canon-eos-r10-product-gallery-4-4c3e4de40d0041329dc2c3b50be964cb.webp",
+            "https://i.ibb.co.com/hRMVh9pY/canon-eos-r10-product-gallery-3-0a42cdc944a24aacbd6aa4d831cca42a.webp",
+            "https://i.ibb.co.com/Y7Hrg1nK/canon-eos-r10-product-gallery-1-c9051cbc2c6e433881adf22161b5b20f.webp"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "120 Tk",
+            "outsideDhaka": "200 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1-2 working days",
+            "outsideDhaka": "2-4 working days"
+        },
+        "phoneNumber": "+880 1755 123 456",
+        "brand": "Canon",
+        "model": "EOS R10",
+        "skuNumber": "EOS-R10-2023",
+        "mainColor": "Black",
+        "warrantyDetails": "2 years service warranty",
+        "weight": "429 grams",
+        "materialType": "Magnesium Alloy & Polycarbonate",
+        "dimensions": "122.5 x 87.8 x 83.4 mm",
+        "connectivity": "Wi-Fi, Bluetooth",
+        "waterResistance": "Weather-Sealed",
+        "battery": "LP-E17 Rechargeable Lithium-Ion Battery"
+    }
+]

@@ -7,9 +7,29 @@
 }
 
 .btn-primary {
-    @apply px-6 py-3 rounded-xl font-medium text-white shadow-lg bg-gradient-to-r from-[#F2AC1E] to-[#F05C21] hover:from-[#E19C1D] hover:to-[#DD4F1F] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#F2AC1E];
+    @apply px-6 py-3 rounded-sm font-medium text-white shadow-lg bg-gradient-to-r from-[#F2AC1E] to-[#F05C21] hover:from-[#E19C1D] hover:to-[#DD4F1F] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#F2AC1E];
 }
 
 .btn-secondary {
     @apply bg-amber-500 px-5 py-2 rounded-md font-medium text-white hover:bg-amber-600 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-500;
+}
+
+.font-pt {
+    font-family: "PT Sans", sans-serif;
+}
+
+.test {
+    @apply text-green-600;
+}
+
+.cardheading {
+    @apply text-[#424242] capitalize;
+}
+
+.label {
+    @apply block mb-1 text-[#343434];
+}
+
+.cardheading {
+    @apply text-[18px] font-[600] text-[#343434];
 }

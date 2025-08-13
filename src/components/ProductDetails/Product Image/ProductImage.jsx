@@ -2,22 +2,26 @@ import React, { useState } from 'react';
 
 
 const ProductImage = ({ product }) => {
-    const [mainImage, setMainImage] = useState(product.images[0]);
+    const [mainImage, setMainImage] = useState(product.image);
+    // console.log(product.images[0], 'dd');
+    console.log(mainImage);
+
+
     return (
         <div className="lg:w-1/2 flex flex-col items-center">
             <div className="relative w-full rounded-2xl overflow-hidden shadow-lg mb-4">
                 <img
-                    src={mainImage}
-                    alt={product.name}
+                    src={mainImage ? mainImage : product.image}
+                    alt={product?.name}
                     className="w-full h-auto object-cover rounded-2xl"
-                    onError={(e) => { e.target.onerror = null; e.target.src = `https://placehold.co/600x600/e0e0e0/333333?text=Image+Error`; }}
+
                 />
                 <div className="absolute top-4 left-4 bg-gradient-to-r from-red-500 to-red-700 text-white text-sm font-bold px-3 py-1 rounded-full">
-                    {product.discount}
+                    {product?.discount}
                 </div>
             </div>
             <div className="flex justify-center flex-wrap gap-2 w-full">
-                {product.images.map((img, index) => (
+                {product?.images?.map((img, index) => (
                     <img
                         key={index}
                         src={img}
@@ -28,7 +32,7 @@ const ProductImage = ({ product }) => {
                   transition-all duration-200
                 `}
                         onClick={() => setMainImage(img)}
-                        onError={(e) => { e.target.onerror = null; e.target.src = `https://placehold.co/100x100/e0e0e0/333333?text=Error`; }}
+
                     />
                 ))}
             </div>

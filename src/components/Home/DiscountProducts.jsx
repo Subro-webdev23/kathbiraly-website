@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import ProductCard from "../ProductCard/ProductCard";
 import { Link } from "react-router-dom";
+import Card from "../Checkout-12/Discounted/Card";
 
 
 
 const DiscountProducts = () => {
     const [products, setProducts] = useState([])
     useEffect(() => {
-        fetch('/discount.json')
+        fetch('/goods.json')
             .then((res) => res.json())
             .then((data) => setProducts(data))
     }, [])
@@ -21,7 +22,7 @@ const DiscountProducts = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4  gap-5 items-center justify-center place-items-center ">
 
                 {
-                    products.map(item => <ProductCard key={item.title} item={item} />)
+                    products.map(product => <Card key={product.id} product={product} />)
                 }
             </div>
         </div>

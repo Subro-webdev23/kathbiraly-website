@@ -115,7 +115,6 @@
     "category": "women",
     "discount": 20
   },
-
   {
     "_id": "650000000000000000000011",
     "title": "Product Name",
@@ -172,7 +171,6 @@
     "image": "https://i.ibb.co/yFFKGGbp/f8c244c0db7b2b4b846bcd21d4a71d224a114ab7.png",
     "category": "kids"
   },
-
   {
     "_id": "650000000000000000000016",
     "title": "Product Name",
@@ -229,7 +227,6 @@
     "image": "https://i.ibb.co/hFqVTSxg/024fe8de56f19929bf9ff802393e550ebbd7e847.jpg",
     "category": "kids"
   },
-
   {
     "_id": "650000000000000000000021",
     "title": "Product Name",
@@ -285,7 +282,6 @@
     "image": "https://i.ibb.co/dnkbXcg/a3969f615272e12a425c77a3427994b8dda6bc00.png",
     "category": "men"
   },
-
   {
     "_id": "650000000000000000000026",
     "title": "Product Name",

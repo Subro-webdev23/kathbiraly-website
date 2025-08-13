@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import sslCommerzLogo from './../../../assets/ssl.png';
 import OrderSummary from '../Order Summary/OrderSummary';
+import { useNavigate } from 'react-router-dom';
 
 const PaymentMethod = () => {
     const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('sslcommerz');
     const [agreedToTerms, setAgreedToTerms] = useState(false);
     const totalPrice = "4,080.00"; // Example price
+    const navigate = useNavigate();
 
     const handlePaymentMethodChange = (event) => {
         setSelectedPaymentMethod(event.target.value);
@@ -23,9 +25,10 @@ const PaymentMethod = () => {
     const handlePay = () => {
         if (agreedToTerms) {
             console.log(`Payment initiated with ${selectedPaymentMethod} for ৳${totalPrice}`);
+            navigate('/payment-success')
             // Add logic for payment processing
         } else {
-            console.log("Please agree to the Terms & conditions.");
+            alert("Please agree to the Terms & conditions.");
             // Show an error message to the user
         }
     };
@@ -140,7 +143,7 @@ const PaymentMethod = () => {
                                     Cancel
                                 </button>
                                 {/* The GlobalButton now inherently has the 'btn-primary' design */}
-                                <button onClick={handlePay} className="flex-1 btn-primary">
+                                <button onClick={handlePay} className="flex-1 cursor-pointer btn-primary">
                                     Pay ৳ {totalPrice}
                                 </button>
                             </div>

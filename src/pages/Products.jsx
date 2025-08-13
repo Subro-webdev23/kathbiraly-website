@@ -2,6 +2,7 @@
 import { useSearchParams } from "react-router-dom";
 import { useEffect, useState, useMemo } from "react";
 import ProductCard from "../components/ProductCard/ProductCard";
+import CompanyInfo from "../components/shared/CompanyInfo";
 
 
 const Products = () => {
@@ -32,7 +33,7 @@ const Products = () => {
     if (loading) return <div className="p-10">Loading...</div>;
 
     return (
-        <div className="bg-base-200">
+        <div className="bg-white">
             <div className="container mx-auto flex flex-col py-10 ">
                 <div className="flex flex-col items-center md:flex-row md:justify-between md:items-center mb-5">
                     <h2 className="text-xl lg:text-3xl mb-5 font-semibold">
@@ -53,6 +54,7 @@ const Products = () => {
                     </div>
                 )}
             </div>
+            <CompanyInfo />
         </div>
     );
 };

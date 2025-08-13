@@ -16,9 +16,9 @@ const Navbar = () => {
                             <input
                                 type="text"
                                 placeholder="Search Products..."
-                                className="input input-bordered w-full h-14 text-lg border-2  focus:border-amber-600 focus:outline-none rounded-l-md"
+                                className="input input-bordered w-full h-12 text-lg border-2  focus:border-amber-600 focus:outline-none rounded-l-md"
                             />
-                            <button className="btn h-14 px-6 bg-amber-500 hover:bg-amber-600 text-white rounded-r-md rounded-l-none text-lg">
+                            <button className="btn h-12 px-6 bg-amber-500 hover:bg-amber-600 text-white rounded-r-md rounded-l-none text-lg">
                                 <Search size={22} />
                             </button>
                         </div>

@@ -7,7 +7,7 @@ const NavLinks = () => {
             <div className="container mx-auto">
                 <ul className="flex flex-wrap gap-5 md:gap-20 xl:gap-36 justify-center">
                     <li>
-                        <Link className="flex gap-1 items-center text-lg">
+                        <Link to={'/products'} className="flex gap-1 items-center text-lg">
                             <ShoppingBasket size={30} />
                             Shop
                         </Link>

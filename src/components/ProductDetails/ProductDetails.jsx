@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import watch1 from './../../assets/watch1.png'
 import watch2 from './../../assets/watch2.png'
 import watch3 from './../../assets/watch3.png'
@@ -7,8 +7,13 @@ import ProductImage from './Product Image/ProductImage';
 import ProductActions from './Product Actions/ProductActions';
 import ProductOverview from './Product Overview/ProductOverview';
 import SimilarProducts from './Similar Products/SimilarProducts';
+import { useParams } from 'react-router-dom';
+import CompanyInfo from '../shared/CompanyInfo';
 
 const ProductDetails = () => {
+    const { id } = useParams();
+
+
     const product = {
         id: 1,
         name: "Omega Wrist Watch| ChronoMaster 3000",
@@ -42,21 +47,43 @@ const ProductDetails = () => {
         waterResistance: "Up to 50 meters",
         battery: "High-capacity battery designed for wristwatches, ensuring long-lasting performance and reliability."
     };
+    const [signleProduct, setSignleProduct] = useState({});
+
+    useEffect(() => {
+        if (id) {
+            fetch('/goods.json')
+                .then((res) => res.json())
+                .then((data) => {
+                    console.log(data, "data");
+
+                    const d = data.find(item => item.id === Number(id));
+                    setSignleProduct(d);
+                })
+        } else {
+            setSignleProduct(product);
+        }
+    }, [id]);
+    console.log(signleProduct);
+
+
+
+
 
 
     return (
         <div className=" max-w-7xl mx-auto bg-white ">
             <div className=" rounded-3xl w-full flex flex-col lg:flex-row gap-6 lg:gap-8">
                 {/* Left Section: Product Image Gallery */}
-                <ProductImage product={product} />
+                <ProductImage product={signleProduct} />
 
                 {/* Right Section: Product Details and Actions */}
-                <ProductActions product={product} />
+                <ProductActions product={signleProduct} />
 
             </div>
             {/* Product Overview */}
-            <ProductOverview product={product} />
+            <ProductOverview product={signleProduct} />
             <SimilarProducts />
+
         </div>
     );
 };

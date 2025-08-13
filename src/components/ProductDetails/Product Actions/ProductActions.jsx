@@ -1,8 +1,10 @@
 import { Heart, Minus, Phone, Plus, Share2, ShoppingCart, Star } from 'lucide-react';
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const ProductActions = ({ product }) => {
     const [quantity, setQuantity] = useState(1);
+    const navigate = useNavigate();
 
     const handleQuantityChange = (type) => {
         if (type === 'increment' && quantity < product.inStock) {
@@ -18,6 +20,7 @@ const ProductActions = ({ product }) => {
     };
 
     const handleBuyNow = () => {
+        navigate('/shipping')
         console.log(`Buying ${quantity} of ${product.name} now.`);
         // Buy now logic here
     };
@@ -116,7 +119,7 @@ const ProductActions = ({ product }) => {
                 >
                     <ShoppingCart size={20} className="mr-2" /> Add to Cart
                 </button>
-                <button onClick={handleBuyNow} className="flex-1 btn-primary">
+                <button onClick={handleBuyNow} className="flex-1 cursor-pointer btn-primary">
                     Buy Now
                 </button>
             </div>
@@ -125,13 +128,13 @@ const ProductActions = ({ product }) => {
             <div className="space-y-3 bg-orange-500/10 p-8 rounded-2xl text-gray-700 mb-8">
                 <p className="font-semibold">Delivery Charge:</p>
                 <ul className="list-disc list-inside ml-4 space-y-1">
-                    <li>Inside Dhaka: {product.deliveryCharge.insideDhaka}</li>
-                    <li>Outside Dhaka: {product.deliveryCharge.outsideDhaka}</li>
+                    <li>Inside Dhaka: {product?.deliveryCharge?.insideDhaka}</li>
+                    <li>Outside Dhaka: {product?.deliveryCharge?.outsideDhaka}</li>
                 </ul>
                 <p className="font-semibold mt-4">Delivery Timeline:</p>
                 <ul className="list-disc list-inside ml-4 space-y-1">
-                    <li>Inside Dhaka: {product.deliveryTimeline.insideDhaka}</li>
-                    <li>Outside Dhaka: {product.deliveryTimeline.outsideDhaka}</li>
+                    <li>Inside Dhaka: {product?.deliveryTimeline?.insideDhaka}</li>
+                    <li>Outside Dhaka: {product?.deliveryTimeline?.outsideDhaka}</li>
                 </ul>
                 {/* For Any Query */}
                 <div className="flex items-center text-gray-700">

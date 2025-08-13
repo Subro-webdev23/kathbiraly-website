@@ -6,7 +6,7 @@ const SimilarProducts = () => {
     const similarProducts = [
         {
             id: 101,
-            image: watch1,
+            image: "https://i.ibb.co.com/zHRv3R0j/product-jpeg.jpg",
             name: "Omega Wrist Watch",
             currentPrice: "8,960",
             oldPrice: "14,800",
@@ -14,14 +14,14 @@ const SimilarProducts = () => {
         },
         {
             id: 102,
-            image: watch1,
+            image: "https://i.ibb.co.com/TqMCdYGv/61x-OJu-PQIj-L-AC-SL1500.webp",
             name: "Haller Cricket Ball",
             currentPrice: "950",
             oldPrice: "1,050",
         },
         {
             id: 103,
-            image: watch1,
+            image: "https://images.unsplash.com/photo-1527430253228-e93688616381",
             name: "Wireless Headphones",
             currentPrice: "9,150",
             oldPrice: "11,000",
@@ -29,7 +29,7 @@ const SimilarProducts = () => {
         },
         {
             id: 104,
-            image: watch1,
+            image: "https://i.ibb.co.com/PzMFg1js/canon-eos-r10-product-gallery-4-4c3e4de40d0041329dc2c3b50be964cb.webp",
             name: "Andress Mesh Router",
             currentPrice: "3,550",
             oldPrice: "4,000",
