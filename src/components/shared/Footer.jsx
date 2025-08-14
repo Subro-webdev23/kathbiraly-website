@@ -66,7 +66,7 @@ const Footer = () => {
                 <li>
                   <a
                     href="/about-us"
-                    className="hover:underline hover:text-white transition"
+                    className="hover:underline hover:text-amber-500 transition"
                   >
                     About Us
                   </a>
@@ -74,7 +74,7 @@ const Footer = () => {
                 <li>
                   <a
                     href="/contact-us"
-                    className="hover:underline hover:text-white transition"
+                    className="hover:underline hover:text-amber-500 transition"
                   >
                     Contact Us
                   </a>
@@ -82,7 +82,7 @@ const Footer = () => {
                 <li>
                   <a
                     href="/return-refund"
-                    className="hover:underline hover:text-white transition"
+                    className="hover:underline hover:text-amber-500 transition"
                   >
                     Return & Refund
                   </a>
@@ -90,7 +90,7 @@ const Footer = () => {
                 <li>
                   <a
                     href="/privacy-policy"
-                    className="hover:underline hover:text-white transition"
+                    className="hover:underline hover:text-amber-500 transition"
                   >
                     Privacy Policy
                   </a>
@@ -98,7 +98,7 @@ const Footer = () => {
                 <li>
                   <a
                     href="#"
-                    className="text-amber-500 hover:underline"
+                    className="hover:text-amber-500 hover:underline"
                   >
                     License & Certification
                   </a>

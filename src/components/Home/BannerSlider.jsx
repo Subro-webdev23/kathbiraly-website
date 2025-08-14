@@ -8,7 +8,7 @@ import "swiper/css/autoplay";
 const slides = [
     {
         id: 1,
-        image: "https://i.ibb.co/chzDd4YD/e1579ef41a00dcf4df46b1c310443a28a9a762eb.png", 
+        image: "https://i.ibb.co/chzDd4YD/e1579ef41a00dcf4df46b1c310443a28a9a762eb.png",
         alt: "Sale is live now",
     },
     {
@@ -18,7 +18,7 @@ const slides = [
     },
     {
         id: 3,
-        image: "https://i.ibb.co/chzDd4YD/e1579ef41a00dcf4df46b1c310443a28a9a762eb.png", 
+        image: "https://i.ibb.co/chzDd4YD/e1579ef41a00dcf4df46b1c310443a28a9a762eb.png",
         alt: "Sale is live now",
     },
     {
@@ -26,12 +26,12 @@ const slides = [
         image: "https://i.ibb.co/397BGVK5/aaac6a92556644cf1f89d7ed074bafb9d01208ed.png",
         alt: "Buy More & Win",
     },
-    
+
 ];
 
 const BannerSlider = () => {
     return (
-        <div className="container mx-auto">
+        <div className="max-w-7xl mx-auto">
             <div className="relative w-full max-w-full overflow-hidden py-6 px-5 md:px-15">
                 <Swiper
                     modules={[Autoplay, Navigation]}

@@ -5,9 +5,12 @@ import { Link } from "react-router-dom";
 const Men = () => {
     const [products, setProducts] = useState([])
     useEffect(() => {
-        fetch('/men.json')
+        fetch('/goods.json')
             .then((res) => res.json())
-            .then((data) => setProducts(data))
+            .then((data) => {
+                const menProducts = data.filter(item => item.category === "Men");
+                setProducts(menProducts.slice(0, 4));
+            })
     }, [])
     return (
 
@@ -16,8 +19,8 @@ const Men = () => {
                 <h2 className="text-xl lg:text-3xl mb-5 font-semibold">Men Collection</h2>
                 <Link to={"/products?category=men"} className="btn-secondary">View All</Link>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4  gap-5 items-center justify-center place-items-center ">
-
+            {/* Corrected grid layout below */}
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
                 {
                     products.map(item => <ProductCard key={item.title} item={item} />)
                 }

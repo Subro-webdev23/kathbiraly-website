@@ -5,9 +5,12 @@ import { Link } from "react-router-dom";
 const Women = () => {
     const [products, setProducts] = useState([]);
     useEffect(() => {
-        fetch("/women.json")
+        fetch("/goods.json")
             .then((res) => res.json())
-            .then((data) => setProducts(data));
+            .then((data) => {
+                const womenProducts = data.filter(item => item.category === "Women");
+                setProducts(womenProducts.slice(0, 4));
+            });
     }, []);
     return (
         <div className="container mx-auto my-10 flex flex-col py-10">

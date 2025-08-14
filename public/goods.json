@@ -3,6 +3,7 @@
         "id": 1,
         "name": "Omega Wrist Watch | ChronoMaster 3000",
         "discount": "35% Off",
+        "category": "Men",
         "rating": 4.1,
         "reviews": 332,
         "currentPrice": "8,950",
@@ -40,6 +41,7 @@
         "id": 2,
         "name": "Samsung Galaxy Buds Pro | Wireless Earbuds",
         "discount": "20% Off",
+        "category": "Men",
         "rating": 4.6,
         "reviews": 1487,
         "currentPrice": "12,800",
@@ -77,6 +79,7 @@
         "id": 3,
         "name": "Apple MacBook Air M2 | 13-inch | Air M2",
         "discount": "15% Off",
+        "category": "Men",
         "rating": 4.8,
         "reviews": 895,
         "currentPrice": "142,000",
@@ -114,6 +117,7 @@
         "id": 4,
         "name": "Canon EOS R10 | Mirrorless Camera",
         "discount": "10% Off",
+        "category": "Men",
         "rating": 4.7,
         "reviews": 642,
         "currentPrice": "98,500",
@@ -146,5 +150,600 @@
         "connectivity": "Wi-Fi, Bluetooth",
         "waterResistance": "Weather-Sealed",
         "battery": "LP-E17 Rechargeable Lithium-Ion Battery"
+    },
+    {
+        "id": 5,
+        "name": "Women’s Leather Handbag | Classic Tote",
+        "category": "Women",
+        "discount": "25% Off",
+        "rating": 4.5,
+        "reviews": 521,
+        "currentPrice": "3,200",
+        "oldPrice": "4,300",
+        "inStock": 50,
+        "image": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f",
+        "images": [
+            "https://images.unsplash.com/photo-1582582494700-bbb50c114c3b",
+            "https://images.unsplash.com/photo-1581349480564-7e4cb9f1f3a0"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "60 Tk",
+            "outsideDhaka": "120 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1-2 working days",
+            "outsideDhaka": "2-3 working days"
+        },
+        "phoneNumber": "+880 1400 111 222",
+        "brand": "Classic Tote",
+        "model": "CT-2025",
+        "mainColor": "Brown",
+        "warrantyDetails": "6 months warranty",
+        "weight": "850 grams",
+        "materialType": "Genuine Leather",
+        "dimensions": "32 x 28 x 12 cm",
+        "connectivity": "N/A",
+        "waterResistance": "Yes",
+        "battery": "N/A"
+    },
+    {
+        "id": 6,
+        "name": "Kids’ Sports Shoes | UltraFlex",
+        "category": "Kids",
+        "discount": "30% Off",
+        "rating": 4.3,
+        "reviews": 215,
+        "currentPrice": "1,750",
+        "oldPrice": "2,500",
+        "inStock": 80,
+        "image": "https://images.unsplash.com/photo-1583779121932-f2a9f3d1f58b",
+        "images": [
+            "https://images.unsplash.com/photo-1583779121932-f2a9f3d1f58b",
+            "https://images.unsplash.com/photo-1600180758891-63d4e63c2f36"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "50 Tk",
+            "outsideDhaka": "100 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1-2 working days",
+            "outsideDhaka": "2-4 working days"
+        },
+        "phoneNumber": "+880 1500 123 456",
+        "brand": "UltraFlex",
+        "model": "UF-KIDS-2025",
+        "mainColor": "Blue",
+        "warrantyDetails": "3 months warranty",
+        "weight": "300 grams",
+        "materialType": "Breathable Mesh",
+        "dimensions": "Variable sizes",
+        "connectivity": "N/A",
+        "waterResistance": "Yes",
+        "battery": "N/A"
+    },
+    {
+        "id": 7,
+        "name": "Men’s Running Shoes | SpeedX",
+        "category": "Men",
+        "discount": "20% Off",
+        "rating": 4.5,
+        "reviews": 320,
+        "currentPrice": "2,800",
+        "oldPrice": "3,500",
+        "inStock": 60,
+        "image": "https://i.ibb.co/hFqVTSxg/024fe8de56f19929bf9ff802393e550ebbd7e847.jpg",
+        "images": [
+            "https://images.unsplash.com/photo-1606813902919-df834f3a7d5b",
+            "https://images.unsplash.com/photo-1519741497674-611481863552"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "50 Tk",
+            "outsideDhaka": "100 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1-2 working days",
+            "outsideDhaka": "2-4 working days"
+        },
+        "phoneNumber": "+880 1500 123 456",
+        "brand": "SpeedX",
+        "model": "SPX-MEN-2025",
+        "mainColor": "Black",
+        "warrantyDetails": "6 months warranty",
+        "weight": "350 grams",
+        "materialType": "Synthetic Mesh",
+        "dimensions": "Variable sizes",
+        "connectivity": "N/A",
+        "waterResistance": "Yes",
+        "battery": "N/A"
+    },
+    {
+        "id": 8,
+        "name": "Women’s Casual Sneakers | ComfortWalk",
+        "category": "Women",
+        "discount": "25% Off",
+        "rating": 4.6,
+        "reviews": 278,
+        "currentPrice": "2,250",
+        "oldPrice": "3,000",
+        "inStock": 50,
+        "image": "https://images.unsplash.com/photo-1528702748617-c64d49f918af",
+        "images": [
+            "https://images.unsplash.com/photo-1528702748617-c64d49f918af",
+            "https://images.unsplash.com/photo-1525971977907-20a96f48f38f"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "50 Tk",
+            "outsideDhaka": "100 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1-2 working days",
+            "outsideDhaka": "2-4 working days"
+        },
+        "phoneNumber": "+880 1500 123 456",
+        "brand": "ComfortWalk",
+        "model": "CW-WOMEN-2025",
+        "mainColor": "White",
+        "warrantyDetails": "3 months warranty",
+        "weight": "320 grams",
+        "materialType": "Canvas",
+        "dimensions": "Variable sizes",
+        "connectivity": "N/A",
+        "waterResistance": "No",
+        "battery": "N/A"
+    },
+    {
+        "id": 9,
+        "name": "Bluetooth Headphones | BassBoost 500",
+        "category": "Electronics",
+        "discount": "15% Off",
+        "rating": 4.4,
+        "reviews": 510,
+        "currentPrice": "3,400",
+        "oldPrice": "4,000",
+        "inStock": 75,
+        "image": "https://images.unsplash.com/photo-1580894740908-24baf9b3c5d7",
+        "images": [
+            "https://images.unsplash.com/photo-1580894740908-24baf9b3c5d7",
+            "https://images.unsplash.com/photo-1606814004160-1af45c751d1e"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "60 Tk",
+            "outsideDhaka": "120 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1-2 working days",
+            "outsideDhaka": "2-4 working days"
+        },
+        "phoneNumber": "+880 1500 123 456",
+        "brand": "BassBoost",
+        "model": "BB-500",
+        "mainColor": "Red",
+        "warrantyDetails": "1 year warranty",
+        "weight": "250 grams",
+        "materialType": "Plastic + Foam",
+        "dimensions": "Adjustable",
+        "connectivity": "Bluetooth 5.0",
+        "waterResistance": "No",
+        "battery": "20 hours playback"
+    },
+    {
+        "id": 10,
+        "name": "Gaming Mouse | HyperClick RGB",
+        "category": "Electronics",
+        "discount": "40% Off",
+        "rating": 4.4,
+        "reviews": 195,
+        "currentPrice": "1,200",
+        "oldPrice": "2,000",
+        "inStock": 200,
+        "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3",
+        "images": [
+            "https://images.unsplash.com/photo-1587829741301-dc798b83add3",
+            "https://images.unsplash.com/photo-1600180758891-63d4e63c2f36"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "40 Tk",
+            "outsideDhaka": "80 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1 working day",
+            "outsideDhaka": "2-3 working days"
+        },
+        "phoneNumber": "+880 1500 567 890",
+        "brand": "HyperClick",
+        "model": "HC-RGB-2025",
+        "mainColor": "Black",
+        "warrantyDetails": "6 months warranty",
+        "weight": "150 grams",
+        "materialType": "Plastic",
+        "dimensions": "12 x 6 x 4 cm",
+        "connectivity": "Wired USB",
+        "waterResistance": "No",
+        "battery": "N/A"
+    },
+    {
+        "id": 11,
+        "name": "Smart LED TV 43” | VisionTech",
+        "category": "Electronics",
+        "discount": "10% Off",
+        "rating": 4.6,
+        "reviews": 540,
+        "currentPrice": "32,400",
+        "oldPrice": "36,000",
+        "inStock": 35,
+        "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3",
+        "images": [
+            "https://images.unsplash.com/photo-1587829741301-dc798b83add3",
+            "https://images.unsplash.com/photo-1606813902919-7e4b3a9ef3a7"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "200 Tk",
+            "outsideDhaka": "400 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1-2 working days",
+            "outsideDhaka": "3-5 working days"
+        },
+        "phoneNumber": "+880 1520 555 888",
+        "brand": "VisionTech",
+        "model": "VT-43-4K",
+        "mainColor": "Black",
+        "warrantyDetails": "3 years warranty",
+        "weight": "8 kg",
+        "materialType": "Plastic & Metal",
+        "dimensions": "43-inch display",
+        "connectivity": "Wi-Fi, HDMI, USB",
+        "waterResistance": "No",
+        "battery": "N/A"
+    },
+    {
+        "id": 12,
+        "name": "Gaming Mouse | HyperClick Pro",
+        "category": "Accessories",
+        "discount": "20% Off",
+        "rating": 4.8,
+        "reviews": 1240,
+        "currentPrice": "1,200",
+        "oldPrice": "1,500",
+        "inStock": 90,
+        "image": "https://images.unsplash.com/photo-1612817159949-c5d87a923c1e",
+        "images": [
+            "https://images.unsplash.com/photo-1612817159949-c5d87a923c1e",
+            "https://images.unsplash.com/photo-1606813902919-7e4b3a9ef3a7"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "50 Tk",
+            "outsideDhaka": "100 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1-2 working days",
+            "outsideDhaka": "2-4 working days"
+        },
+        "phoneNumber": "+880 1530 321 789",
+        "brand": "HyperClick",
+        "model": "HC-PRO-2025",
+        "mainColor": "Black & RGB",
+        "warrantyDetails": "1 year warranty",
+        "weight": "150 grams",
+        "materialType": "ABS Plastic",
+        "dimensions": "12 x 6 x 4 cm",
+        "connectivity": "Wired, USB",
+        "waterResistance": "No",
+        "battery": "N/A"
+    },
+    {
+        "id": 13,
+        "name": "Men’s Leather Belt | Classic Fit",
+        "category": "Men",
+        "discount": "15% Off",
+        "rating": 4.4,
+        "reviews": 420,
+        "currentPrice": "850",
+        "oldPrice": "1,000",
+        "inStock": 120,
+        "image": "https://i.ibb.co/1Y8ZmjCH/88bab7f03dd26429e8ce00f700e45e9571204cb7.jpg",
+        "images": [
+            "https://images.unsplash.com/photo-1598032893642-7a94c07c1682",
+            "https://images.unsplash.com/photo-1606813902919-7e4b3a9ef3a7"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "50 Tk",
+            "outsideDhaka": "100 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1-3 working days",
+            "outsideDhaka": "3-5 working days"
+        },
+        "phoneNumber": "+880 1540 456 123",
+        "brand": "Classic Fit",
+        "model": "CF-BELT-2025",
+        "mainColor": "Brown",
+        "warrantyDetails": "6 months warranty",
+        "weight": "200 grams",
+        "materialType": "Genuine Leather",
+        "dimensions": "Adjustable sizes",
+        "connectivity": "N/A",
+        "waterResistance": "No",
+        "battery": "N/A"
+    },
+    {
+        "id": 14,
+        "name": "Women’s Silk Scarf | Eleganza | Eleganza",
+        "category": "Women",
+        "discount": "25% Off",
+        "rating": 4.7,
+        "reviews": 320,
+        "currentPrice": "1,125",
+        "oldPrice": "1,500",
+        "inStock": 75,
+        "image": "https://i.ibb.co/p68WdSwQ/e05d277b016224b2b89c2bcabd408d07e1afc9bc.jpg",
+        "images": [
+            "https://images.unsplash.com/photo-1593032465174-8f5b2b4b7a93",
+            "https://images.unsplash.com/photo-1606813902919-7e4b3a9ef3a7"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "50 Tk",
+            "outsideDhaka": "100 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1-3 working days",
+            "outsideDhaka": "3-5 working days"
+        },
+        "phoneNumber": "+880 1550 789 321",
+        "brand": "Eleganza",
+        "model": "EL-SCARF-2025",
+        "mainColor": "Red",
+        "warrantyDetails": "No warranty",
+        "weight": "100 grams",
+        "materialType": "100% Silk",
+        "dimensions": "180 x 60 cm",
+        "connectivity": "N/A",
+        "waterResistance": "No",
+        "battery": "N/A"
+    },
+    {
+        "id": 15,
+        "name": "Men’s Sports Watch | ChronoMax",
+        "category": "Accessories",
+        "discount": "30% Off",
+        "rating": 4.9,
+        "reviews": 150,
+        "currentPrice": "3,150",
+        "oldPrice": "4,500",
+        "inStock": 60,
+        "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+        "images": [
+            "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+            "https://images.unsplash.com/photo-1606813902919-7e4b3a9ef3a7"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "100 Tk",
+            "outsideDhaka": "200 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1-2 working days",
+            "outsideDhaka": "2-4 working days"
+        },
+        "phoneNumber": "+880 1560 654 987",
+        "brand": "ChronoMax",
+        "model": "CMX-SPORT-2025",
+        "mainColor": "Black",
+        "warrantyDetails": "1 year warranty",
+        "weight": "250 grams",
+        "materialType": "Stainless Steel",
+        "dimensions": "42 mm case diameter",
+        "connectivity": "Bluetooth (Smart Features)",
+        "waterResistance": "Yes, 50m",
+        "battery": "Rechargeable"
+    },
+    {
+        "id": 16,
+        "name": "Wireless Earbuds | SoundBeat Air",
+        "category": "Electronics",
+        "discount": "18% Off",
+        "rating": 4.5,
+        "reviews": 890,
+        "currentPrice": "2,460",
+        "oldPrice": "3,000",
+        "inStock": 150,
+        "image": "https://images.unsplash.com/photo-1585386959984-a4155224a1b5",
+        "images": [
+            "https://images.unsplash.com/photo-1585386959984-a4155224a1b5",
+            "https://images.unsplash.com/photo-1606813902919-7e4b3a9ef3a7"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "50 Tk",
+            "outsideDhaka": "100 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1-2 working days",
+            "outsideDhaka": "2-4 working days"
+        },
+        "phoneNumber": "+880 1570 963 852",
+        "brand": "SoundBeat",
+        "model": "SB-AIR-2025",
+        "mainColor": "White",
+        "warrantyDetails": "1 year warranty",
+        "weight": "50 grams",
+        "materialType": "Plastic",
+        "dimensions": "Standard earbud size",
+        "connectivity": "Bluetooth 5.2",
+        "waterResistance": "Yes, IPX4",
+        "battery": "Up to 20 hours"
+    },
+    {
+        "id": 17,
+        "name": "Men’s Formal Shirt | Slim Fit",
+        "category": "Men",
+        "discount": "22% Off",
+        "rating": 4.3,
+        "reviews": 310,
+        "currentPrice": "1,560",
+        "oldPrice": "2,000",
+        "inStock": 110,
+        "image": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246",
+        "images": [
+            "https://images.unsplash.com/photo-1541099649105-f69ad21f3246",
+            "https://images.unsplash.com/photo-1606813902919-7e4b3a9ef3a7"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "50 Tk",
+            "outsideDhaka": "100 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1-3 working days",
+            "outsideDhaka": "3-5 working days"
+        },
+        "phoneNumber": "+880 1580 789 654",
+        "brand": "Slim Fit",
+        "model": "SF-SHIRT-2025",
+        "mainColor": "Navy Blue",
+        "warrantyDetails": "No warranty",
+        "weight": "200 grams",
+        "materialType": "Cotton",
+        "dimensions": "M, L, XL",
+        "connectivity": "N/A",
+        "waterResistance": "No",
+        "battery": "N/A"
+    },
+    {
+        "id": 18,
+        "name": "Blender Machine | MixPro 500W",
+        "category": "Home & Kitchen",
+        "discount": "28% Off",
+        "rating": 4.4,
+        "reviews": 260,
+        "currentPrice": "2,160",
+        "oldPrice": "3,000",
+        "inStock": 55,
+        "image": "https://images.unsplash.com/photo-1590080876209-ea6c0f7c7b1b",
+        "images": [
+            "https://images.unsplash.com/photo-1590080876209-ea6c0f7c7b1b",
+            "https://images.unsplash.com/photo-1606813902919-7e4b3a9ef3a7"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "100 Tk",
+            "outsideDhaka": "200 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1-2 working days",
+            "outsideDhaka": "3-5 working days"
+        },
+        "phoneNumber": "+880 1590 456 852",
+        "brand": "MixPro",
+        "model": "MP-500W",
+        "mainColor": "Silver",
+        "warrantyDetails": "2 years warranty",
+        "weight": "3 kg",
+        "materialType": "Plastic & Steel",
+        "dimensions": "Standard blender size",
+        "connectivity": "N/A",
+        "waterResistance": "No",
+        "battery": "N/A"
+    },
+    {
+        "id": 19,
+        "name": "Men’s Running Shoes | AirFlex",
+        "category": "Men",
+        "discount": "35% Off",
+        "rating": 4.6,
+        "reviews": 720,
+        "currentPrice": "2,275",
+        "oldPrice": "3,500",
+        "inStock": 95,
+        "image": "https://images.unsplash.com/photo-1539185441755-769473a23570",
+        "images": [
+            "https://images.unsplash.com/photo-1539185441755-769473a23570",
+            "https://images.unsplash.com/photo-1606813902919-7e4b3a9ef3a7"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "50 Tk",
+            "outsideDhaka": "100 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1-3 working days",
+            "outsideDhaka": "3-5 working days"
+        },
+        "phoneNumber": "+880 1600 321 456",
+        "brand": "AirFlex",
+        "model": "AF-RUN-2025",
+        "mainColor": "Grey",
+        "warrantyDetails": "6 months warranty",
+        "weight": "500 grams",
+        "materialType": "Mesh & Rubber",
+        "dimensions": "Variable sizes",
+        "connectivity": "N/A",
+        "waterResistance": "Yes",
+        "battery": "N/A"
+    },
+    {
+        "id": 20,
+        "name": "Hair Dryer | StylePro 2200W",
+        "category": "Beauty & Personal Care",
+        "discount": "15% Off",
+        "rating": 4.2,
+        "reviews": 410,
+        "currentPrice": "1,700",
+        "oldPrice": "2,000",
+        "inStock": 80,
+        "image": "https://images.unsplash.com/photo-1610621784271-420a2f1a59b3",
+        "images": [
+            "https://images.unsplash.com/photo-1610621784271-420a2f1a59b3",
+            "https://images.unsplash.com/photo-1606813902919-7e4b3a9ef3a7"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "50 Tk",
+            "outsideDhaka": "100 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1-2 working days",
+            "outsideDhaka": "2-4 working days"
+        },
+        "phoneNumber": "+880 1610 654 321",
+        "brand": "StylePro",
+        "model": "SP-2200W",
+        "mainColor": "Pink",
+        "warrantyDetails": "1 year warranty",
+        "weight": "600 grams",
+        "materialType": "Plastic",
+        "dimensions": "Standard hair dryer size",
+        "connectivity": "N/A",
+        "waterResistance": "No",
+        "battery": "N/A"
+    },
+    {
+        "id": 21,
+        "name": "Women’s Leather Handbag | Classic Tote",
+        "category": "Women",
+        "discount": "25% Off",
+        "rating": 4.5,
+        "reviews": 521,
+        "currentPrice": "3,200",
+        "oldPrice": "4,300",
+        "inStock": 50,
+        "image": "https://i.ibb.co/PLVVxGf/6899df9f0c0e8ecc38aa250d6c8589c049c4ebd3.jpg",
+        "images": [
+            "https://i.ibb.co/p68WdSwQ/e05d277b016224b2b89c2bcabd408d07e1afc9bc.jpg",
+            "https://i.ibb.co/35FYjQb9/a60971028fd8eb39564b70c8a39fa25a1623811b.jpg"
+        ],
+        "deliveryCharge": {
+            "insideDhaka": "60 Tk",
+            "outsideDhaka": "120 Tk"
+        },
+        "deliveryTimeline": {
+            "insideDhaka": "1-2 working days",
+            "outsideDhaka": "2-3 working days"
+        },
+        "phoneNumber": "+880 1400 111 222",
+        "brand": "Classic Tote",
+        "model": "CT-2025",
+        "mainColor": "Brown",
+        "warrantyDetails": "6 months warranty",
+        "weight": "850 grams",
+        "materialType": "Genuine Leather",
+        "dimensions": "32 x 28 x 12 cm",
+        "connectivity": "N/A",
+        "waterResistance": "Yes",
+        "battery": "N/A"
     }
 ]

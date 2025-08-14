@@ -4,15 +4,17 @@ import Navbar from "../components/shared/Navbar";
 import NavLinks from "../components/shared/NavLinks";
 import { Home } from "lucide-react";
 import Footer from "../components/shared/Footer";
+import Header from "../components/shared/Header";
 
 const MainLayout = () => {
     return (
         <div >
-            <TopBar />
-            <Navbar />
-            <NavLinks />
+            <Header />
+            {/* <NavLinks /> */}
 
-            <Outlet />
+            <div className="mt-21 md:mt-31">
+                <Outlet />
+            </div>
             <Footer />
         </div>
     );

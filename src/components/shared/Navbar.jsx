@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 const Navbar = () => {
     return (
         <div className="bg-white shadow-sm py-1 fixed top-0 md:top-10 z-50 w-full">
-            <div className="navbar container mx-auto">
+            <div className="navbar max-w-7xl mx-auto">
                 <div className="navbar-start">
                     <Link to={'/'} className=" text-xl max-w-28">
                         <img src="/logo.png" alt="" />

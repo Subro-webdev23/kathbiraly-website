@@ -12,7 +12,7 @@ const Products = () => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        fetch("/products.json")
+        fetch("/goods.json")
             .then((res) => res.json())
             .then((data) => {
                 setProducts(data);
