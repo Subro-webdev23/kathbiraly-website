@@ -20,7 +20,7 @@ const Men = () => {
                 <Link to={"/products?category=men"} className="btn-secondary">View All</Link>
             </div>
             {/* Corrected grid layout below */}
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
                 {
                     products.map(item => <ProductCard key={item.title} item={item} />)
                 }

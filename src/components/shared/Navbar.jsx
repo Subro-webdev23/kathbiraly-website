@@ -1,11 +1,55 @@
 import { LogIn, Search, ShoppingCart } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 const Navbar = () => {
+    const [categories, setCategories] = useState([]);
+
+    useEffect(() => {
+        fetch("/goods.json")
+            .then((res) => res.json())
+            .then((data) => {
+                // Extract unique category names
+                const uniqueCategories = [...new Set(data.map(item => item.category))];
+                setCategories(uniqueCategories);
+            });
+    }, []);
     return (
         <div className="bg-white shadow-sm py-1 fixed top-0 md:top-10 z-50 w-full">
             <div className="navbar max-w-7xl mx-auto">
                 <div className="navbar-start">
+                    <div className="dropdown">
+                        <label tabIndex={0} className="btn btn-ghost lg:hidden">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                className="h-6 w-6"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                strokeWidth={2}
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M4 6h16M4 12h16M4 18h16"
+                                />
+
+                            </svg>
+
+                        </label>
+                        <ul tabIndex={0} className="dropdown-content mt-2 z-[1] p-2 shadow bg-white rounded-box w-52">
+                            {categories.map((category, index) => (
+                                <li key={index}>
+                                    <Link to={`/category/${category}`} className="text-gray-700 hover:text-amber-600">
+                                        {category}
+                                    </Link>
+                                </li>
+                            ))}
+
+                        </ul>
+                    </div>
+
+
                     <Link to={'/'} className=" text-xl max-w-28">
                         <img src="/logo.png" alt="" />
                     </Link>
