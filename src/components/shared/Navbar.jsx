@@ -1,74 +1,56 @@
-import { LogIn, Search, ShoppingCart } from "lucide-react";
+import { LogIn, Search, ShoppingCart, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 const Navbar = () => {
     const [categories, setCategories] = useState([]);
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
     useEffect(() => {
         fetch("/goods.json")
             .then((res) => res.json())
             .then((data) => {
-                // Extract unique category names
                 const uniqueCategories = [...new Set(data.map(item => item.category))];
                 setCategories(uniqueCategories);
             });
     }, []);
+
     return (
         <div className="bg-white shadow-sm py-1 fixed top-0 md:top-10 z-50 w-full">
             <div className="navbar max-w-7xl mx-auto">
-                <div className="navbar-start">
-                    <div className="dropdown">
-                        <label tabIndex={0} className="btn btn-ghost lg:hidden">
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                className="h-6 w-6"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                                strokeWidth={2}
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    d="M4 6h16M4 12h16M4 18h16"
-                                />
+                {/* Left Side */}
+                <div className="navbar-start flex items-center gap-2">
+                    {/* Sidebar Toggle Button */}
+                    <button
+                        onClick={() => setIsSidebarOpen(true)}
+                        className="btn btn-ghost lg:hidden"
+                    >
+                        <Menu className="h-6 w-6" />
+                    </button>
 
-                            </svg>
-
-                        </label>
-                        <ul tabIndex={0} className="dropdown-content mt-2 z-[1] p-2 shadow bg-white rounded-box w-52">
-                            {categories.map((category, index) => (
-                                <li key={index}>
-                                    <Link to={`/category/${category}`} className="text-gray-700 hover:text-amber-600">
-                                        {category}
-                                    </Link>
-                                </li>
-                            ))}
-
-                        </ul>
-                    </div>
-
-
-                    <Link to={'/'} className=" text-xl max-w-28">
-                        <img src="/logo.png" alt="" />
+                    {/* Logo */}
+                    <Link to={"/"} className=" text-xl max-w-28">
+                        <img src="/logo.png" alt="Logo" />
                     </Link>
                 </div>
+
+                {/* Center */}
                 <div className="navbar-center hidden lg:flex">
-                    <div className="flex justify-center items-center  px-4">
+                    <div className="flex justify-center items-center px-4">
                         <div className="flex w-xl">
                             <input
                                 type="text"
                                 placeholder="Search Products..."
-                                className="input input-bordered w-full h-12 text-lg border-2  focus:border-amber-600 focus:outline-none rounded-l-md"
+                                className="input input-bordered w-full h-12 text-lg border-2 focus:border-amber-600 focus:outline-none rounded-l-md"
                             />
                             <button className="btn h-12 px-6 bg-amber-500 hover:bg-amber-600 text-white rounded-r-md rounded-l-none text-lg">
                                 <Search size={22} />
                             </button>
                         </div>
                     </div>
-
                 </div>
+
+                {/* Right Side */}
                 <div className="navbar-end gap-4">
                     <button className="p-3 bg-white border-gray-100 border rounded-xl">
                         <Link className="flex items-center gap-1">
@@ -77,13 +59,50 @@ const Navbar = () => {
                         </Link>
                     </button>
                     <button className="p-3 bg-gray-800 text-white border rounded-xl">
-                        <Link to={'/cart'} className="flex gap-1 items-center">
+                        <Link to={"/cart"} className="flex gap-1 items-center">
                             <ShoppingCart />
                             <div className="badge font-bold badge-xs">2</div>
                         </Link>
                     </button>
                 </div>
             </div>
+
+            {/* Sidebar */}
+            <div
+                className={`fixed top-0 left-0 h-full w-64 bg-white shadow-lg transform transition-transform duration-300 z-[100] 
+                ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
+            >
+                {/* Sidebar Header */}
+                <div className="flex items-center justify-between p-4 border-b">
+                    <h2 className="text-lg font-bold">Categories</h2>
+                    <button onClick={() => setIsSidebarOpen(false)}>
+                        <X className="h-6 w-6" />
+                    </button>
+                </div>
+
+                {/* Sidebar Links */}
+                <ul className="p-4 space-y-3">
+                    {categories.map((category, index) => (
+                        <li key={index}>
+                            <Link
+                                to={`/category/${category}`}
+                                className="block text-gray-700 hover:text-amber-600"
+                                onClick={() => setIsSidebarOpen(false)}
+                            >
+                                {category}
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+
+            {/* Overlay */}
+            {isSidebarOpen && (
+                <div
+                    onClick={() => setIsSidebarOpen(false)}
+                    className="fixed inset-0 bg-[#00000080] bg-opacity-40 z-[90]"
+                />
+            )}
         </div>
     );
 };
