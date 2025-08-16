@@ -25,7 +25,7 @@ const Banner = () => {
         },
         {
             id: 2,
-            image: "https://i.ibb.co.com/QvpwT6f4/signature-time-pieces-big-banner-1.jpg",
+            image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f",
             alt: "signature-time-pieces-big-banner",
         },
         {
@@ -35,7 +35,7 @@ const Banner = () => {
         },
         {
             id: 4,
-            image: "https://i.ibb.co.com/gZhHp4nx/TV-Big-Banner-2-1.jpg",
+            image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f",
             alt: "TV-Big-Banner",
         },
         {
@@ -58,10 +58,15 @@ const Banner = () => {
             image: "https://i.ibb.co.com/WqCygVR/Mobile-Fest-big-banner-1.jpg",
             alt: ""
         },
+        {
+            id: 9,
+            image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8",
+            alt: ""
+        },
     ];
     return (
         <div className="max-w-7xl mx-auto ">
-            <div className="flex">
+            <div className="flex h-[200px] md:h-[300px]">
                 {/* Left Category Menu */}
                 <div className="w-1/4 bg-white hidden md:block shadow p-4">
                     <ul className="space-y-2">
@@ -87,7 +92,7 @@ const Banner = () => {
                             <img
                                 src={slide.image}
                                 alt={slide.alt || `Slide ${slide.id}`}
-                                className="w-full object-cover"
+                                className="w-full h-[300px] object-cover"
                             />
                         </SwiperSlide>
                     ))}

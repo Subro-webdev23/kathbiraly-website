@@ -29,7 +29,7 @@ const Navbar = () => {
                     </button>
 
                     {/* Logo */}
-                    <Link to={"/"} className=" text-xl max-w-28">
+                    <Link to={"/"} className=" text-xl items-center max-w-28">
                         <img src="/logo.png" alt="Logo" />
                     </Link>
                 </div>

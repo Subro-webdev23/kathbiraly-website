@@ -14,7 +14,7 @@ const Home = () => {
         <div>
             <Banner />
             <BannerSlider />
-            <div className="">
+            <div className="px-2">
                 <DiscountProducts />
                 <Women />
                 <BannerSlider />
