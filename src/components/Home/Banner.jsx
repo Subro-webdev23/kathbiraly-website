@@ -79,7 +79,7 @@ const Banner = () => {
                 {/* Left Category Menu */}
                 <div className="w-1/4 bg-white hidden md:block shadow p-4">
                     <ul className="space-y-2">
-                        {categories.map((cat, index) => (
+                        {categories.slice(0, 9).map((cat, index) => (
                             <li
                                 key={index}
                             >
