@@ -10,8 +10,19 @@ const Navbar = () => {
         fetch("/goods.json")
             .then((res) => res.json())
             .then((data) => {
-                const uniqueCategories = [...new Set(data.map(item => item.category))];
-                setCategories(uniqueCategories);
+
+                const categoryMap = new Map();
+
+                data.forEach(item => {
+                    if (!categoryMap.has(item.category)) {
+                        categoryMap.set(item.category, {
+                            category: item.category,
+                            categoryIcon: item.categoryIcon
+                        });
+                    }
+                });
+
+                setCategories(Array.from(categoryMap.values()));
             });
     }, []);
 
@@ -43,7 +54,7 @@ const Navbar = () => {
                                 placeholder="Search Products..."
                                 className="input input-bordered w-full h-12 text-lg border-2 focus:border-amber-600 focus:outline-none rounded-l-md"
                             />
-                            <button className="btn h-12 px-6 bg-amber-500 hover:bg-amber-600 text-white rounded-r-md rounded-l-none text-lg">
+                            <button className="btn h-12 px-6 bg-amber-500 -ml-2 hover:bg-amber-600 text-white rounded-r-md rounded-l-none text-lg">
                                 <Search size={22} />
                             </button>
                         </div>
@@ -82,14 +93,19 @@ const Navbar = () => {
 
                 {/* Sidebar Links */}
                 <ul className="p-4 space-y-3">
-                    {categories.map((category, index) => (
+                    {categories.map((cat, index) => (
                         <li key={index}>
                             <Link
-                                to={`/category/${category}`}
-                                className="block text-gray-700 hover:text-amber-600"
+                                to={`/category/${cat.category}`}
+                                className="flex items-center gap-3 text-gray-700 hover:text-amber-600"
                                 onClick={() => setIsSidebarOpen(false)}
                             >
-                                {category}
+                                <img
+                                    src={cat.categoryIcon}
+                                    alt={cat.category}
+                                    className="w-10 h-5 top-0 object-cover"
+                                />
+                                <span>{cat.category}</span>
                             </Link>
                         </li>
                     ))}

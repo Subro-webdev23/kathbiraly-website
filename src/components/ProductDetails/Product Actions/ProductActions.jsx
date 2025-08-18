@@ -59,15 +59,15 @@ const ProductActions = ({ product }) => {
                         ))}
                     </div>
                     <span className="text-gray-600 text-sm ml-2">{product.reviews} Reviews</span>
-                    <button className="text-blue-600 text-sm ml-4 hover:underline">
+                    <button className="text-blue-600 text-sm ml-4 cursor-pointer hover:underline">
                         + Add Review
                     </button>
                 </div>
                 <div className="flex items-center space-x-4">
-                    <button className="text-gray-600 hover:text-orange-500 flex items-center gap-2 transition-colors">
+                    <button className="text-gray-600 hover:text-orange-500 cursor-pointer flex items-center gap-2 transition-colors">
                         <Share2 size={20} /> <span className='text-orange-500'>Share</span>
                     </button>
-                    <button className="text-gray-600 hover:text-orange-500 transition-colors">
+                    <button className="text-gray-600 hover:text-orange-500 cursor-pointer transition-colors">
                         <Heart size={20} />
                     </button>
                 </div>
@@ -85,7 +85,7 @@ const ProductActions = ({ product }) => {
                 <div className="flex items-center border border-gray-300 rounded-lg overflow-hidden">
                     <button
                         onClick={() => handleQuantityChange('decrement')}
-                        className="p-2 border-r border-gray-300 text-gray-600 hover:bg-gray-100 transition-colors"
+                        className="p-2 cursor-pointer border-r border-gray-300 text-gray-600 hover:bg-gray-100 transition-colors"
                     >
                         <Minus size={18} />
                     </button>
@@ -97,7 +97,7 @@ const ProductActions = ({ product }) => {
                     />
                     <button
                         onClick={() => handleQuantityChange('increment')}
-                        className="p-2 border-l border-gray-300 text-gray-600 hover:bg-gray-100 transition-colors"
+                        className="p-2 border-l cursor-pointer border-gray-300 text-gray-600 hover:bg-gray-100 transition-colors"
                     >
                         <Plus size={18} />
                     </button>
@@ -115,7 +115,7 @@ const ProductActions = ({ product }) => {
             <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <button
                     onClick={handleAddToCart}
-                    className="flex-1 flex items-center justify-center px-6 py-3 rounded-xl font-semibold text-gray-700 bg-gray-200 hover:bg-gray-300 transition-colors duration-300 shadow-lg"
+                    className="flex-1 flex items-center justify-center px-6 py-3 cursor-pointer rounded-xl font-semibold text-gray-700 bg-gray-200 hover:bg-gray-300 transition-colors duration-300 shadow-lg"
                 >
                     <ShoppingCart size={20} className="mr-2" /> Add to Cart
                 </button>
@@ -147,7 +147,7 @@ const ProductActions = ({ product }) => {
                         className="ml-2 p-1 rounded-md bg-gray-200 hover:bg-gray-300 transition-colors"
                         title="Copy to clipboard"
                     >
-                        <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <svg className="w-4 h-4 text-gray-600 cursor-pointer" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
                         </svg>
                     </button>

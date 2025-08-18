@@ -1,6 +1,5 @@
 import { ArrowLeft, ArrowRight, Heart } from 'lucide-react';
 import React from 'react';
-import watch1 from './../../../assets/watch1.png'
 
 const SimilarProducts = () => {
     const similarProducts = [
@@ -64,18 +63,18 @@ const SimilarProducts = () => {
                             </div>
                         )}
                         <button className="absolute top-3 right-3 p-1 rounded-full bg-white bg-opacity-75 hover:bg-opacity-100 z-10">
-                            <Heart size={20} className="text-gray-500 hover:text-red-500 transition-colors" />
+                            <Heart size={20} className="text-gray-500 cursor-pointer hover:text-red-500 transition-colors" />
                         </button>
 
                         <img
                             src={p.image}
                             alt={p.name}
-                            className="w-full h-40 object-cover group-hover:scale-110 transition duration-300 rounded-t-xl"
+                            className="w-full cursor-pointer h-40 object-cover group-hover:scale-110 transition duration-300 rounded-t-xl"
                             onError={(e) => { e.target.onerror = null; e.target.src = `https://placehold.co/300x300/e0e0e0/333333?text=Image+Error`; }}
                         />
 
                         <div className="p-4">
-                            <h3 className="text-lg font-semibold text-gray-800 mb-2">{p.name}</h3>
+                            <h3 className="text-lg font-semibold cursor-pointer hover:text-amber-500 text-gray-800 mb-2">{p.name}</h3>
                             <div className="flex items-baseline gap-5 mb-4">
                                 <div>
                                     <span className="text-xl font-bold text-gray-900">৳{p.currentPrice}</span>

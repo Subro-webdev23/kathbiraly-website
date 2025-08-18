@@ -32,7 +32,7 @@ const slides = [
 const BannerSlider = () => {
     return (
         <div className="max-w-7xl mx-auto">
-            <div className="relative w-full max-w-full overflow-hidden py-6 px-5 md:px-15">
+            <div className="relative w-full max-w-full overflow-hidden p-6 md:px-15">
                 <Swiper
                     modules={[Autoplay, Navigation]}
                     loop={true}
@@ -55,11 +55,11 @@ const BannerSlider = () => {
                 >
                     {slides.map((s) => (
                         <SwiperSlide key={s.id}>
-                            <div className="rounded-xl overflow-hidden shadow-lg p-2 md:p-5  border-2 border-dashed border-amber-500">
+                            <div className="rounded-xl overflow-hidden shadow-lg p-2 md:p-3  border-2 border-dashed border-amber-500">
                                 <img
                                     src={s.image}
                                     alt={s.alt}
-                                    className="w-full h-40 object-cover block rounded-xl "
+                                    className="w-full h-30 object-cover block rounded-xl "
                                 />
                             </div>
                         </SwiperSlide>
