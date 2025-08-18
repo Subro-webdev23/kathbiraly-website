@@ -4,17 +4,26 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/autoplay";
 import { useEffect, useState } from "react";
+import { getCategories } from "../../api/categoryApi";
+import { Link } from "react-router-dom";
 const Banner = () => {
 
     const [categories, setCategories] = useState([]);
 
     useEffect(() => {
-        fetch("/goods.json")
-            .then((res) => res.json())
+        // fetch("/goods.json")
+        //     .then((res) => res.json())
+        //     .then((data) => {
+        //         // Extract unique category names
+        //         const uniqueCategories = [...new Set(data.map(item => item.category))];
+        //         setCategories(uniqueCategories);
+        //     });
+        getCategories()
             .then((data) => {
-                // Extract unique category names
-                const uniqueCategories = [...new Set(data.map(item => item.category))];
-                setCategories(uniqueCategories);
+                setCategories(data.data);
+            })
+            .catch((error) => {
+                console.error("Error fetching users:", error);
             });
     }, []);
     const slides = [
@@ -70,13 +79,15 @@ const Banner = () => {
                 {/* Left Category Menu */}
                 <div className="w-1/4 bg-white hidden md:block shadow p-4">
                     <ul className="space-y-2">
-                        {categories.map((cat, index) => (
+                        {categories.slice(0, 9).map((cat, index) => (
                             <li
                                 key={index}
-                                className="flex justify-between items-center cursor-pointer hover:text-orange-500"
                             >
-                                <span>{cat}</span>
-                                <span>{">"}</span>
+                                <Link to={`/products?category=${cat.name}`} 
+                                className="flex justify-between items-center cursor-pointer hover:text-orange-500">
+                                    <span>{cat.name}</span>
+                                    <span>{">"}</span>
+                                </Link>
                             </li>
                         ))}
                     </ul>
