@@ -1,45 +1,47 @@
-
-import { Swiper, SwiperSlide, } from "swiper/react";
-import { Navigation, EffectCoverflow, Pagination, Autoplay } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import {
+  Navigation,
+  EffectCoverflow,
+  Pagination,
+  Autoplay,
+} from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
-import './testimonial.css'
+import "./testimonial.css";
 const testimonials = [
   {
     name: "Jennifer",
     location: "Banani",
     text: "Kathbiraly is a fastest growing ecommerce site in Bangladesh.",
-    image: "https://randomuser.me/api/portraits/women/65.jpg"
+    image: "https://randomuser.me/api/portraits/women/65.jpg",
   },
   {
     name: "Ahmed",
     location: "Dhanmondi",
     text: "Amazing service! I was surprised by the quick delivery ",
-    image: "https://randomuser.me/api/portraits/men/32.jpg"
+    image: "https://randomuser.me/api/portraits/men/32.jpg",
   },
   {
     name: "Nadia",
     location: "Gulshan",
     text: "The best online platform I’ve used so far in Bangladesh. ",
-    image: "https://randomuser.me/api/portraits/women/55.jpg"
+    image: "https://randomuser.me/api/portraits/women/55.jpg",
   },
   {
     name: "Tania",
     location: "Mirpur",
     text: "Super reliable platform! Their delivery and customer ",
-    image: "https://randomuser.me/api/portraits/women/62.jpg"
+    image: "https://randomuser.me/api/portraits/women/62.jpg",
   },
   {
     name: "Rahim",
     location: "Uttara",
     text: "I love shopping here. It's simple, fast, and trustworthy.",
-    image: "https://randomuser.me/api/portraits/men/41.jpg"
-  }
+    image: "https://randomuser.me/api/portraits/men/41.jpg",
+  },
 ];
 
 const TestimonialCarousel = () => {
-
-
   return (
     <div className="relative bg-[#111827] text-white py-24 px-6 md:px-12 rounded-3xl overflow-hidden container mx-auto ">
       <div className="text-center">
@@ -57,8 +59,7 @@ const TestimonialCarousel = () => {
         }}
         autoplay={{ delay: 1800 }}
         navigation={true}
-        
-        modules={[EffectCoverflow, Pagination, Navigation , Autoplay]}
+        modules={[EffectCoverflow, Pagination, Navigation, Autoplay]}
         className="mySwiper"
         effect={"coverflow"}
         coverflowEffect={{
@@ -82,7 +83,6 @@ const TestimonialCarousel = () => {
             spaceBetween: 130,
           },
         }}
-
       >
         {testimonials.map((testimonial) => (
           <SwiperSlide className="swiper-slide ">
@@ -95,7 +95,7 @@ const TestimonialCarousel = () => {
                   className="testimonial-avatar"
                 />
               </div>
-              
+
               <h6 className="review-by my-5">- {testimonial.name}</h6>
             </div>
           </SwiperSlide>
