@@ -1,4 +1,4 @@
-import { FaFacebookF, FaInstagram, FaYoutube } from "react-icons/fa";
+import { FaFacebookF, FaInstagram, FaYoutube, FaCcVisa } from "react-icons/fa";
 
 const Footer = () => {
   return (
@@ -12,7 +12,6 @@ const Footer = () => {
               <div className="w-56 h-24 object-cover">
                 <img src="/Kathbiralylogo1.png" alt="" />
               </div>
-
             </div>
             <p className="text-sm mb-4">
               Kathbiraly is a fastest growing ecommerce site in Bangladesh
@@ -96,10 +95,7 @@ const Footer = () => {
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#"
-                    className="hover:text-amber-500 hover:underline"
-                  >
+                  <a href="#" className="hover:text-amber-500 hover:underline">
                     License & Certification
                   </a>
                 </li>
@@ -170,13 +166,13 @@ const Footer = () => {
         </div>
 
         {/* Divider */}
-        <div className="border-t border-[#2a3d75] mt-12 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        {/* <div className="border-t border-[#2a3d75] mt-12 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="text-xs text-[#9aa3b0]">
-            © 2025 - <span className="text-amber-500">Kathbiraly</span> - Designed
-            & Developed by <span className="font-semibold">A Company Name</span>
+            © 2025 - <span className="text-amber-500">Kathbiraly</span> -
+            Designed & Developed by{" "}
+            <span className="font-semibold">A Company Name</span>
           </div>
           <div className="flex items-center gap-4">
-            {/* Payment icons: replace with real SVGs or images */}
             <div className="flex items-center gap-2">
               <div className="w-15 h-5 bg-gradient-to-r from-[#eb001b] to-[#f79e1b] rounded-sm flex items-center justify-center text-[8px] font-bold text-white">
                 MASTERCARD
@@ -191,6 +187,48 @@ const Footer = () => {
                 Nagad
               </div>
             </div>
+          </div>
+        </div> */}
+
+        <div className="border-t border-[#2a3d75] mt-12 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="text-xs text-[#9aa3b0]">
+            © 2025 - <span className="text-amber-500">Kathbiraly</span> -
+            Designed &amp; Developed by{" "}
+            <span className="font-semibold">A Company Name</span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {/* Mastercard (transparent SVG, no bg) */}
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg"
+              alt="Mastercard"
+              className="h-5 w-auto"
+              loading="lazy"
+            />
+
+            {/* Visa (transparent SVG, no bg) */}
+            <img
+              src="https://i.ibb.co.com/gF47jMxV/Visa-Inc-logo-svg-1.png"
+              alt="Visa"
+              className="h-5 w-auto"
+              loading="lazy"
+            />
+
+            {/* bKash (transparent SVG, no bg) */}
+            <img
+              src="https://i.ibb.co.com/c98zffR/1701670512bkash-icon.png"
+              alt="bKash"
+              className="h-7 w-auto"
+              loading="lazy"
+            />
+
+            {/* Nagad (transparent SVG, no bg) */}
+            <img
+              src="https://i.ibb.co.com/v4gLk9xr/Nagad-Logo-wine-removebg-preview.png"
+              alt="Nagad"
+              className="h-12 w-auto"
+              loading="lazy"
+            />
           </div>
         </div>
       </div>
