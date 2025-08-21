@@ -1,6 +1,7 @@
 import { Rating } from "@smastrom/react-rating";
 import "@smastrom/react-rating/style.css";
 import { useNavigate } from "react-router-dom";
+import domain from "../../api/domain";
 
 const ProductCard = ({ item }) => {
     const navigate = useNavigate();
@@ -19,13 +20,14 @@ const ProductCard = ({ item }) => {
         image4,
         image2,
         image3,
-        rating,
-        reviews,
+        rating = 5,
+        reviews = 500,
         name,
         discountPrice,
         price,
+        currentPrice=price-discountPrice,
         stock,
-        discount,
+        discount=((100*discountPrice)/price).toFixed(2),
     } = item || {};
 
     return (
@@ -44,7 +46,7 @@ const ProductCard = ({ item }) => {
                         <img
                             onClick={() => handleDetails(id)}
                             className="w-full h-44 sm:h-52 md:h-56 lg:h-60 object-cover group-hover:scale-105 transition duration-300 rounded-t-xl cursor-pointer"
-                            src={image2 || image || image3 || image4}
+                            src={domain + "/"+ image || image2 || image3 || image4}
                             alt={name}
                         />
                     </figure>
@@ -69,10 +71,10 @@ const ProductCard = ({ item }) => {
                         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
                             <div className="flex gap-2 items-center">
                                 <h1 className="font-bold text-lg md:text-xl text-gray-800">
-                                    ${discountPrice}
+                                    {discountPrice} tk
                                 </h1>
                                 <span className="line-through text-gray-400 text-sm">
-                                    ${price}
+                                    {price} tk
                                 </span>
                             </div>
                             <button

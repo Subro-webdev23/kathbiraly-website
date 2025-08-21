@@ -2,15 +2,16 @@ import { useEffect, useState } from "react";
 import ProductCard from "../ProductCard/ProductCard";
 import { Link } from "react-router-dom";
 import Card from "../Checkout-12/Discounted/Card";
+import { getDiscountedProducts } from "../../api/productApi";
 
 
 
 const DiscountProducts = () => {
     const [products, setProducts] = useState([])
     useEffect(() => {
-        fetch('/goods.json')
-            .then((res) => res.json())
-            .then((data) => setProducts(data.slice(0, 4)))
+        getDiscountedProducts()
+            // .then((res) => res.json())
+            .then((data) => setProducts(data.data.slice(0, 4)))
     }, [])
     return (
         // protom line e items-center hobe 

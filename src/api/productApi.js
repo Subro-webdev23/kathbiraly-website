@@ -1,0 +1,12 @@
+import api from "./axios";
+
+export const getDiscountedProducts = async () => {
+  const response = await api.get("/products?discount=true");
+  return response.data;
+};
+
+export const getSingleProduct = async (id) => {
+  const response = await api.get("/products/"+id);
+  return response.data;
+};
+

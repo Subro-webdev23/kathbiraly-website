@@ -9,6 +9,7 @@ import ProductOverview from './Product Overview/ProductOverview';
 import SimilarProducts from './Similar Products/SimilarProducts';
 import { useParams } from 'react-router-dom';
 import CompanyInfo from '../shared/CompanyInfo';
+import { getSingleProduct } from '../../api/productApi';
 
 const ProductDetails = () => {
     const { id } = useParams();
@@ -51,12 +52,11 @@ const ProductDetails = () => {
 
     useEffect(() => {
         if (id) {
-            fetch(`http://18.141.225.53:3000/products/${id}`)
-                .then((res) => res.json())
+            getSingleProduct(id)
                 .then((data) => {
                     console.log(data, 'single product');                    
                     
-                    setSignleProduct(data);
+                    setSignleProduct({...data.data, rating: 5, reviews:500});
                 })
         } else {
             setSignleProduct(product);
@@ -76,11 +76,11 @@ const ProductDetails = () => {
                 <ProductImage product={signleProduct} />
 
                 {/* Right Section: Product Details and Actions */}
-                {/* <ProductActions product={signleProduct} /> */}
+                <ProductActions product={signleProduct} />
 
             </div>
             {/* Product Overview */}
-            {/* <ProductOverview product={signleProduct} /> */}
+            <ProductOverview product={signleProduct} />
             <SimilarProducts />
 
         </div>
