@@ -41,7 +41,7 @@ const ProductActions = ({ product }) => {
     };
     return (
         <div className="lg:w-1/2 flex flex-col">
-            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">{product.name}</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">{product?.name}</h1>
 
             {/* Reviews and Share */}
             <div className="flex items-center justify-between mb-4">

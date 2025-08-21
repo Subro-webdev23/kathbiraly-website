@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 const ProductCard = ({ item }) => {
     const navigate = useNavigate();
-    console.log("ProductCard item:", item);
+    // console.log("ProductCard item:", item);
     
     const handleDetails = (id) => {
         navigate(`/product-details/${id}`);

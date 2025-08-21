@@ -8,7 +8,7 @@ const Women = () => {
         fetch(`http://18.141.225.53:3000/products/category-search/women`)
             .then((res) => res.json())
             .then((data) => {       
-                console.log(data.data);
+                // console.log(data.data);
                          
                 setProducts(data.data.slice(0, 4));
             });

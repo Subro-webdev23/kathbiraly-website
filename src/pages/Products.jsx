@@ -28,11 +28,11 @@ const Products = () => {
                 setProducts(data.data);
             } else {
                 setProducts([]);
-                console.error("Unexpected API response:", data);
+                // console.error("Unexpected API response:", data);
             }
         })
         .catch((err) => {
-            console.error("Failed to load products:", err);
+            // console.error("Failed to load products:", err);
             setProducts([]);
         })
         .finally(() => setLoading(false));
