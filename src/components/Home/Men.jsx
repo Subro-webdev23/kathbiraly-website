@@ -3,15 +3,16 @@ import ProductCard from "../ProductCard/ProductCard";
 import { Link } from "react-router-dom";
 
 const Men = () => {
-    const [products, setProducts] = useState([])
+    const [products, setProducts] = useState([]);
     useEffect(() => {
-        fetch('/goods.json')
+        fetch(`http://18.141.225.53:3000/products/category-search/men`)
             .then((res) => res.json())
-            .then((data) => {
-                const menProducts = data.filter(item => item.category === "Men");
-                setProducts(menProducts.slice(0, 4));
-            })
-    }, [])
+            .then((data) => {       
+                // console.log(data.data);
+                         
+                setProducts(data.data.slice(0, 4));
+            });
+    }, []);
     return (
 
         <div className="container mx-auto my-10 flex flex-col py-10 ">

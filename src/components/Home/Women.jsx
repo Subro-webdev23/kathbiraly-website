@@ -5,11 +5,12 @@ import { Link } from "react-router-dom";
 const Women = () => {
     const [products, setProducts] = useState([]);
     useEffect(() => {
-        fetch("/goods.json")
+        fetch(`http://18.141.225.53:3000/products/category-search/women`)
             .then((res) => res.json())
-            .then((data) => {
-                const womenProducts = data.filter(item => item.category === "Women");
-                setProducts(womenProducts.slice(0, 4));
+            .then((data) => {       
+                console.log(data.data);
+                         
+                setProducts(data.data.slice(0, 4));
             });
     }, []);
     return (

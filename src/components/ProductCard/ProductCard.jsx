@@ -4,6 +4,8 @@ import { useNavigate } from "react-router-dom";
 
 const ProductCard = ({ item }) => {
     const navigate = useNavigate();
+    console.log("ProductCard item:", item);
+    
     const handleDetails = (id) => {
         navigate(`/product-details/${id}`);
     };
@@ -14,12 +16,15 @@ const ProductCard = ({ item }) => {
     const {
         id,
         image,
+        image4,
+        image2,
+        image3,
         rating,
         reviews,
         name,
-        currentPrice,
-        oldPrice,
-        inStock,
+        discountPrice,
+        price,
+        stock,
         discount,
     } = item || {};
 
@@ -39,7 +44,7 @@ const ProductCard = ({ item }) => {
                         <img
                             onClick={() => handleDetails(id)}
                             className="w-full h-44 sm:h-52 md:h-56 lg:h-60 object-cover group-hover:scale-105 transition duration-300 rounded-t-xl cursor-pointer"
-                            src={image}
+                            src={image2 || image || image3 || image4}
                             alt={name}
                         />
                     </figure>
@@ -58,16 +63,16 @@ const ProductCard = ({ item }) => {
                         >
                             {name}
                         </h2>
-                        <p className="text-sm text-gray-500">{inStock} piece</p>
+                        <p className="text-sm text-gray-500">{stock} piece</p>
 
                         {/* Price + Button */}
                         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
                             <div className="flex gap-2 items-center">
                                 <h1 className="font-bold text-lg md:text-xl text-gray-800">
-                                    ${currentPrice}
+                                    ${discountPrice}
                                 </h1>
                                 <span className="line-through text-gray-400 text-sm">
-                                    ${oldPrice}
+                                    ${price}
                                 </span>
                             </div>
                             <button
