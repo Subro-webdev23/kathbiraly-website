@@ -1,6 +1,9 @@
-import { useMemo } from "react";
+import { useMemo, useState, useEffect } from "react";
+import { useSelector, useDispatch } from 'react-redux';
+import { cartAddProduct, decreamentQtyFromCart, removeFromCart } from '../../redux';
+import { useNavigate } from 'react-router-dom';
 const formatCurrency = (num) =>
-    `$${num.toFixed(2)}`; 
+    `${num.toFixed(2)} tk`; 
 
 
 
@@ -23,10 +26,20 @@ const SummarySidebar = ({
         () => Math.max(0, subtotal + shippingCost - discount),
         [subtotal, shippingCost, discount]
     );
+    const cartProducts = useSelector(state => state.cart.cartProducts);
+    const [totalCartPrice, setTotalCartPrice] = useState(0);
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        setTotalCartPrice(0);
+        for (let cartProduct in cartProducts) {
+            setTotalCartPrice(prev => prev + cartProducts[cartProduct].price * cartProducts[cartProduct].cartQuantity)
+        }
+    }, [cartProducts]);
 
     return (
         <div className="w-full max-w-md flex-shrink-0 space-y-6">
-            <div className="bg-white rounded-xl p-6 shadow-md">
+            {/* <div className="bg-white rounded-xl p-6 shadow-md">
                 <h2 className="text-lg font-semibold mb-4">Calculated Shipping</h2>
                 <div className="space-y-3">
                     <div>
@@ -71,9 +84,9 @@ const SummarySidebar = ({
                         Update
                     </button>
                 </div>
-            </div>
+            </div> */}
 
-            <div className="bg-white rounded-xl p-6 shadow-md">
+            {/* <div className="bg-white rounded-xl p-6 shadow-md">
                 <h2 className="text-lg font-semibold mb-2">Coupon Code</h2>
                 <p className="text-xs text-gray-500 mb-3">
                     Enter your coupon code to get discount on this order.
@@ -93,19 +106,19 @@ const SummarySidebar = ({
                         Apply
                     </button>
                 </div>
-            </div>
+            </div> */}
 
             <div className="bg-[#fff3e0] rounded-xl p-6 shadow-md">
                 <h2 className="text-lg font-semibold mb-4">Cart Total</h2>
                 <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
                         <span>Cart Subtotal</span>
-                        <span>{formatCurrency(subtotal)}</span>
+                        <span>{formatCurrency(totalCartPrice)}</span>
                     </div>
-                    <div className="flex justify-between">
+                    {/* <div className="flex justify-between">
                         <span>Design by Flutertop</span>
                         <span className="text-green-600">Free</span>
-                    </div>
+                    </div> */}
                     <div className="flex justify-between">
                         <span>Discount</span>
                         <span className="text-red-600">-{formatCurrency(discount)}</span>
@@ -116,10 +129,10 @@ const SummarySidebar = ({
                     </div>
                     <div className="border-t pt-3 flex justify-between font-semibold">
                         <span>Cart Total</span>
-                        <span>{formatCurrency(total)}</span>
+                        <span>{formatCurrency(totalCartPrice)}</span>
                     </div>
                 </div>
-                <button className="w-full mt-5 bg-black text-white rounded-full py-3 font-semibold hover:brightness-105 transition">
+                <button className="w-full mt-5 bg-black text-white rounded-full py-3 font-semibold hover:brightness-105 transition cursor-pointer" onClick={()=> navigate('/shipping')}>
                     Checkout
                 </button>
             </div>

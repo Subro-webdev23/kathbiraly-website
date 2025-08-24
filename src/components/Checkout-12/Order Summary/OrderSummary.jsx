@@ -1,8 +1,25 @@
 import { Delete } from 'lucide-react';
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { LuTrash2 } from 'react-icons/lu';
 
+import { useSelector, useDispatch } from 'react-redux';
+import { cartAddProduct, decreamentQtyFromCart, removeFromCart } from '../../../redux';
+import domain from '../../../api/domain';
+
+
 const OrderSummary = ({ odi, paidThrough }) => {
+
+    const cartProducts = useSelector(state => state.cart.cartProducts);
+    const [totalCartPrice, setTotalCartPrice] = useState(0);
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        setTotalCartPrice(0);
+        for (let cartProduct in cartProducts) {
+            setTotalCartPrice(prev => prev + cartProducts[cartProduct].price * cartProducts[cartProduct].cartQuantity)
+        }
+    }, [cartProducts]);
+
     return (
         <div className="lg:w-4/12 border-3 rounded-xl border-gray-200 p-8">
             <div className="flex justify-between items-center mb-6">
@@ -17,7 +34,20 @@ const OrderSummary = ({ odi, paidThrough }) => {
 
             {/* Order Items */}
             <div className="space-y-5 mb-8">
-                <div className="flex items-center">
+                {
+                    Object.entries(cartProducts).map(cartProduct =>
+                        <div className="flex items-center">
+                            <img src={cartProduct[1].image ? `${domain}/${cartProduct[1].image}` : ""} alt={cartProduct[1].name} className="w-16 h-16 rounded-md mr-4 object-cover" />
+                            <div className="flex-1">
+                                <p className="text-gray-800 font-medium">{cartProduct[1].name}</p>
+                                <p className="text-gray-500 text-sm">৳ {cartProduct[1].price} x {cartProduct[1].cartQuantity}</p>
+                            </div>
+                            <p className="text-gray-800 font-semibold text-lg">৳ {cartProduct[1].cartQuantity * cartProduct[1].price}</p>
+                            {odi || paidThrough ? "" : <button className="text-red-500 cursor-pointer ml-4" onClick={() => dispatch(removeFromCart(cartProduct[1]))}><LuTrash2 /></button>}
+                        </div>
+                    )
+                }
+                {/* <div className="flex items-center">
                     <img src="https://placehold.co/70x70/E0E0E0/333333?text=T" alt="Off White Trendy T-shirtsz" className="w-16 h-16 rounded-md mr-4 object-cover" />
                     <div className="flex-1">
                         <p className="text-gray-800 font-medium">Off White Trendy T-shirtsz</p>
@@ -43,12 +73,12 @@ const OrderSummary = ({ odi, paidThrough }) => {
                     </div>
                     <p className="text-gray-800 font-semibold text-lg">৳ 1,400</p>
                     {odi || paidThrough ? "" : <button className="text-red-500 cursor-pointer ml-4"><LuTrash2 /></button>}
-                </div>
+                </div> */}
             </div>
 
             {/* Price Details */}
             <div className="space-y-3 text-gray-700 text-base">
-                <div className="flex justify-between">
+                {/* <div className="flex justify-between">
                     <span>Delivery</span>
                     <span>৳ 80.00</span>
                 </div>
@@ -59,10 +89,10 @@ const OrderSummary = ({ odi, paidThrough }) => {
                 <div className="flex justify-between">
                     <span>VAT (5%)</span>
                     <span>N/A</span>
-                </div>
+                </div> */}
                 <div className="flex justify-between font-bold text-xl text-gray-800 pt-4 border-t border-gray-200 mt-4">
                     <span>Total</span>
-                    <span>৳ 4,080.00</span>
+                    <span>৳ {totalCartPrice}</span>
                 </div>
             </div>
         </div>

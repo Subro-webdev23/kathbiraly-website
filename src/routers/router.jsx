@@ -43,10 +43,10 @@ const router = createBrowserRouter([
                 path: '/thank-you',
                 element: <ThankYouPage />
             },
-            {
-                path: '/cart',
-                element: <CartItem />
-            },
+            // {
+            //     path: '/cart',
+            //     element: <CartItem />
+            // },
             {
                 path: '/shipping',
                 element: <Checkout>

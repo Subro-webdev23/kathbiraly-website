@@ -1,6 +1,8 @@
-import { useState, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import CartItem from "../components/cart/CartItem";
 import SummarySidebar from "../components/cart/SummarySlider";
+import { useSelector, useDispatch } from 'react-redux';
+import { cartAddProduct, decreamentQtyFromCart, removeFromCart } from '../redux';
 
 
 const defaultItems = [
@@ -57,6 +59,17 @@ const ShoppingCart = () => {
     const [zip, setZip] = useState("");
     const [shippingCost, setShippingCost] = useState(0);
 
+    const cartProducts = useSelector(state => state.cart.cartProducts);
+    const [totalCartPrice, setTotalCartPrice] = useState(0);
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        setTotalCartPrice(0);
+        for (let cartProduct in cartProducts) {
+            setTotalCartPrice(prev => prev + cartProducts[cartProduct].price * cartProducts[cartProduct].cartQuantity)
+        }
+    }, [cartProducts]);
+
     const subtotal = useMemo(
         () => items.reduce((acc, it) => acc + it.price * it.quantity, 0),
         [items]
@@ -101,17 +114,17 @@ const ShoppingCart = () => {
                         <div>
                             <h1 className="text-2xl font-bold">Shopping Bag</h1>
                             <p className="text-sm text-gray-500 mt-1">
-                                {items.length} item{items.length !== 1 && "s"} in your bag.
+                                {Object.entries(cartProducts).length} item{Object.entries(cartProducts).length !== 1 && "s"} in your bag.
                             </p>
                         </div>
                     </div>
 
                     <div className="divide-y divide-gray-200">
-                        {items.length ? (
-                            items.map((it) => (
+                        {Object.entries(cartProducts).length ? (
+                            Object.entries(cartProducts).map((it) => (
                                 <CartItem
-                                    key={it.id}
-                                    item={it}
+                                    key={it[1].id}
+                                    item={it[1]}
                                     onQuantityChange={handleQuantityChange}
                                     onRemove={handleRemove}
                                 />

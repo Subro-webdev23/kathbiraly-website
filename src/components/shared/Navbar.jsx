@@ -1,12 +1,16 @@
 import { LogIn, Search, ShoppingCart, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { useDispatch, useSelector } from 'react-redux';
+import { cartAddProduct, decreamentQtyFromCart } from '../../redux';
 
 const Navbar = () => {
     const [categories, setCategories] = useState([]);
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+    const cartProducts = useSelector(state => state.cart.cartProducts);
 
     useEffect(() => {
+        console.log(cartProducts)
         fetch("/goods.json")
             .then((res) => res.json())
             .then((data) => {
@@ -72,7 +76,7 @@ const Navbar = () => {
                     <button className="p-3 bg-gray-800 text-white border rounded-xl">
                         <Link to={"/cart"} className="flex gap-1 items-center">
                             <ShoppingCart />
-                            <div className="badge font-bold badge-xs">2</div>
+                            <div className="badge font-bold badge-xs">{Object.entries(cartProducts).length}</div>
                         </Link>
                     </button>
                 </div>

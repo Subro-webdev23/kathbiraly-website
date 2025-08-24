@@ -2,15 +2,19 @@ import { Rating } from "@smastrom/react-rating";
 import "@smastrom/react-rating/style.css";
 import { useNavigate } from "react-router-dom";
 import domain from "../../api/domain";
+import { useDispatch, useSelector } from 'react-redux';
+import { cartAddProduct, decreamentQtyFromCart } from '../../redux';
 
 const ProductCard = ({ item }) => {
     const navigate = useNavigate();
+    const dispatch = useDispatch();
     // console.log("ProductCard item:", item);
     
     const handleDetails = (id) => {
         navigate(`/product-details/${id}`);
     };
     const handleBuyNow = () => {
+        dispatch(cartAddProduct(item))
         navigate("/shipping", { state: { product: item } });
     };
 

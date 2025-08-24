@@ -1,15 +1,19 @@
 import { FiMinus, FiPlus } from "react-icons/fi";
+import { useSelector, useDispatch } from 'react-redux';
+import { cartAddProduct, decreamentQtyFromCart, removeFromCart } from '../../redux';
+import domain from "../../api/domain";
 
 const formatCurrency = (num) =>
-    `$${num.toFixed(2)}`; 
+    `${num.toFixed(2)} tk`; 
 
 const CartItem = ({ item, onQuantityChange, onRemove }) => {
+    const dispatch = useDispatch();
     return (
         <div className="flex flex-col md:flex-row gap-4 py-6 border-b last:border-b-0">
             {/* Image */}
             <div className="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden bg-gray-100">
                 <img
-                    src={item.image}
+                    src={item.image ? `${domain}/${item.image}` : ""}
                     alt={item.name}
                     className="object-cover w-full h-full"
                 />
@@ -33,17 +37,17 @@ const CartItem = ({ item, onQuantityChange, onRemove }) => {
                     <div className="flex items-center border rounded-md overflow-hidden w-max">
                         <button
                             onClick={() =>
-                                onQuantityChange(item.id, Math.max(1, item.quantity - 1))
+                                dispatch(decreamentQtyFromCart(item))
                             }
-                            className="px-3 py-1 hover:bg-gray-100"
+                            className="px-3 py-1 hover:bg-gray-100 cursor-pointer"
                             aria-label="decrease"
                         >
                             <FiMinus />
                         </button>
-                        <div className="px-4 py-1">{item.quantity}</div>
+                        <div className="px-4 py-1">{item.cartQuantity}</div>
                         <button
-                            onClick={() => onQuantityChange(item.id, item.quantity + 1)}
-                            className="px-3 py-1 hover:bg-gray-100"
+                            onClick={() => dispatch(cartAddProduct(item))}
+                            className="px-3 py-1 hover:bg-gray-100 cursor-pointer"
                             aria-label="increase"
                         >
                             <FiPlus />
@@ -54,12 +58,12 @@ const CartItem = ({ item, onQuantityChange, onRemove }) => {
                             Price: <span className="font-medium">{formatCurrency(item.price)}</span>
                         </div>
                         <div className="text-sm font-semibold">
-                            Total: {formatCurrency(item.price * item.quantity)}
+                            Total: {formatCurrency(item.price * item.cartQuantity)}
                         </div>
                     </div>
                     <button
-                        onClick={() => onRemove(item.id)}
-                        className="text-xs text-red-500 hover:underline"
+                        onClick={() => dispatch(removeFromCart(item))}
+                        className="text-xs text-red-500 hover:underline cursor-pointer"
                     >
                         Remove
                     </button>
