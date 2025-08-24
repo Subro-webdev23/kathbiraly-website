@@ -10,13 +10,6 @@ const Banner = () => {
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
-    // fetch("/goods.json")
-    //     .then((res) => res.json())
-    //     .then((data) => {
-    //         // Extract unique category names
-    //         const uniqueCategories = [...new Set(data.map(item => item.category))];
-    //         setCategories(uniqueCategories);
-    //     });
     getCategories()
       .then((data) => {
         setCategories(data.data);
