@@ -7,11 +7,15 @@ const ProductActions = ({ product }) => {
     const navigate = useNavigate();
 
     const handleQuantityChange = (type) => {
-        if (type === 'increment' && quantity < product.inStock) {
+        // console.log(type);
+
+        if (type === 'increment' && quantity < product.stock) {
             setQuantity(prev => prev + 1);
         } else if (type === 'decrement' && quantity > 1) {
             setQuantity(prev => prev - 1);
         }
+        // console.log(quantity);
+
     };
 
     const handleAddToCart = () => {

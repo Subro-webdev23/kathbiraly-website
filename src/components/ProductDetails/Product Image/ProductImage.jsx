@@ -6,7 +6,7 @@ const ProductImage = ({ product, discount = 20 }) => {
     const [mainImage, setMainImage] = useState(product.image);
     // console.log(product.images[0], 'dd');
     // console.log(mainImage);
-    const images = [product?.image2, product?.image3, product?.image4];
+    const images = [product?.image, product?.image2, product?.image3, product?.image4];
 
 
     return (
