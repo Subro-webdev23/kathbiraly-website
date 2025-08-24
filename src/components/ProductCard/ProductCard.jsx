@@ -59,12 +59,14 @@ const ProductCard = ({ item }) => {
                         </div>
 
                         {/* Title */}
-                        <h2
+                        <div className="h-15">
+                            <h2
                             onClick={() => handleDetails(id)}
                             className="cursor-pointer font-bold text-base md:text-lg text-gray-700 line-clamp-2 hover:text-amber-600"
                         >
                             {name}
                         </h2>
+                        </div>
                         <p className="text-sm text-gray-500">{stock} piece</p>
 
                         {/* Price + Button */}
