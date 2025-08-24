@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
+import domain from '../../../api/domain';
 
 
-const ProductImage = ({ product }) => {
+const ProductImage = ({ product, discount = 20 }) => {
     // const [mainImage, setMainImage] = useState(product.image);
     // console.log(product.images[0], 'dd');
     // console.log(mainImage);
@@ -11,14 +12,14 @@ const ProductImage = ({ product }) => {
         <div className="lg:w-1/2 flex flex-col items-center">
             <div className="relative w-full rounded-2xl overflow-hidden shadow-lg mb-4">
                 <img
-                    src={product?.image}
+                    src={domain + "/" + product?.image}
                     // src={mainImage ? mainImage : product?.image}
                     // alt={product?.name}
-                    className="w-full h-auto object-cover rounded-2xl"
+                    className="w-full h-auto md:h-[550px] object-cover rounded-2xl"
 
                 />
                 <div className="absolute top-4 left-4 bg-gradient-to-r from-red-500 to-red-700 text-white text-sm font-bold px-3 py-1 rounded-full">
-                    {/* {product?.discount} */}20% OFF
+                    {discount}% OFF
                 </div>
             </div>
             <div className="flex justify-center flex-wrap gap-2 w-full">

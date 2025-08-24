@@ -34,7 +34,7 @@ const ProductOverview = ({ product }) => {
             </div>
             <div className="flex flex-col lg:flex-row gap-10">
                 {activeTab === 'description' && (
-                    <div className="text-gray-700 leading-relaxed">
+                    <div className="text-gray-700 w-full leading-relaxed">
                         <ProductDescription product={product} />
                     </div>
                 )}

@@ -54,12 +54,12 @@ const ProductDetails = () => {
         if (id) {
             getSingleProduct(id)
                 .then((data) => {
-                    console.log(data, 'single product');                    
-                    
-                    setSignleProduct({...data.data, rating: 5, reviews:500});
+                    console.log(data, 'single product');
+
+                    setSignleProduct({ ...data.data, rating: 5, reviews: 500 });
                 })
         } else {
-            setSignleProduct(product);
+            // setSignleProduct(product);
         }
     }, [id]);
     console.log(signleProduct);
