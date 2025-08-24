@@ -75,13 +75,13 @@ const ProductActions = ({ product }) => {
 
             {/* Price */}
             <div className="flex items-baseline mb-6">
-                <span className="text-3xl sm:text-4xl font-bold text-gray-900">৳{product.currentPrice}</span>
-                <span className="text-base sm:text-lg text-gray-400 line-through ml-3">৳{product.oldPrice}</span>
+                <span className="text-3xl sm:text-4xl font-bold text-gray-900">৳{product.price - product.discountPrice}</span>
+                <span className="text-base sm:text-lg text-gray-400 line-through ml-3">৳{product.price}</span>
             </div>
 
             {/* Quantity Selector */}
             <div className="flex items-center mb-6">
-                <span className="text-gray-700 font-medium mr-4">Quantity:</span>
+                <span className="text-gray-700 font-medium mr-4">Quantity: </span>
                 <div className="flex items-center border border-gray-300 rounded-lg overflow-hidden">
                     <button
                         onClick={() => handleQuantityChange('decrement')}
@@ -102,7 +102,7 @@ const ProductActions = ({ product }) => {
                         <Plus size={18} />
                     </button>
                 </div>
-                <span className="text-gray-700 font-medium ml-4">Unit: Pcs</span>
+                <span className="text-gray-700 font-medium ml-4">Unit: {product.stock} Pcs</span>
                 <span className="text-green-600 flex items-center ml-auto font-medium">
                     <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"></path>
@@ -140,7 +140,7 @@ const ProductActions = ({ product }) => {
                 <div className="flex items-center text-gray-700">
                     <span className="font-semibold mr-2">For Any Query:</span>
                     <span className="flex items-center text-blue-600 font-medium cursor-pointer hover:underline" onClick={() => copyToClipboard(product.phoneNumber)}>
-                        <Phone size={18} className="mr-1" /> {product.phoneNumber}
+                        <Phone size={18} className="mr-1" /> 01328 519 407
                     </span>
                     <button
                         onClick={() => copyToClipboard(product.phoneNumber)}

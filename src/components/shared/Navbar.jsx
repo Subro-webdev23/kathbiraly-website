@@ -1,6 +1,7 @@
 import { LogIn, Search, ShoppingCart, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { getCategories } from "../../api/categoryApi";
 import { useDispatch, useSelector } from 'react-redux';
 import { cartAddProduct, decreamentQtyFromCart } from '../../redux';
 
@@ -10,23 +11,14 @@ const Navbar = () => {
     const cartProducts = useSelector(state => state.cart.cartProducts);
 
     useEffect(() => {
-        console.log(cartProducts)
-        fetch("/goods.json")
-            .then((res) => res.json())
+        getCategories()
             .then((data) => {
+                setCategories(data.data);
+                console.log("Category", data.data);
 
-                const categoryMap = new Map();
-
-                data.forEach(item => {
-                    if (!categoryMap.has(item.category)) {
-                        categoryMap.set(item.category, {
-                            category: item.category,
-                            categoryIcon: item.categoryIcon
-                        });
-                    }
-                });
-
-                setCategories(Array.from(categoryMap.values()));
+            })
+            .catch((error) => {
+                console.error("Error fetching users:", error);
             });
     }, []);
 
@@ -105,11 +97,11 @@ const Navbar = () => {
                                 onClick={() => setIsSidebarOpen(false)}
                             >
                                 <img
-                                    src={cat.categoryIcon}
+                                    src={cat.icon}
                                     alt={cat.category}
                                     className="w-10 h-5 top-0 object-cover"
                                 />
-                                <span>{cat.category}</span>
+                                <span>{cat.name}</span>
                             </Link>
                         </li>
                     ))}
