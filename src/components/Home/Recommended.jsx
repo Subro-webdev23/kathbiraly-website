@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import ProductCard from "../ProductCard/ProductCard";
+import { getProducts } from "../../api/productApi";
 
 
 const Recommended = () => {
     const [products, setProducts] = useState([])
     useEffect(() => {
-        fetch('/recommended.json')
-            .then((res) => res.json())
-            .then((data) => setProducts(data))
+        getProducts()
+            .then((data) => setProducts(data.data.slice(0, 4)))
     }, [])
     return (
 
