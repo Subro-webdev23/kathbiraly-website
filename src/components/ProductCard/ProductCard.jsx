@@ -9,9 +9,10 @@ const ProductCard = ({ item }) => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     // console.log("ProductCard item:", item);
-    
+
     const handleDetails = (id) => {
         navigate(`/product-details/${id}`);
+        window.scrollTo({ top: 0, behavior: "smooth" });
     };
     const handleBuyNow = () => {
         dispatch(cartAddProduct(item))
@@ -29,9 +30,9 @@ const ProductCard = ({ item }) => {
         name,
         discountPrice,
         price,
-        currentPrice=price-discountPrice,
+        currentPrice = price - discountPrice,
         stock,
-        discount=((100*discountPrice)/price).toFixed(2),
+        discount = ((100 * discountPrice) / price).toFixed(2),
     } = item || {};
 
     return (
@@ -50,7 +51,7 @@ const ProductCard = ({ item }) => {
                         <img
                             onClick={() => handleDetails(id)}
                             className="w-full h-44 sm:h-52 md:h-56 lg:h-60 object-cover group-hover:scale-105 transition duration-300 rounded-t-xl cursor-pointer"
-                            src={domain + "/"+ image || image2 || image3 || image4}
+                            src={domain + "/" + image || image2 || image3 || image4}
                             alt={name}
                         />
                     </figure>
@@ -65,11 +66,11 @@ const ProductCard = ({ item }) => {
                         {/* Title */}
                         <div className="h-15">
                             <h2
-                            onClick={() => handleDetails(id)}
-                            className="cursor-pointer font-bold text-base md:text-lg text-gray-700 line-clamp-2 hover:text-amber-600"
-                        >
-                            {name}
-                        </h2>
+                                onClick={() => handleDetails(id)}
+                                className="cursor-pointer font-bold text-base md:text-lg text-gray-700 line-clamp-2 hover:text-amber-600"
+                            >
+                                {name}
+                            </h2>
                         </div>
                         <p className="text-sm text-gray-500">{stock} piece</p>
 
