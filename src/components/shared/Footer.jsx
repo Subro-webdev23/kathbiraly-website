@@ -94,11 +94,7 @@ const Footer = () => {
                     Privacy Policy
                   </a>
                 </li>
-                <li>
-                  <a href="#" className="hover:text-amber-500 hover:underline">
-                    License & Certification
-                  </a>
-                </li>
+
               </ul>
             </div>
             <div>
