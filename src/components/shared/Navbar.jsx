@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { getCategories } from "../../api/categoryApi";
 import { useDispatch, useSelector } from 'react-redux';
 import { cartAddProduct, decreamentQtyFromCart } from '../../redux';
+import SearchBar from "./SearchBar";
 
 const Navbar = () => {
     const [categories, setCategories] = useState([]);
@@ -42,7 +43,7 @@ const Navbar = () => {
                 </div>
 
                 {/* Center */}
-                <div className="navbar-center hidden lg:flex">
+                {/* <div className="navbar-center hidden lg:flex">
                     <div className="flex justify-center items-center px-4">
                         <div className="flex w-xl">
                             <input
@@ -55,7 +56,8 @@ const Navbar = () => {
                             </button>
                         </div>
                     </div>
-                </div>
+                </div> */}
+                <SearchBar/>
 
                 {/* Right Side */}
                 <div className="navbar-end gap-4">

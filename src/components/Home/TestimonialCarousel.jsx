@@ -53,7 +53,7 @@ const TestimonialCarousel = () => {
       {/* Swiper */}
       <Swiper
         loop={true}
-        loopFillGroupWithBlank={true}
+        // loopFillGroupWithBlank={true}
         pagination={{
           clickable: true,
         }}
