@@ -3,7 +3,7 @@ import { FaFacebookF, FaInstagram, FaYoutube, FaCcVisa } from "react-icons/fa";
 const Footer = () => {
   return (
     <footer className="bg-[#0f1f3c] text-[#f5f7fa]">
-      <div className="max-w-7xl mx-auto px-6  py-14">
+      <div className="max-w-7xl mx-auto px-6 pt-10 py-5">
         <div className="flex flex-col md:flex-row gap-10 md:gap-20">
           {/* Left block: Logo + Info + Socials */}
           <div className="flex-1 min-w-[220px]">
@@ -94,11 +94,7 @@ const Footer = () => {
                     Privacy Policy
                   </a>
                 </li>
-                <li>
-                  <a href="#" className="hover:text-amber-500 hover:underline">
-                    License & Certification
-                  </a>
-                </li>
+
               </ul>
             </div>
             <div>
