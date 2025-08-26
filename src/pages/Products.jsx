@@ -1,4 +1,4 @@
-// ProductsPage.jsx
+
 import { useSearchParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import ProductCard from "../components/ProductCard/ProductCard";
