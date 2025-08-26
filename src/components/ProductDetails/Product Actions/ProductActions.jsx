@@ -1,10 +1,12 @@
-import { Heart, Minus, Phone, Plus, Share2, ShoppingCart, Star } from 'lucide-react';
+import { Check, Heart, Minus, Phone, Plus, Share2, ShoppingCart, Star } from 'lucide-react';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const ProductActions = ({ product }) => {
     const [quantity, setQuantity] = useState(1);
+    const [copied, setCopied] = useState(false);
     const navigate = useNavigate();
+    const phoneNumber = "+880 1328 519 407";
 
     const handleQuantityChange = (type) => {
         // console.log(type);
@@ -30,19 +32,20 @@ const ProductActions = ({ product }) => {
     };
 
     const copyToClipboard = (text) => {
-        const textarea = document.createElement('textarea');
+        const textarea = document.createElement("textarea");
         textarea.value = text;
         document.body.appendChild(textarea);
         textarea.select();
         try {
-
-            console.log('Phone number copied to clipboard!');
-
+            document.execCommand("copy");
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000); // revert after 2 seconds
         } catch (err) {
-            console.error('Failed to copy text: ', err);
+            console.error("Failed to copy text: ", err);
         }
         document.body.removeChild(textarea);
     };
+
     return (
         <div className="lg:w-1/2 flex flex-col">
             <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">{product?.name}</h1>
@@ -132,28 +135,49 @@ const ProductActions = ({ product }) => {
             <div className="space-y-3 bg-orange-500/10 p-8 rounded-2xl text-gray-700 mb-8">
                 <p className="font-semibold">Delivery Charge:</p>
                 <ul className="list-disc list-inside ml-4 space-y-1">
-                    <li>Inside Dhaka: {product?.deliveryCharge?.insideDhaka}</li>
-                    <li>Outside Dhaka: {product?.deliveryCharge?.outsideDhaka}</li>
+                    <li>Inside Dhaka: 90 Taka</li>
+                    <li>Outside Dhaka: 150 Taka</li>
                 </ul>
                 <p className="font-semibold mt-4">Delivery Timeline:</p>
                 <ul className="list-disc list-inside ml-4 space-y-1">
-                    <li>Inside Dhaka: {product?.deliveryTimeline?.insideDhaka}</li>
-                    <li>Outside Dhaka: {product?.deliveryTimeline?.outsideDhaka}</li>
+                    <li>Inside Dhaka: 1 Days</li>
+                    <li>Outside Dhaka: 3 Days</li>
                 </ul>
                 {/* For Any Query */}
                 <div className="flex items-center text-gray-700">
                     <span className="font-semibold mr-2">For Any Query:</span>
-                    <span className="flex items-center text-blue-600 font-medium cursor-pointer hover:underline" onClick={() => copyToClipboard(product.phoneNumber)}>
-                        <Phone size={18} className="mr-1" /> 01328 519 407
+                    <span
+                        className="flex items-center text-blue-600 font-medium cursor-pointer hover:underline"
+                        onClick={() => copyToClipboard(phoneNumber)}
+                    >
+                        <Phone size={18} className="mr-1" /> {phoneNumber}
                     </span>
                     <button
-                        onClick={() => copyToClipboard(product.phoneNumber)}
-                        className="ml-2 p-1 rounded-md bg-gray-200 hover:bg-gray-300 transition-colors"
+                        onClick={() => copyToClipboard(phoneNumber)}
+                        className="ml-2 p-1 rounded-md cursor-pointer bg-gray-200 hover:bg-gray-300 transition-colors flex items-center justify-center"
                         title="Copy to clipboard"
                     >
-                        <svg className="w-4 h-4 text-gray-600 cursor-pointer" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
-                        </svg>
+                        {copied ? (
+                            <Check
+                                size={18}
+                                className="text-green-500"
+                            />
+                        ) : (
+                            <svg
+                                className="w-3 h-3 text-gray-600"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+                                ></path>
+                            </svg>
+                        )}
                     </button>
                 </div>
             </div>

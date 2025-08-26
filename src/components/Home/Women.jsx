@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import ProductCard from "../ProductCard/ProductCard";
 import { Link } from "react-router-dom";
+import { getCategoryWomen } from "../../api/categoryApi";
 
 const Women = () => {
     const [products, setProducts] = useState([]);
     useEffect(() => {
-        fetch(`http://18.141.225.53:3000/products/category-search/women`)
-            .then((res) => res.json())
+        getCategoryWomen()
             .then((data) => {
                 // console.log(data.data);
 

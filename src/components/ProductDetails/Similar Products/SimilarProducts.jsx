@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, Heart } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import ProductCard from '../../ProductCard/ProductCard';
 import { Link } from 'react-router-dom';
+import { getCategory } from '../../../api/categoryApi';
 
 const SimilarProducts = ({ category }) => {
 
@@ -42,8 +43,7 @@ const SimilarProducts = ({ category }) => {
     // ];
 
     useEffect(() => {
-        fetch(`http://18.141.225.53:3000/products/category-search/${category}`)
-            .then((res) => res.json())
+        getCategory(category)
             .then((data) => {
                 // console.log(data.data);
 
