@@ -1,11 +1,14 @@
 import { Check, Heart, Minus, Phone, Plus, Share2, ShoppingCart, Star } from 'lucide-react';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { cartAddProduct } from '../../../redux';
+import { useDispatch } from 'react-redux';
 
 const ProductActions = ({ product }) => {
     const [quantity, setQuantity] = useState(1);
     const [copied, setCopied] = useState(false);
     const navigate = useNavigate();
+    const dispatch = useDispatch();
     const phoneNumber = "+880 1328 519 407";
 
     const handleQuantityChange = (type) => {
@@ -41,9 +44,8 @@ const ProductActions = ({ product }) => {
     };
 
     const handleBuyNow = () => {
-        navigate('/shipping')
-        console.log(`Buying ${quantity} of ${product.name} now.`);
-        // Buy now logic here
+        dispatch(cartAddProduct(product))
+        navigate("/shipping", { state: { product: product } });
     };
 
     const copyToClipboard = (text) => {
