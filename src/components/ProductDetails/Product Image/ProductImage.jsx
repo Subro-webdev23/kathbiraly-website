@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import domain from '../../../api/domain';
 
 
-const ProductImage = ({ product, discount = 20 }) => {
+const ProductImage = ({ product }) => {
     const [mainImage, setMainImage] = useState(product.image);
     // console.log(product.images[0], 'dd');
     // console.log(mainImage);
@@ -20,7 +20,7 @@ const ProductImage = ({ product, discount = 20 }) => {
 
                 />
                 <div className="absolute top-4 left-4 bg-gradient-to-r from-red-500 to-red-700 text-white text-sm font-bold px-3 py-1 rounded-full">
-                    {discount}% OFF
+                    {((100 * product.discountPrice) / product.price).toFixed(2)} % OFF
                 </div>
             </div>
             <div className="flex justify-center flex-wrap gap-2 w-full">

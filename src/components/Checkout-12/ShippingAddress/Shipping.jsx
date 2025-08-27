@@ -61,11 +61,11 @@ const Shipping = () => {
                 <div className="grid md:grid-cols-2 gap-3">
                     <div>
                         <label className="label">
-                            Upozilla <span className="text-red-500">*</span>
+                            Upazila <span className="text-red-500">*</span>
                         </label>
                         <select className="w-full border border-gray-300 rounded-md px-4 py-3">
-                            <option value="" className='border border-gray-300 rounded-md px-4 py-3'>Upozilla-1</option>
-                            <option value="" className='border border-gray-300 rounded-md px-4 py-3'>Upozilla-2</option>
+                            <option value="" className='border border-gray-300 rounded-md px-4 py-3'>Upazila-1</option>
+                            <option value="" className='border border-gray-300 rounded-md px-4 py-3'>Upazila-2</option>
                         </select>
                     </div>
                     <div>

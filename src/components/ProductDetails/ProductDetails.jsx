@@ -62,7 +62,7 @@ const ProductDetails = () => {
             // setSignleProduct(product);
         }
     }, [id]);
-    console.log(signleProduct);
+
 
 
 
@@ -81,7 +81,7 @@ const ProductDetails = () => {
             </div>
             {/* Product Overview */}
             <ProductOverview product={signleProduct} />
-            <SimilarProducts />
+            <SimilarProducts category={signleProduct?.category?.name} />
 
         </div>
     );

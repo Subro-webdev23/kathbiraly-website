@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { getCategories } from "../../api/categoryApi";
 import { useDispatch, useSelector } from "react-redux";
 import { cartAddProduct, decreamentQtyFromCart } from "../../redux";
+import SearchBar from "./SearchBar";
 
 const Navbar = () => {
   const [categories, setCategories] = useState([]);
@@ -41,20 +42,21 @@ const Navbar = () => {
         </div>
 
         {/* Center */}
-        <div className="navbar-center hidden lg:flex">
-          <div className="flex justify-center items-center px-4">
-            <div className="flex w-xl">
-              <input
-                type="text"
-                placeholder="Search Products..."
-                className="input input-bordered w-full h-12 text-lg border-2 focus:border-amber-600 focus:outline-none rounded-l-md"
-              />
-              <button className="btn h-12 px-6 bg-amber-500 -ml-2 hover:bg-amber-600 text-white rounded-r-md rounded-l-none text-lg">
-                <Search size={22} />
-              </button>
-            </div>
-          </div>
-        </div>
+        {/* <div className="navbar-center hidden lg:flex">
+                    <div className="flex justify-center items-center px-4">
+                        <div className="flex w-xl">
+                            <input
+                                type="text"
+                                placeholder="Search Products..."
+                                className="input input-bordered w-full h-12 text-lg border-2 focus:border-amber-600 focus:outline-none rounded-l-md"
+                            />
+                            <button className="btn h-12 px-6 bg-amber-500 -ml-2 hover:bg-amber-600 text-white rounded-r-md rounded-l-none text-lg">
+                                <Search size={22} />
+                            </button>
+                        </div>
+                    </div>
+                </div> */}
+        <SearchBar />
 
         {/* Right Side */}
         <div className="navbar-end gap-4">
@@ -117,6 +119,83 @@ const Navbar = () => {
         />
       )}
     </div>
+
+    // {/* Center */}
+    // <div className="navbar-center hidden lg:flex">
+    //   <div className="flex justify-center items-center px-4">
+    //     <div className="flex w-xl">
+    //       <input
+    //         type="text"
+    //         placeholder="Search Products..."
+    //         className="input input-bordered w-full h-12 text-lg border-2 focus:border-amber-600 focus:outline-none rounded-l-md"
+    //       />
+    //       <button className="btn h-12 px-6 bg-amber-500 -ml-2 hover:bg-amber-600 text-white rounded-r-md rounded-l-none text-lg">
+    //         <Search size={22} />
+    //       </button>
+    //     </div>
+    //   </div>
+    // </div>
+
+    //   {/* Right Side */}
+    //   <div className="navbar-end gap-4">
+    //     <button className="p-3 bg-white border-gray-100 border rounded-xl">
+    //       <Link className="flex items-center gap-1">
+    //         <LogIn />
+    //         Login
+    //       </Link>
+    //     </button>
+    //     <button className="p-3 bg-gray-800 text-white border rounded-xl">
+    //       <Link to={"/cart"} className="flex gap-1 items-center">
+    //         <ShoppingCart />
+    //         <div className="badge font-bold badge-xs">
+    //           {Object.entries(cartProducts).length}
+    //         </div>
+    //       </Link>
+    //     </button>
+    //   </div>
+    // </div>
+
+    // {/* Sidebar */}
+    // <div
+    //   className={`fixed top-0 left-0 h-full w-64 bg-white shadow-lg transform transition-transform duration-300 z-[100]
+    //           ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
+    // >
+    //   {/* Sidebar Header */}
+    //   <div className="flex items-center justify-between p-4 border-b">
+    //     <h2 className="text-lg font-bold">Categories</h2>
+    //     <button onClick={() => setIsSidebarOpen(false)}>
+    //       <X className="h-6 w-6" />
+    //     </button>
+    //   </div>
+
+    //   {/* Sidebar Links */}
+    //   <ul className="p-4 space-y-3">
+    //     {categories.map((cat, index) => (
+    //       <li key={index}>
+    //         <Link
+    //           to={`/category/${cat.category}`}
+    //           className="flex items-center gap-3 text-gray-700 hover:text-amber-600"
+    //           onClick={() => setIsSidebarOpen(false)}
+    //         >
+    //           <img
+    //             src={cat.icon}
+    //             alt={cat.category}
+    //             className="w-10 h-5 top-0 object-cover"
+    //           />
+    //           <span>{cat.name}</span>
+    //         </Link>
+    //       </li>
+    //     ))}
+    //   </ul>
+    // </div>
+
+    // {/* Overlay */}
+    // {isSidebarOpen && (
+    //   <div
+    //     onClick={() => setIsSidebarOpen(false)}
+    //     className="fixed inset-0 bg-[#00000080] bg-opacity-40 z-[90]"
+    //   />
+    // )}
   );
 };
 

@@ -19,7 +19,7 @@ const ProductOverview = ({ product }) => {
                         Description
                     </button>
                 </div>
-                <div>
+                {/* <div>
                     <button
                         onClick={() => setActiveTab('reviews')}
                         className={`
@@ -30,7 +30,7 @@ const ProductOverview = ({ product }) => {
                     >
                         Reviews & Ratings
                     </button>
-                </div>
+                </div> */}
             </div>
             <div className="flex flex-col lg:flex-row gap-10">
                 {activeTab === 'description' && (
