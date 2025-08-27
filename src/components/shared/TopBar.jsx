@@ -8,7 +8,7 @@ const TopBar = () => {
       <div className="max-w-7xl mx-auto px-3 flex justify-between">
         <ul className="flex gap-5">
           <li>
-            <Link>Help & Support</Link>
+            <Link to="/contact-us">Help & Support</Link>
           </li>
           <li>
             <Link to="/contact-us">Seller Center</Link>
