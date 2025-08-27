@@ -92,9 +92,9 @@ const ProductActions = ({ product }) => {
                     >
                         <Share2 size={20} /> <span className="text-orange-500">Share</span>
                     </button>
-                    <button className="text-gray-600 hover:text-orange-500 cursor-pointer transition-colors">
+                    {/* <button className="text-gray-600 hover:text-orange-500 cursor-pointer transition-colors">
                         <Heart size={20} />
-                    </button>
+                    </button> */}
                 </div>
             </div>
 
