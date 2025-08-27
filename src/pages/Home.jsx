@@ -10,22 +10,21 @@ import CompanyInfo from "../components/shared/CompanyInfo";
 import ScrollToTopButton from "../components/shared/ScrollToTopButton";
 
 const Home = () => {
-    return (
-        <div>
-            <Banner />
-            <BannerSlider />
-            <div className="px-2">
-                <DiscountProducts />
-                <Women />
-                <BannerSlider />
-                <Men />
-                <TestimonialCarousel />
-                <Recommended />
-                <CompanyInfo />
-            </div>
-
-        </div>
-    );
+  return (
+    <div>
+      <Banner />
+      <BannerSlider />
+      <div className="px-2">
+        <DiscountProducts />
+        <Women />
+        <BannerSlider />
+        <Men />
+        <TestimonialCarousel />
+        <Recommended />
+        <CompanyInfo />
+      </div>
+    </div>
+  );
 };
 
 export default Home;

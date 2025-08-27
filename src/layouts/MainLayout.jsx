@@ -7,17 +7,17 @@ import Footer from "../components/shared/Footer";
 import Header from "../components/shared/Header";
 
 const MainLayout = () => {
-    return (
-        <div >
-            <Header />
-            {/* <NavLinks /> */}
+  return (
+    <div>
+      <Header />
+      {/* <NavLinks /> */}
 
-            <div className="mt-21 md:mt-31">
-                <Outlet />
-            </div>
-            <Footer />
-        </div>
-    );
+      <div className="mt-21 md:mt-31">
+        <Outlet />
+      </div>
+      <Footer />
+    </div>
+  );
 };
 
 export default MainLayout;

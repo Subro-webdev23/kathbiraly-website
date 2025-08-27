@@ -1,4 +1,5 @@
 import { FaFacebookF, FaInstagram, FaYoutube, FaCcVisa } from "react-icons/fa";
+import { FaTiktok, FaXTwitter } from "react-icons/fa6";
 
 const Footer = () => {
   return (
@@ -32,31 +33,82 @@ const Footer = () => {
             </div>
             <div className="flex gap-4 mt-2">
               <a
-                href="#"
+                href="https://web.facebook.com/kathbiralyofficialpage"
                 aria-label="Facebook"
                 className="w-9 h-9 flex items-center justify-center bg-[#1f2e55] rounded-full hover:bg-[#2a3d75] transition"
+                target="_blank"
               >
                 <FaFacebookF className="text-sm" />
               </a>
               <a
-                href="#"
+                href="https://www.instagram.com/kathbiraly.official/"
                 aria-label="Instagram"
                 className="w-9 h-9 flex items-center justify-center bg-[#1f2e55] rounded-full hover:bg-[#2a3d75] transition"
+                target="_blank"
               >
                 <FaInstagram className="text-sm" />
               </a>
               <a
-                href="#"
+                href="https://www.youtube.com/@KathBiraly.Official"
                 aria-label="YouTube"
                 className="w-9 h-9 flex items-center justify-center bg-[#1f2e55] rounded-full hover:bg-[#2a3d75] transition"
+                target="_blank"
               >
                 <FaYoutube className="text-sm" />
+              </a>
+              <a
+                href="https://www.tiktok.com/@kathbiraly.official"
+                aria-label="YouTube"
+                className="w-9 h-9 flex items-center justify-center bg-[#1f2e55] rounded-full hover:bg-[#2a3d75] transition"
+                target="_blank"
+              >
+                <FaTiktok className="text-sm" />
+              </a>
+              <a
+                href="https://x.com/kathbiraly"
+                aria-label="YouTube"
+                className="w-9 h-9 flex items-center justify-center bg-[#1f2e55] rounded-full hover:bg-[#2a3d75] transition"
+                target="_blank"
+              >
+                <FaXTwitter className="text-sm" />
               </a>
             </div>
           </div>
 
           {/* Middle blocks: Links */}
           <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div>
+              <h3 className="font-semibold text-sm uppercase mb-3 tracking-widest">
+                Support
+              </h3>
+              <ul className="space-y-2 text-sm">
+                <li>
+                  <a
+                    href="/return-refund"
+                    className="hover:underline hover:text-white transition"
+                  >
+                    Return & Refund
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    href="/privacy-policy"
+                    className="hover:underline hover:text-white transition"
+                  >
+                    Privacy Policy
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    className="hover:underline hover:text-white transition"
+                  >
+                    Help
+                  </a>
+                </li>
+              </ul>
+            </div>
             <div>
               <h3 className="font-semibold text-sm uppercase mb-3 tracking-widest">
                 Company Info
@@ -76,66 +128,6 @@ const Footer = () => {
                     className="hover:underline hover:text-amber-500 transition"
                   >
                     Contact Us
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/return-refund"
-                    className="hover:underline hover:text-amber-500 transition"
-                  >
-                    Return & Refund
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/privacy-policy"
-                    className="hover:underline hover:text-amber-500 transition"
-                  >
-                    Privacy Policy
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-amber-500 hover:underline">
-                    License & Certification
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-semibold text-sm uppercase mb-3 tracking-widest">
-                Support
-              </h3>
-              <ul className="space-y-2 text-sm">
-                <li>
-                  <a
-                    href="#"
-                    className="hover:underline hover:text-white transition"
-                  >
-                    Return & Refund
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="hover:underline hover:text-white transition"
-                  >
-                    Terms & Conditions
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="hover:underline hover:text-white transition"
-                  >
-                    Privacy Policy
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="hover:underline hover:text-white transition"
-                  >
-                    Help
                   </a>
                 </li>
               </ul>
