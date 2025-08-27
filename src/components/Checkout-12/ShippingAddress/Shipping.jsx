@@ -36,7 +36,7 @@ const Shipping = () => {
                     </div>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-3">
+                {/* <div className="grid md:grid-cols-2 gap-3">
                     <div>
                         <label className="label">
                             Division <span className="text-red-500">*</span>
@@ -77,14 +77,14 @@ const Shipping = () => {
                             className="w-full border border-gray-300 rounded-md px-4 py-3"
                         />
                     </div>
-                </div>
+                </div> */}
 
                 <div className="grid">
                     <div>
                         <label className="label">
                             Shipping Address <span className="text-red-500">*</span>
                         </label>
-                        <textarea className="w-full border border-gray-300 rounded-md px-4 py-3" placeholder='Shipping Address'>
+                        <textarea className="w-full border border-gray-300 rounded-md px-4 py-3" placeholder='(House No, Road No) /  Village Name, Post Office, Thana, District, Division'>
 
                         </textarea>
                     </div>
