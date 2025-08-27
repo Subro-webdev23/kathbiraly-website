@@ -24,6 +24,21 @@ const ProductActions = ({ product }) => {
         console.log(`Added ${quantity} of ${product.name} to cart.`);
         // Add to cart logic here
     };
+    const handleShare = async () => {
+        const productUrl = window.location.pathname;
+
+        if (navigator.share) {
+            try {
+                await navigator.share({
+                    url: productUrl
+                });
+            } catch (err) {
+                console.error("Share failed:", err);
+            }
+        } else {
+            console.error("Sharing not supported on this browser");
+        }
+    };
 
     const handleBuyNow = () => {
         navigate('/shipping')
@@ -39,7 +54,7 @@ const ProductActions = ({ product }) => {
         try {
             document.execCommand("copy");
             setCopied(true);
-            setTimeout(() => setCopied(false), 2000); // revert after 2 seconds
+            setTimeout(() => setCopied(false), 2000);
         } catch (err) {
             console.error("Failed to copy text: ", err);
         }
@@ -71,8 +86,11 @@ const ProductActions = ({ product }) => {
                     </button>
                 </div>
                 <div className="flex items-center space-x-4">
-                    <button className="text-gray-600 hover:text-orange-500 cursor-pointer flex items-center gap-2 transition-colors">
-                        <Share2 size={20} /> <span className='text-orange-500'>Share</span>
+                    <button
+                        className="text-gray-600 hover:text-orange-500 cursor-pointer flex items-center gap-2 transition-colors"
+                        onClick={handleShare}
+                    >
+                        <Share2 size={20} /> <span className="text-orange-500">Share</span>
                     </button>
                     <button className="text-gray-600 hover:text-orange-500 cursor-pointer transition-colors">
                         <Heart size={20} />
