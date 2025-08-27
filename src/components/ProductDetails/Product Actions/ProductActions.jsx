@@ -206,5 +206,3 @@ const ProductActions = ({ product }) => {
 };
 
 export default ProductActions;
-message.txt
-10 KB
