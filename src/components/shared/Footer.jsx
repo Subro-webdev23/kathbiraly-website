@@ -13,6 +13,7 @@ const Footer = () => {
 
       const res = await subscriptions({ email });
       console.log("Subscription response:", res);
+      setIsSubscribed(true);
       setTimeout(() => {
         setIsSubscribed(false);
       }, 2000);
