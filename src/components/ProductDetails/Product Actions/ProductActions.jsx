@@ -139,7 +139,7 @@ const ProductActions = ({ product }) => {
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <button
-                    onClick={handleAddToCart}
+                    onClick={handleBuyNow}
                     className="flex-1 flex items-center justify-center px-6 py-3 cursor-pointer rounded-xl font-semibold text-gray-700 bg-gray-200 hover:bg-gray-300 transition-colors duration-300 shadow-lg"
                 >
                     <ShoppingCart size={20} className="mr-2" /> Add to Cart
