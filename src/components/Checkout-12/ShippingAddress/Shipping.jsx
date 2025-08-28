@@ -1,8 +1,25 @@
-
+import { useEffect, useState } from "react";
 import { LuTrash2 } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
+import { useSelector } from 'react-redux';
+import { createOrder } from "../../../api/orderApi";
 
 const Shipping = () => {
+
+    const cartProducts = useSelector(state => state.cart.cartProducts);
+    const [totalCartPrice, setTotalCartPrice] = useState(0);
+    const [deliveryCharge] = useState(60);
+    const [discount] = useState(0);
+    var productIds = []
+
+     useEffect(() => {
+        setTotalCartPrice(0);
+        for (let cartProduct in cartProducts) {
+            setTotalCartPrice(prev => prev + cartProducts[cartProduct].price * cartProducts[cartProduct].cartQuantity)
+            productIds.push(cartProducts[cartProduct].productId)
+        }
+    }, [cartProducts, productIds]);
+
     const navigate = useNavigate();
     const handleContinuePayment = (e) => {
         e.preventDefault()
@@ -11,6 +28,21 @@ const Shipping = () => {
         const mobile = form.mobile.value;
         const address = form.address.value;
         console.log("shipping data", { name, mobile, address });
+
+
+        let data = {
+            deliveryName: form.name.value,
+            deliveryPhone: form.mobile.value,
+            deliveryAddress: form.address.value,
+            products: productIds
+        }
+        createOrder(data)
+            .then(res => {
+                console.log(res)
+            })
+            .catch(err => {
+                console.log(err)
+            })
         // navigate('/payment-method')
     }
     return (
