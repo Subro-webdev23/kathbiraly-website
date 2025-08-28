@@ -1,11 +1,22 @@
 import { CheckCircle, Gift } from 'lucide-react';
-import React from 'react';
+import React, { useState } from 'react';
 import peyment from './../../../assets/peyment.png'
 import OrderSummary from '../Order Summary/OrderSummary';
+import { useLocation } from 'react-router-dom';
+import NewPopup from '../Payment Method/NewPopup';
 
 const PaymentSuccess = () => {
+    const location = useLocation();
+    const [isPopupVisible, setIsPopupVisible] = useState(true);
+    const { successData } = location.state || {};
+    // console.log("Success Data payment:", successData.orderProducts[0]);
+    // if (successData.orderProducts[0].product.CheckoutDiscountProduct.name !== null) {
+    //     setIsPopupVisible(true);
+    // }
+
     return (
         <div className=" w-full">
+            {isPopupVisible && <NewPopup setIsPopupVisible={setIsPopupVisible} data={successData} />}
             <div className="flex flex-col lg:flex-row bg-white rounded-lg w-full">
                 {/* Left Section: Payment Success */}
                 <div className="flex-1 p-8 flex flex-col items-center justify-center text-center">
@@ -23,7 +34,7 @@ const PaymentSuccess = () => {
                 </div>
 
                 {/* Right Section: Order Summary */}
-                <OrderSummary odi='#OID 1234567' paidThrough='Paid Through: SSL Commerze' />
+                <OrderSummary odi={successData?.orderId} paidThrough='Paid Through: SSL Commerze' />
             </div>
         </div>
     );

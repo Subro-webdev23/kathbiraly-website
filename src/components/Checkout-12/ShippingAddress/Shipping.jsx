@@ -3,16 +3,21 @@ import { LuTrash2 } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from 'react-redux';
 import { createOrder } from "../../../api/orderApi";
+import PaymentSuccess from "../Payment Success/PaymentSuccess";
+import SuccessPopup from "../Payment Method/SuccessPopup";
+import NewPopup from "../Payment Method/NewPopup";
 
 const Shipping = () => {
-
     const cartProducts = useSelector(state => state.cart.cartProducts);
     const [totalCartPrice, setTotalCartPrice] = useState(0);
     const [deliveryCharge] = useState(60);
     const [discount] = useState(0);
-    var productIds = []
+    const [successData, setSuccessData] = useState(null);
+    const [errors, setErrors] = useState({});
+    let productIds = [];
 
-     useEffect(() => {
+
+    useEffect(() => {
         setTotalCartPrice(0);
         for (let cartProduct in cartProducts) {
             setTotalCartPrice(prev => prev + cartProducts[cartProduct].price * cartProducts[cartProduct].cartQuantity)
@@ -21,30 +26,67 @@ const Shipping = () => {
     }, [cartProducts, productIds]);
 
     const navigate = useNavigate();
+    const validateForm = (data) => {
+        let newErrors = {};
+        if (!data.name.trim()) {
+            newErrors.name = "Name is required";
+        }
+        if (!/^\d{11}$/.test(data.mobile)) {
+            newErrors.mobile = "Mobile number must be exactly 11 digits";
+        }
+        if (!data.address.trim()) {
+            newErrors.address = "Address is required";
+        }
+        if (!data.shipmentPlace) {
+            newErrors.shipmentPlace = "Please select delivery location";
+        }
+        return newErrors;
+    };
+
+
     const handleContinuePayment = (e) => {
         e.preventDefault()
         const form = e.target;
         const name = form.name.value;
         const mobile = form.mobile.value;
         const address = form.address.value;
+        const shipmentPlace = form.shipmentPlace.value;
         console.log("shipping data", { name, mobile, address });
 
+        const formData = { name, mobile, address, shipmentPlace };
 
-        let data = {
-            deliveryName: form.name.value,
-            deliveryPhone: form.mobile.value,
-            deliveryAddress: form.address.value,
-            products: productIds
+        // validation call
+        const newErrors = validateForm(formData);
+        setErrors(newErrors);
+
+        if (Object.keys(newErrors).length > 0) {
+            return; // stop if error found
         }
+        let data = {
+            deliveryName: name,
+            deliveryPhone: mobile,
+            deliveryAddress: address,
+            products: productIds,
+        };
         createOrder(data)
             .then(res => {
-                console.log(res)
+                console.log(res.data)
+
+                if (res.statusCode === 200) {
+                    setSuccessData(res.data);
+                    navigate("/payment-success", {
+                        state: { successData: res.data },
+                    });
+                    // setIsPopupVisible(true);
+                }
             })
             .catch(err => {
                 console.log(err)
             })
         // navigate('/payment-method')
     }
+
+
     return (
         <div className="bg-white flex-1 rounded-lg shadow-md p-8">
             <h2 className="text-2xl font-weight-500 mb-4 card__heading">
@@ -62,6 +104,7 @@ const Shipping = () => {
                                 name="name"
                                 className="w-full border border-gray-300 rounded-md px-4 py-3"
                             />
+                            {errors.name && <p className="text-red-500 text-sm">{errors.name}</p>}
                         </div>
 
                         <div>
@@ -73,6 +116,8 @@ const Shipping = () => {
                                 name="mobile"
                                 className="w-full border border-gray-300 rounded-md px-4 py-3"
                             />
+                            {errors.mobile && (
+                                <p className="text-red-500 text-sm">{errors.mobile}</p>)}
                         </div>
                     </div>
 
@@ -129,6 +174,7 @@ const Shipping = () => {
                                 className="w-full border border-gray-300 rounded-md px-4 py-3" placeholder='(House No, Road No) /  Village Name, Post Office, Thana, District, Division'>
 
                             </textarea>
+                            {errors.address && (<p className="text-red-500 text-sm">{errors.address}</p>)}
                         </div>
                     </div>
 
@@ -157,6 +203,7 @@ const Shipping = () => {
                                     <span className="">Outside Dhaka</span>
                                 </label>
                             </div>
+                            {errors.shipmentPlace && (<p className="text-red-500 text-sm">{errors.shipmentPlace}</p>)}
                         </div>
                     </div>
 
@@ -175,6 +222,7 @@ const Shipping = () => {
                         </div>
                     </div>
                 </form>
+
             </div>
         </div>
 

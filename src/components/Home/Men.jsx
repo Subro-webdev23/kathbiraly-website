@@ -23,7 +23,7 @@ const Men = () => {
             {/* Corrected grid layout below */}
             <div className="grid grid-cols-2 mx-auto sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
                 {
-                    products.map(item => <ProductCard key={item.title} item={item} />)
+                    products.map((item, index) => <ProductCard key={index} item={item} />)
                 }
             </div>
         </div>

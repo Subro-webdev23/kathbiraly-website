@@ -35,8 +35,8 @@ const OrderSummary = ({ odi, paidThrough }) => {
             {/* Order Items */}
             <div className="space-y-5 mb-8">
                 {
-                    Object.entries(cartProducts).map(cartProduct =>
-                        <div className="flex items-center">
+                    Object.entries(cartProducts).map((cartProduct, index) =>
+                        <div key={index} className="flex items-center">
                             <img src={cartProduct[1].image ? `${domain}/${cartProduct[1].image}` : ""} alt={cartProduct[1].name} className="w-16 h-16 rounded-md mr-4 object-cover" />
                             <div className="flex-1">
                                 <p className="text-gray-800 font-medium">{cartProduct[1].name}</p>

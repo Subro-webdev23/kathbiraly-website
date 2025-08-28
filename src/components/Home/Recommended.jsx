@@ -18,7 +18,7 @@ const Recommended = () => {
             </div>
             <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4  gap-5 items-center justify-center place-items-center ">
                 {
-                    products.map(item => <ProductCard key={item.title} item={item} />)
+                    products.map((item, index) => <ProductCard key={index} item={item} />)
                 }
             </div>
         </div>

@@ -15,7 +15,7 @@ const Navbar = () => {
     getCategories()
       .then((data) => {
         setCategories(data.data);
-        console.log("Category", data.data);
+        // console.log("Category", data.data);
       })
       .catch((error) => {
         console.error("Error fetching users:", error);
@@ -42,8 +42,8 @@ const Navbar = () => {
         </div>
 
 
-                {/* Center */}
-                {/* <div className="navbar-center hidden lg:flex">
+        {/* Center */}
+        {/* <div className="navbar-center hidden lg:flex">
 
                     <div className="flex justify-center items-center px-4">
                         <div className="flex w-xl">
@@ -59,7 +59,7 @@ const Navbar = () => {
                     </div>
                 </div> */}
 
-                <SearchBar/>
+        <SearchBar />
 
         {/* Right Side */}
         <div className="navbar-end gap-4">

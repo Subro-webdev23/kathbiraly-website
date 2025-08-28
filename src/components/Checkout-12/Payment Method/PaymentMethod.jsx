@@ -56,11 +56,10 @@ const PaymentMethod = () => {
                 <label
                   className={`
                                         flex items-center p-4 rounded-xl border-2 cursor-pointer
-                                        ${
-                                          selectedPaymentMethod === "sslcommerz"
-                                            ? "border-[#F2AC1E] shadow-md"
-                                            : "border-gray-300 hover:border-gray-400"
-                                        }
+                                        ${selectedPaymentMethod === "sslcommerz"
+                      ? "border-[#F2AC1E] shadow-md"
+                      : "border-gray-300 hover:border-gray-400"
+                    }
                                         transition-all duration-200 w-full sm:w-1/2
                                         `}
                 >
@@ -75,11 +74,10 @@ const PaymentMethod = () => {
                   <div
                     className={`
                                         w-5 h-5 rounded-full border-2 flex items-center justify-center mr-3
-                                        ${
-                                          selectedPaymentMethod === "sslcommerz"
-                                            ? "border-[#F2AC1E] bg-[#F2AC1E]"
-                                            : "border-gray-400"
-                                        }
+                                        ${selectedPaymentMethod === "sslcommerz"
+                        ? "border-[#F2AC1E] bg-[#F2AC1E]"
+                        : "border-gray-400"
+                      }
                                         `}
                   >
                     {selectedPaymentMethod === "sslcommerz" && (
@@ -102,12 +100,11 @@ const PaymentMethod = () => {
                 <label
                   className={`
                                         flex items-center p-4 rounded-xl border-2 cursor-pointer
-                                        ${
-                                          selectedPaymentMethod ===
-                                          "cashondelivery"
-                                            ? "border-[#F2AC1E] shadow-md"
-                                            : "border-gray-300 hover:border-gray-400"
-                                        }
+                                        ${selectedPaymentMethod ===
+                      "cashondelivery"
+                      ? "border-[#F2AC1E] shadow-md"
+                      : "border-gray-300 hover:border-gray-400"
+                    }
                                         transition-all duration-200 w-full sm:w-1/2
                                         `}
                 >
@@ -122,12 +119,11 @@ const PaymentMethod = () => {
                   <div
                     className={`
                                         w-5 h-5 rounded-full border-2 flex items-center justify-center mr-3
-                                        ${
-                                          selectedPaymentMethod ===
-                                          "cashondelivery"
-                                            ? "border-[#F2AC1E] bg-[#F2AC1E]"
-                                            : "border-gray-400"
-                                        }
+                                        ${selectedPaymentMethod ===
+                        "cashondelivery"
+                        ? "border-[#F2AC1E] bg-[#F2AC1E]"
+                        : "border-gray-400"
+                      }
                                         `}
                   >
                     {selectedPaymentMethod === "cashondelivery" && (
@@ -163,11 +159,10 @@ const PaymentMethod = () => {
                 <div
                   className={`
                                             w-5 h-5 rounded-md border-2 flex items-center justify-center mr-3 flex-shrink-0
-                                            ${
-                                              agreedToTerms
-                                                ? "border-orange-500 bg-orange-500"
-                                                : "border-gray-400 bg-white"
-                                            }
+                                            ${agreedToTerms
+                      ? "border-orange-500 bg-orange-500"
+                      : "border-gray-400 bg-white"
+                    }
                                             transition-colors duration-200
                                         `}
                 >
