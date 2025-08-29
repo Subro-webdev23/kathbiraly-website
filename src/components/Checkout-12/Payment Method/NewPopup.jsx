@@ -3,7 +3,7 @@ import React from 'react';
 import domain from '../../../api/domain';
 
 const NewPopup = ({ data, setIsPopupVisible }) => {
-    if (!data || !data.orderProducts || data.orderProducts.length === 0 || !data.orderProducts[0].product.CheckoutDiscountProduct) {
+    if (!data || !data.CheckoutDiscountProduct) {
         setIsPopupVisible(false);
         return null; // Don't render the popup if there's no discount product
 
@@ -11,9 +11,9 @@ const NewPopup = ({ data, setIsPopupVisible }) => {
     const onClose = () => {
         setIsPopupVisible(false);
     };
-    console.log("Popup data:", data.orderProducts[0]);
+    console.log("Popup data:", data);
     const handleCheckoutProduct = () => {
-        window.location.href = `/product-details/${data?.orderProducts[0]?.product.CheckoutDiscountProduct.id}`;
+        window.location.href = `/product-details/${data?.CheckoutDiscountProduct.id}`;
     };
 
 
@@ -38,30 +38,17 @@ const NewPopup = ({ data, setIsPopupVisible }) => {
 
                 {/* Popup content */}
                 <div className="p-6 sm:p-8 md:p-10">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
-                        {/* Left side text content */}
-                        <div className="text-center md:text-left">
-                            <h2 className="text-4xl sm:text-3xl font-bold text-yellow-400 uppercase tracking-wider" style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.3)' }}>
-                                {data.orderProducts[0].product.CheckoutDiscountProduct?.name || ''}
-                            </h2>
-                            <p className="text-lg sm:text-xl font-light">Discount Price</p>
-                            <p className="mt-4 text-2xl sm:text-3xl font-bold">
-                                ${data.orderProducts[0].product.CheckoutDiscountPrice} Taka
-                            </p>
 
 
 
 
-                        </div>
 
-                        {/* Right side placeholder for images - simplified layout */}
-                        <div className="relative h-64 md:h-full flex items-center justify-center mt-6 md:mt-0">
-                            {/* Product Images - using placeholders */}
-                            <img src={`${domain}/${data.orderProducts[0].product.CheckoutDiscountImage} `} alt="HQLED TV" className="relative z-10 w-48 h-60 object-cover sm:w-64 rounded-lg shadow-lg" />
-                            {/* <img src="https://placehold.co/80x80/f0f0f0/000000?text=AC" alt="Air Conditioner" className="absolute top-0 left-0 w-20 sm:w-24 opacity-80" />
-                            <img src="https://placehold.co/100x150/e0e0e0/000000?text=Fridge" alt="Refrigerator" className="absolute bottom-0 right-0 w-20 sm:w-24 opacity-80" /> */}
-                        </div>
+                    <div className="relative w-full h-64 md:h-full flex items-center justify-center mt-6 md:mt-0">
+
+                        <img src={`${domain}/${data.CheckoutDiscountImage} `} alt="HQLED TV" className="relative z-10 w-full h-60 object-cover rounded-lg shadow-lg" />
+
                     </div>
+
 
                     {/* Bottom section with "Buy Now" button */}
                     <div className="mt-8 text-center">
