@@ -3,6 +3,11 @@ import React from 'react';
 import domain from '../../../api/domain';
 
 const NewPopup = ({ data, setIsPopupVisible }) => {
+    if (!data || !data.orderProducts || data.orderProducts.length === 0 || !data.orderProducts[0].product.CheckoutDiscountProduct) {
+        setIsPopupVisible(false);
+        return null; // Don't render the popup if there's no discount product
+
+    }
     const onClose = () => {
         setIsPopupVisible(false);
     };
@@ -37,7 +42,7 @@ const NewPopup = ({ data, setIsPopupVisible }) => {
                         {/* Left side text content */}
                         <div className="text-center md:text-left">
                             <h2 className="text-4xl sm:text-3xl font-bold text-yellow-400 uppercase tracking-wider" style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.3)' }}>
-                                {data.orderProducts[0].product.CheckoutDiscountProduct.name}
+                                {data.orderProducts[0].product.CheckoutDiscountProduct?.name || ''}
                             </h2>
                             <p className="text-lg sm:text-xl font-light">Discount Price</p>
                             <p className="mt-4 text-2xl sm:text-3xl font-bold">
