@@ -1,14 +1,17 @@
 import { useEffect, useState } from "react";
 import { LuTrash2 } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
-import { useSelector } from 'react-redux';
 import { createOrder } from "../../../api/orderApi";
 import PaymentSuccess from "../Payment Success/PaymentSuccess";
 import SuccessPopup from "../Payment Method/SuccessPopup";
 import NewPopup from "../Payment Method/NewPopup";
 
+import { useSelector, useDispatch } from 'react-redux';
+import { removeCart } from '../../../redux';
+
 const Shipping = () => {
     const cartProducts = useSelector(state => state.cart.cartProducts);
+    const dispatch = useDispatch();
     const [totalCartPrice, setTotalCartPrice] = useState(0);
     const [deliveryCharge] = useState(60);
     const [discount] = useState(0);
@@ -21,7 +24,10 @@ const Shipping = () => {
         setTotalCartPrice(0);
         for (let cartProduct in cartProducts) {
             setTotalCartPrice(prev => prev + cartProducts[cartProduct].price * cartProducts[cartProduct].cartQuantity)
-            productIds.push(cartProducts[cartProduct].productId)
+            productIds.push({
+                id: cartProducts[cartProduct].productId,
+                quantity: cartProducts[cartProduct].cartQuantity
+            })
         }
     }, [cartProducts, productIds]);
 
@@ -74,6 +80,7 @@ const Shipping = () => {
 
                 if (res.statusCode === 200) {
                     setSuccessData(res.data);
+                    dispatch(removeCart());
                     navigate("/payment-success", {
                         state: { successData: res.data },
                     });

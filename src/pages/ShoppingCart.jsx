@@ -123,7 +123,7 @@ const ShoppingCart = () => {
                         {Object.entries(cartProducts).length ? (
                             Object.entries(cartProducts).map((it) => (
                                 <CartItem
-                                    key={it[1].id}
+                                    key={it[1].productId}
                                     item={it[1]}
                                     onQuantityChange={handleQuantityChange}
                                     onRemove={handleRemove}
