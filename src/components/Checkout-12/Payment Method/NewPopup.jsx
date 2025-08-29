@@ -11,7 +11,7 @@ const NewPopup = ({ data, setIsPopupVisible }) => {
     const onClose = () => {
         setIsPopupVisible(false);
     };
-    console.log("Popup data:", data);
+    // console.log("Popup data:", data);
     const handleCheckoutProduct = () => {
         window.location.href = `/product-details/${data?.CheckoutDiscountProduct.id}`;
     };
@@ -20,12 +20,12 @@ const NewPopup = ({ data, setIsPopupVisible }) => {
     return (
         <div
             className="fixed inset-0 bg-gray-900/50 bg-opacity-60 flex items-center justify-center z-50 p-4"
-            onClick={onClose} // Close popup when clicking the overlay
+            onClick={onClose}
         >
-            {/* Popup container */}
+
             <div
                 className="relative bg-gradient-to-b from-[#0052A6] to-[#00356C] rounded-2xl shadow-2xl w-full max-w-2xl text-white overflow-hidden"
-                onClick={(e) => e.stopPropagation()} // Prevent clicks inside the popup from closing it
+                onClick={(e) => e.stopPropagation()}
             >
                 {/* Close button */}
                 <button

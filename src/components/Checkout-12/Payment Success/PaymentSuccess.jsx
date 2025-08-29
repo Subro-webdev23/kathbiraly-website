@@ -4,18 +4,20 @@ import peyment from './../../../assets/peyment.png'
 import OrderSummary from '../Order Summary/OrderSummary';
 import { useLocation } from 'react-router-dom';
 import NewPopup from '../Payment Method/NewPopup';
+import SuccessOrderSummary from '../Order Summary/SuccessOrderSummary';
 
 const PaymentSuccess = () => {
+
     const location = useLocation();
     const [isPopupVisible, setIsPopupVisible] = useState(true);
     const { successData } = location.state || {};
     const [discountProduct, setDiscountProduct] = useState(null);
 
-    // console.log("Success Data payment:", successData.orderProducts[0]);
+    console.log("Success Data payment:", successData);
     useEffect(() => {
         for (const orderProduct of successData?.orderProducts || []) {
             if (orderProduct.product.CheckoutDiscountProduct) {
-                console.log("Product in order:", orderProduct);
+                // console.log("Product in order:", orderProduct);
                 setDiscountProduct(orderProduct.product);
                 setIsPopupVisible(true);
                 break
@@ -44,10 +46,10 @@ const PaymentSuccess = () => {
                 </div>
 
                 {/* Right Section: Order Summary */}
-                <OrderSummary odi={successData?.orderId} paidThrough='Paid Through: SSL Commerze' />
+                <SuccessOrderSummary odi={successData?.orderId} successData={successData} paidThrough='Paid Through: Cash On Delivary' />
             </div>
         </div>
     );
 };
 
-export default PaymentSuccess;
+export default PaymentSuccess;  

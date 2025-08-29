@@ -51,7 +51,7 @@ const Shipping = () => {
         const mobile = form.mobile.value;
         const address = form.address.value;
         const shipmentPlace = form.shipmentPlace.value;
-        console.log("shipping data", { name, mobile, address });
+        // console.log("shipping data", { name, mobile, address });
 
         const formData = { name, mobile, address, shipmentPlace };
 
@@ -70,7 +70,7 @@ const Shipping = () => {
         };
         createOrder(data)
             .then(res => {
-                console.log(res.data)
+                // console.log(res.data)
 
                 if (res.statusCode === 200) {
                     setSuccessData(res.data);
