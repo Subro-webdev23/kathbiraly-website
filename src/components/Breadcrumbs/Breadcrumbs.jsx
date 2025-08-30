@@ -5,13 +5,13 @@ const Breadcrumbs = () => {
     return (
         <div>
             <div className="flex text-sm text-gray-500 mb-4">
-                <Link className="hover:underline">Home</Link>
+                <Link to={'/'} className="hover:underline">Home</Link>
                 <span className="mx-1">&gt;</span>
-                <Link className="hover:underline">Order Details</Link>
-                <span className="mx-1">&gt;</span>
+                <Link to={'/products'} className="hover:underline">All Products</Link>
+                {/* <span className="mx-1">&gt;</span>
                 <Link className="hover:underline">Address</Link>
                 <span className="mx-1">&gt;</span>
-                <span className="text-gray-700">Checkout</span>
+                <span className="text-gray-700">Checkout</span> */}
             </div>
         </div>
     );
