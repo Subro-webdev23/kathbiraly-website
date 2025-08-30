@@ -13,11 +13,13 @@ const PaymentSuccess = () => {
     const { successData } = location.state || {};
     const [discountProduct, setDiscountProduct] = useState(null);
 
-    console.log("Success Data payment:", successData);
+    // console.log("Success Data payment:", successData);
     useEffect(() => {
+        // console.log("Success Data in useEffect:", successData);
+
         for (const orderProduct of successData?.orderProducts || []) {
-            if (orderProduct.product.CheckoutDiscountProduct) {
-                // console.log("Product in order:", orderProduct);
+            if (orderProduct?.product?.CheckoutDiscountProduct) {
+                console.log("Product in order:", orderProduct);
                 setDiscountProduct(orderProduct.product);
                 setIsPopupVisible(true);
                 break
@@ -25,6 +27,8 @@ const PaymentSuccess = () => {
         }
 
     }, []);
+    // console.log("Discount Product:", discountProduct);
+
 
     return (
         <div className=" w-full">
@@ -46,7 +50,7 @@ const PaymentSuccess = () => {
                 </div>
 
                 {/* Right Section: Order Summary */}
-                <SuccessOrderSummary odi={successData?.orderId} successData={successData} paidThrough='Paid Through: Cash On Delivary' />
+                <SuccessOrderSummary successData={successData} paidThrough='Paid Through: Cash On Delivary' />
             </div>
         </div>
     );
