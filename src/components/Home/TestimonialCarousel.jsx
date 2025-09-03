@@ -10,34 +10,40 @@ import "swiper/css/navigation";
 import "./testimonial.css";
 const testimonials = [
   {
-    name: "Jennifer",
+    name: "Arefin Tomal",
     location: "Banani",
-    text: "Kathbiraly is a fastest growing ecommerce site in Bangladesh.",
-    image: "https://randomuser.me/api/portraits/women/65.jpg",
+    text: "Kathbiraly is one of the fastest-growing e-commerce platforms in Bangladesh with a great product range and service.",
+    image: "https://i.ibb.co.com/S7X1580b/Arefin-Tomal.webp",
   },
   {
-    name: "Ahmed",
+    name: "Jannatul Akhi",
     location: "Dhanmondi",
-    text: "Amazing service! I was surprised by the quick delivery ",
-    image: "https://randomuser.me/api/portraits/men/32.jpg",
+    text: "Amazing experience! Fast delivery and the overall service was beyond expectations. Highly satisfied.",
+    image: "https://i.ibb.co.com/xS2yBkwM/Jannatul-Akhi.webp",
   },
   {
-    name: "Nadia",
+    name: "Abdur Rouf",
     location: "Gulshan",
-    text: "The best online platform I’ve used so far in Bangladesh. ",
-    image: "https://randomuser.me/api/portraits/women/55.jpg",
+    text: "One of the best online shopping platforms in Bangladesh—smooth process and excellent product quality.",
+    image: "https://i.ibb.co.com/rfb88rHQ/Abdur-Rouf.webp",
   },
   {
-    name: "Tania",
+    name: "Suborna Roy",
     location: "Mirpur",
-    text: "Super reliable platform! Their delivery and customer ",
-    image: "https://randomuser.me/api/portraits/women/62.jpg",
+    text: "Very reliable! Timely delivery and impressive customer service make shopping here a great experience.",
+    image: "https://i.ibb.co.com/ndHwRhD/Suborna-Roy.webp",
   },
   {
-    name: "Rahim",
+    name: "Sarah Sadia Hasan",
     location: "Uttara",
-    text: "I love shopping here. It's simple, fast, and trustworthy.",
-    image: "https://randomuser.me/api/portraits/men/41.jpg",
+    text: "Shopping here is always pleasant—fast service, good products, and a platform I can fully trust.",
+    image: "https://i.ibb.co.com/N4CvyP8/Sarah-Sadia-Hasan.webp",
+  },
+  {
+    name: "Mithila Rahman",
+    location: "Uttara",
+    text: "Love this platform! Easy to use, quick delivery, and consistently dependable service every time.",
+    image: "https://i.ibb.co.com/sdHwYxRm/Mithila-Rahman.webp",
   },
 ];
 

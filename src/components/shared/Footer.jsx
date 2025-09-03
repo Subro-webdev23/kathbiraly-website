@@ -101,10 +101,10 @@ const Footer = () => {
                 </li>
                 <li>
                   <a
-                    href="#"
+                    href="/terms-conditions"
                     className="hover:underline hover:text-white transition"
                   >
-                    Help
+                    terms & conditions
                   </a>
                 </li>
               </ul>
@@ -128,6 +128,14 @@ const Footer = () => {
                     className="hover:underline hover:text-amber-500 transition"
                   >
                     Contact Us
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/delivery-policy"
+                    className="hover:underline hover:text-amber-500 transition"
+                  >
+                    Delivery policy
                   </a>
                 </li>
               </ul>
