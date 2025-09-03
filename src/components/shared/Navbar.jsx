@@ -2,8 +2,8 @@ import { LogIn, Search, ShoppingCart, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getCategories } from "../../api/categoryApi";
-import { useDispatch, useSelector } from "react-redux";
-import { cartAddProduct, decreamentQtyFromCart } from "../../redux";
+import { useDispatch, useSelector } from 'react-redux';
+import { cartAddProduct, decreamentQtyFromCart } from '../../redux';
 import SearchBar from "./SearchBar";
 
 const Navbar = () => {
@@ -41,8 +41,10 @@ const Navbar = () => {
           </Link>
         </div>
 
-        {/* Center */}
-        {/* <div className="navbar-center hidden lg:flex">
+
+                {/* Center */}
+                {/* <div className="navbar-center hidden lg:flex">
+
                     <div className="flex justify-center items-center px-4">
                         <div className="flex w-xl">
                             <input
@@ -56,7 +58,8 @@ const Navbar = () => {
                         </div>
                     </div>
                 </div> */}
-        <SearchBar />
+
+                <SearchBar/>
 
         {/* Right Side */}
         <div className="navbar-end gap-4">
