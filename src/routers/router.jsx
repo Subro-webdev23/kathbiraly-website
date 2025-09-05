@@ -18,6 +18,7 @@ import PrivacyPolicy from "../pages/PrivacyPolicy";
 import ContactUs from "../pages/ContactUs";
 import TermsCondition from "../pages/TermsConditions";
 import DeliveryPolicy from "../pages/DeliveryPolicy";
+import CampaignForm from "../pages/Campaign";
 
 const router = createBrowserRouter([
   {
@@ -112,6 +113,10 @@ const router = createBrowserRouter([
       {
         path: "/delivery-policy",
         element: <DeliveryPolicy />,
+      },
+      {
+        path: "/campaign",
+        element: <CampaignForm />,
       },
     ],
   },
