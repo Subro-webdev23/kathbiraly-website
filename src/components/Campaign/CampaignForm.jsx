@@ -60,8 +60,8 @@ const CampaignForm = () => {
         html: `
     <div style="position:relative; display:block; margin:0; padding:0; text-align:center;">
       <!-- Title -->
-      <h2 style="margin-bottom: 12px; font-size: 20px;  font-weight: bold; color: #fff;">
-        Exclusive Jeans Offer!
+      <h2 style="margin-bottom: 10px; border-radius:10px; font-size: 20px;  font-weight: bold; color: green; padding:7px">
+        Thank You. Submitted
       </h2>
 
       <!-- Image -->
@@ -72,13 +72,13 @@ const CampaignForm = () => {
 
       <!-- Buttons -->
       <div style="display:flex; gap:10px; margin-top:12px;">
-        <button id="buy-now-btn" 
-          style="flex:1; background:#2563eb; color:white; padding:10px 0; border:none; border-radius:8px; cursor:pointer;">
-          Buy Now
-        </button>
         <button id="thank-you-btn" 
-          style="flex:1; background:#f97316; color:white; padding:10px 0; border:none; border-radius:8px; cursor:pointer;">
+          style="flex:1; background:#02ae02; color:white; padding:10px 0; border:none; border-radius:8px; cursor:pointer;">
           Thank You
+        </button>
+        <button id="buy-now-btn" 
+          style="flex:1; background:#f97316; color:white; padding:10px 0; border:none; border-radius:8px; cursor:pointer;">
+          Buy Now
         </button>
       </div>
     </div>
@@ -187,7 +187,7 @@ const CampaignForm = () => {
               <p className="text-red-500 text-sm mt-1">{phoneError}</p>
             )}
           </div>
-          <div>
+          {/* <div>
             <label
               htmlFor="email"
               className="block text-gray-700 font-medium mb-2"
@@ -207,8 +207,8 @@ const CampaignForm = () => {
             {emailError && (
               <p className="text-red-500 text-sm mt-1">{emailError}</p>
             )}
-          </div>
-          <div>
+          </div> */}
+          {/* <div>
             <label
               htmlFor="address"
               className="block text-gray-700 font-medium mb-2"
@@ -225,7 +225,7 @@ const CampaignForm = () => {
               className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-orange-500 transition-colors"
               required
             />
-          </div>
+          </div> */}
           <div>
             <label
               htmlFor="trips"
