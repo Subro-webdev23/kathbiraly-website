@@ -1,0 +1,333 @@
+import React, { useState } from "react";
+import Swal from "sweetalert2";
+import { createCampaign } from "../../api/campaign";
+
+const CampaignForm = () => {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [address, setAddress] = useState("");
+  const [trips, setTrips] = useState("");
+  const [emailError, setEmailError] = useState("");
+  const [phoneError, setPhoneError] = useState("");
+
+  const validateEmail = (value) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    setEmail(value);
+    if (!emailRegex.test(value)) {
+      setEmailError("Please enter a valid email address");
+    } else {
+      setEmailError("");
+    }
+  };
+
+  const validatePhone = (value) => {
+    const phoneRegex = /^01[0-9]{9}$/;
+    setPhone(value);
+    if (!phoneRegex.test(value)) {
+      setPhoneError("Please enter a valid Bangladeshi phone number");
+    } else {
+      setPhoneError("");
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (emailError || phoneError || !email || !phone) {
+      Swal.fire({
+        title: "Validation Error!",
+        text: "Please fix email or phone number before submitting.",
+        icon: "warning",
+      });
+      return;
+    }
+
+    const payload = {
+      name,
+      phone,
+      email,
+      address,
+      trips,
+    };
+    // console.log("Form Data:", payload); // Debugging log
+
+    try {
+      const response = await createCampaign(payload);
+      console.log("Server Response:", response);
+
+      Swal.fire({
+        html: `
+    <div style="position:relative; display:block; margin:0; padding:0; text-align:center;">
+      <!-- Title -->
+      <h2 style="margin-bottom: 12px; font-size: 20px;  font-weight: bold; color: #fff;">
+        Exclusive Jeans Offer!
+      </h2>
+
+      <!-- Image -->
+      <img 
+        src="https://i.ibb.co/1Y8ZmjCH/88bab7f03dd26429e8ce00f700e45e9571204cb7.jpg"
+        style="width:100%; height:auto; display:block; margin:0 auto 15px; border-radius:12px;"
+      />
+
+      <!-- Buttons -->
+      <div style="display:flex; gap:10px; margin-top:12px;">
+        <button id="buy-now-btn" 
+          style="flex:1; background:#2563eb; color:white; padding:10px 0; border:none; border-radius:8px; cursor:pointer;">
+          Buy Now
+        </button>
+        <button id="thank-you-btn" 
+          style="flex:1; background:#f97316; color:white; padding:10px 0; border:none; border-radius:8px; cursor:pointer;">
+          Thank You
+        </button>
+      </div>
+    </div>
+  `,
+        showConfirmButton: false,
+        showCloseButton: true,
+        background: "transparent", // pure look
+        customClass: {
+          popup:
+            "!p-0 !m-0 !shadow-none !bg-transparent !rounded-none !w-auto !h-auto",
+          htmlContainer: "!p-0 !m-0",
+          closeButton: "!text-red-600 !text-[40px]",
+        },
+        willOpen: () => {
+          const closeBtn = document.querySelector(".swal2-close");
+          if (closeBtn) {
+            closeBtn.style.position = "absolute";
+            closeBtn.style.top = "-10px";
+            closeBtn.style.right = "-10px";
+            closeBtn.style.background = "#fff";
+            closeBtn.style.borderRadius = "50%";
+            closeBtn.style.width = "40px";
+            closeBtn.style.height = "40px";
+            closeBtn.style.display = "flex";
+            closeBtn.style.alignItems = "center";
+            closeBtn.style.justifyContent = "center";
+            closeBtn.style.boxShadow = "0 2px 6px rgba(0,0,0,0.2)";
+          }
+        },
+        backdrop: "rgba(0,0,0,0.7)",
+        didOpen: () => {
+          document
+            .getElementById("buy-now-btn")
+            .addEventListener("click", () => {
+              window.location.href =
+                "https://i.ibb.co/4gJnVgGd/24dc1ace4a191dd3a3edcb6120edf9dd9b317fc2.jpg";
+            });
+          document
+            .getElementById("thank-you-btn")
+            .addEventListener("click", () => {
+              Swal.close();
+            });
+        },
+      });
+
+      // form reset
+      setName("");
+      setPhone("");
+      setEmail("");
+      setAddress("");
+      setTrips("");
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      Swal.fire({
+        title: "Error!",
+        text: "Something went wrong while submitting your form.",
+        icon: "error",
+      });
+    }
+  };
+
+  return (
+    <div className="w-full max-w-7xl bg-white rounded-3xl  p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row gap-8 md:gap-12 items-center justify-center">
+      {/* Left Section: Send Message Form */}
+      <div className="w-full md:w-1/2">
+        <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-gray-300 pb-2">
+          Campaign Form
+        </h2>
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div>
+            <label
+              htmlFor="fullName"
+              className="block text-gray-700 font-medium mb-2"
+            >
+              Full Name:
+            </label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Name"
+              className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-orange-500 transition-colors"
+              required
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="phoneNumber"
+              className="block text-gray-700 font-medium mb-2"
+            >
+              WhatsApp Number:
+            </label>
+            <input
+              type="tel"
+              id="phoneNumber"
+              name="phoneNumber"
+              value={phone}
+              onChange={(e) => validatePhone(e.target.value)}
+              placeholder="Phone Number"
+              className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-orange-500 transition-colors"
+              required
+            />
+            {phoneError && (
+              <p className="text-red-500 text-sm mt-1">{phoneError}</p>
+            )}
+          </div>
+          <div>
+            <label
+              htmlFor="email"
+              className="block text-gray-700 font-medium mb-2"
+            >
+              Email:
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              value={email}
+              onChange={(e) => validateEmail(e.target.value)}
+              placeholder="Email....."
+              className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-orange-500 transition-colors"
+              required
+            />
+            {emailError && (
+              <p className="text-red-500 text-sm mt-1">{emailError}</p>
+            )}
+          </div>
+          <div>
+            <label
+              htmlFor="address"
+              className="block text-gray-700 font-medium mb-2"
+            >
+              Gift Address:
+            </label>
+            <input
+              type="text"
+              id="address"
+              name="address"
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              placeholder="address....."
+              className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-orange-500 transition-colors"
+              required
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="trips"
+              className="block text-gray-700 font-medium mb-2"
+            >
+              Trip and Tricks
+            </label>
+            <textarea
+              id="trips"
+              name="trips"
+              placeholder="trips....."
+              value={trips}
+              onChange={(e) => setTrips(e.target.value)}
+              className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-orange-500 transition-colors"
+              rows="4"
+              required
+            ></textarea>
+          </div>
+          {/* hide Question */}
+          {/* <div className="border-2 border-gray-300 rounded-lg p-4 space-y-4">
+            <div>
+              <label
+                htmlFor="q1"
+                className="block text-gray-700 font-medium mb-2"
+              >
+                Question 1:
+              </label>
+              <input
+                type="text"
+                id="q1"
+                name="q1"
+                value={q1}
+                onChange={(e) => setQ1(e.target.value)}
+                placeholder="Answer....."
+                className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-orange-500 transition-colors"
+                required
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="q2"
+                className="block text-gray-700 font-medium mb-2"
+              >
+                Question 2:
+              </label>
+              <input
+                type="text"
+                id="q2"
+                name="q2"
+                value={q2}
+                onChange={(e) => setQ2(e.target.value)}
+                placeholder="Answer....."
+                className="w-full px-4 py-3 rounded-lg border-1 border-gray-200 focus:outline-none focus:border-orange-500 transition-colors"
+                required
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="q3"
+                className="block text-gray-700 font-medium mb-2"
+              >
+                Question 3:
+              </label>
+              <input
+                type="text"
+                id="q3"
+                name="q3"
+                value={q3}
+                onChange={(e) => setQ3(e.target.value)}
+                placeholder="Answer....."
+                className="w-full px-4 py-3 rounded-lg border-1 border-gray-200 focus:outline-none focus:border-orange-500 transition-colors"
+                required
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="q4"
+                className="block text-gray-700 font-medium mb-2"
+              >
+                Question 4:
+              </label>
+              <input
+                type="text"
+                id="q4"
+                name="q4"
+                value={q4}
+                onChange={(e) => setQ4(e.target.value)}
+                placeholder="Answer....."
+                className="w-full px-4 py-3 rounded-lg border-1 border-gray-200 focus:outline-none focus:border-orange-500 transition-colors"
+                required
+              />
+            </div>
+          </div> */}
+
+          <button type="submit" className="btn-primary w-full">
+            Submit
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+export default CampaignForm;
