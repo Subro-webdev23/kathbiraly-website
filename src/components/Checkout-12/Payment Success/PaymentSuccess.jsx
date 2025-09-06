@@ -1,11 +1,38 @@
 import { CheckCircle, Gift } from 'lucide-react';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import peyment from './../../../assets/peyment.png'
 import OrderSummary from '../Order Summary/OrderSummary';
+import { useLocation } from 'react-router-dom';
+import NewPopup from '../Payment Method/NewPopup';
+import SuccessOrderSummary from '../Order Summary/SuccessOrderSummary';
 
 const PaymentSuccess = () => {
+
+    const location = useLocation();
+    const [isPopupVisible, setIsPopupVisible] = useState(true);
+    const { successData } = location.state || {};
+    const [discountProduct, setDiscountProduct] = useState(null);
+
+    // console.log("Success Data payment:", successData);
+    useEffect(() => {
+        // console.log("Success Data in useEffect:", successData);
+
+        for (const orderProduct of successData?.orderProducts || []) {
+            if (orderProduct?.product?.CheckoutDiscountProduct) {
+                console.log("Product in order:", orderProduct);
+                setDiscountProduct(orderProduct.product);
+                setIsPopupVisible(true);
+                break
+            }
+        }
+
+    }, []);
+    // console.log("Discount Product:", discountProduct);
+
+
     return (
         <div className=" w-full">
+            {isPopupVisible && <NewPopup setIsPopupVisible={setIsPopupVisible} data={discountProduct} />}
             <div className="flex flex-col lg:flex-row bg-white rounded-lg w-full">
                 {/* Left Section: Payment Success */}
                 <div className="flex-1 p-8 flex flex-col items-center justify-center text-center">
@@ -15,18 +42,18 @@ const PaymentSuccess = () => {
                     <h3 className="text-2xl font-bold text-gray-800 mb-4">Thank You!</h3>
                     <p className="text-gray-600 mb-8">Your order has been placed. We've sent a confirmation sms.</p>
 
-                    <div className="border-2 border-dashed border-pink-400 bg-pink-50 text-pink-700 rounded-lg px-8 py-4 text-xl font-semibold flex flex-col items-center justify-center">
+                    {/* <div className="border-2 border-dashed border-pink-400 bg-pink-50 text-pink-700 rounded-lg px-8 py-4 text-xl font-semibold flex flex-col items-center justify-center">
                         <Gift className="w-6 h-6 mr-2 mb-2" />
                         <span>Enjoy <span className="text-red-600 font-extrabold">flat 35% off</span> complementary items</span>
                         <span>for your recent purchase</span>
-                    </div>
+                    </div> */}
                 </div>
 
                 {/* Right Section: Order Summary */}
-                <OrderSummary odi='#OID 1234567' paidThrough='Paid Through: SSL Commerze' />
+                <SuccessOrderSummary successData={successData} paidThrough='Paid Through: Cash On Delivary' />
             </div>
         </div>
     );
 };
 
-export default PaymentSuccess;
+export default PaymentSuccess;  

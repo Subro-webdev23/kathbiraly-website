@@ -15,3 +15,8 @@ export const getSingleProduct = async (id) => {
   return response.data;
 };
 
+export const productSearch = async (searchQuery) => {
+  const response = await api.get("/products/search/"+searchQuery);
+  return response.data;
+};
+

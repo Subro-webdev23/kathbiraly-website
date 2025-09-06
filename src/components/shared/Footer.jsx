@@ -1,7 +1,28 @@
+import { useState } from "react";
 import { FaFacebookF, FaInstagram, FaYoutube, FaCcVisa } from "react-icons/fa";
 import { FaTiktok, FaXTwitter } from "react-icons/fa6";
+import { subscriptions } from "../../api/subscriptionApi";
 
 const Footer = () => {
+  const [email, setEmail] = useState("");
+  const [isSubscribed, setIsSubscribed] = useState(false);
+  const handleSubscribe = async (e) => {
+    e.preventDefault();
+    try {
+      // console.log(email);
+
+      const res = await subscriptions({ email });
+      console.log("Subscription response:", res);
+      setIsSubscribed(true);
+      setTimeout(() => {
+        setIsSubscribed(false);
+      }, 2000);
+      setEmail("");
+    } catch (error) {
+      console.error("Subscription failed:", error);
+
+    }
+  };
   return (
     <footer className="bg-[#0f1f3c] text-[#f5f7fa]">
       <div className="max-w-7xl mx-auto px-6 pt-10 py-5">
@@ -106,7 +127,13 @@ const Footer = () => {
                   >
                     terms & conditions
                   </a>
+                    href="/privacy-policy"
+                    className="hover:underline hover:text-white transition"
+                  >
+                    Terms & Condition
+                  </a>
                 </li>
+
               </ul>
             </div>
             <div>
@@ -152,14 +179,29 @@ const Footer = () => {
             </p>
             <div className="flex gap-2 flex-wrap">
               <div className="relative flex-1 min-w-[180px]">
-                <input
-                  type="email"
-                  placeholder="Your email"
-                  className="w-full bg-[#1f2e55] placeholder:text-[#9aa3b0] rounded-md py-3 px-4 pr-32 focus:outline-none shadow-sm"
-                />
-                <button className="absolute right-1 top-1/2 -translate-y-1/2 bg-[#2e2e2e] px-5 py-2 rounded-md font-semibold text-white hover:brightness-110 transition">
-                  Subscribe
-                </button>
+                <form onSubmit={handleSubscribe}>
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Your email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    className="w-full bg-[#1f2e55] placeholder:text-[#9aa3b0] rounded-md py-3 px-4 pr-32 focus:outline-none shadow-sm"
+                  />
+                  <button
+                    type="submit"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 bg-[#2e2e2e] px-5 py-2 rounded-md font-semibold text-white hover:brightness-110 transition cursor-pointer"
+                  >
+                    Subscribe
+                  </button>
+
+                  {isSubscribed && (
+                    <div className="absolute -bottom-6 left-0 text-green-400 text-sm">
+                      Thank you for subscribing!
+                    </div>
+                  )}
+                </form>
               </div>
             </div>
           </div>

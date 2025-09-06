@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { LogIn, Search, ShoppingCart, Menu, X } from "lucide-react";
 import domain from "../../api/domain";
+import {productSearch} from '../../api/productApi';
 
 const SearchBar = () => {
   const [query, setQuery] = useState("");
@@ -9,12 +10,10 @@ const SearchBar = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  // Function to handle input change
   const handleInputChange = (e) => {
     setQuery(e.target.value);
   };
 
-  // Function to handle search
   const searchProducts = async (searchQuery) => {
     if (searchQuery.trim() === "") {
       setResults([]);
@@ -22,9 +21,9 @@ const SearchBar = () => {
     }
     setLoading(true);
     try {
-      const response = await fetch(`http://18.141.225.53:3000/products/search/${searchQuery}`);
-      const data = await response.json();
-      setResults(data.data);
+      const response = await productSearch(searchQuery);
+    //   const data = await response.json();
+      setResults(response.data);
     } catch (error) {
       console.error("Error fetching products:", error);
     } finally {
@@ -32,12 +31,11 @@ const SearchBar = () => {
     }
   };
 
-  // UseEffect to trigger search when the query changes
   useEffect(() => {
     const timeoutId = setTimeout(() => {
       searchProducts(query);
-    }, 500); // Debounce search by 500ms to avoid too many API calls
-    return () => clearTimeout(timeoutId); // Cleanup timeout on component unmount
+    }, 500);
+    return () => clearTimeout(timeoutId);
   }, [query]);
 
   const handleProductClick = (id) => {

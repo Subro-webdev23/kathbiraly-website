@@ -1,13 +1,29 @@
 import Swal from "sweetalert2";
 import "sweetalert2/dist/sweetalert2.min.css";
+import domain from "../../../api/domain";
+import { useNavigate } from "react-router-dom";
 
-const SuccessPopup = () => {
+const SuccessPopup = ({ data }) => {
+  // console.log("Popup data:", data);
+  const navigate = useNavigate();
+
+  const handleCheckoutProduct = () => {
+    console.log("Checkout Product ID:", data?.orderProducts[0]?.productId);
+
+    window.location.href = `/product-details/${data?.orderProducts[0]?.productId}`;
+  };
+  const name = data?.product?.name || "Product";
+  const image = data?.orderProducts[0]?.product?.CheckoutDiscountImage;
+  // console.log("Popup data:", data);
+  console.log("Popup image:", image);
   Swal.fire({
     html: `
-      <div style="position:relative; display:inline-block; margin:0; padding:0;">
+      <div style="position:relative; display:inline-block; width:500px; height:300px; object-fit: cover; margin:0; padding:0;">
         <img 
-          src="https://i.ibb.co/1Y8ZmjCH/88bab7f03dd26429e8ce00f700e45e9571204cb7.jpg"
-          style="width:100%; height:auto; display:block; margin:0; padding:0; border-radius:12px;"
+          onClick="${handleCheckoutProduct}"
+          src="${domain}/${image}"
+          alt="${name}"
+          style="width:500px; cursor: pointer; height:300px; object-fit: cover; display:block; margin:0; padding:0; border-radius:12px;"
         />
       </div>
     `,

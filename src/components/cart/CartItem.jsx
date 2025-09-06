@@ -1,6 +1,6 @@
 import { FiMinus, FiPlus } from "react-icons/fi";
 import { useSelector, useDispatch } from 'react-redux';
-import { cartAddProduct, decreamentQtyFromCart, removeFromCart } from '../../redux';
+import { incrementQtyFromCart, decreamentQtyFromCart, removeFromCart } from '../../redux';
 import domain from "../../api/domain";
 
 const formatCurrency = (num) =>
@@ -46,7 +46,7 @@ const CartItem = ({ item, onQuantityChange, onRemove }) => {
                         </button>
                         <div className="px-4 py-1">{item.cartQuantity}</div>
                         <button
-                            onClick={() => dispatch(cartAddProduct(item))}
+                            onClick={() => dispatch(incrementQtyFromCart(item))}
                             className="px-3 py-1 hover:bg-gray-100 cursor-pointer"
                             aria-label="increase"
                         >
