@@ -34,10 +34,10 @@ const CampaignForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (emailError || phoneError || !email || !phone) {
+    if (phoneError || !phone) {
       Swal.fire({
         title: "Validation Error!",
-        text: "Please fix email or phone number before submitting.",
+        text: "Please fix phone number before submitting.",
         icon: "warning",
       });
       return;
@@ -60,7 +60,7 @@ const CampaignForm = () => {
         html: `
     <div style="position:relative; display:block; margin:0; padding:0; text-align:center;">
       <!-- Title -->
-      <h2 style="margin-bottom: 10px; border-radius:10px; font-size: 20px;  font-weight: bold; color: green; padding:7px">
+      <h2 style="margin-bottom: 10px; border-radius:10px; font-size: 20px;  font-weight: bold; color: green; padding:7px; background: orange;">
         Thank You. Submitted
       </h2>
 
