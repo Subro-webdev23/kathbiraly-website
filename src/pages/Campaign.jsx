@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Swal from "sweetalert2";
 import { createCampaign } from "../api/campaign";
 
@@ -7,13 +7,44 @@ const CampaignForm = () => {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [address, setAddress] = useState("");
+  const [emailError, setEmailError] = useState("");
+  const [phoneError, setPhoneError] = useState("");
   const [q1, setQ1] = useState("");
   const [q2, setQ2] = useState("");
   const [q3, setQ3] = useState("");
   const [q4, setQ4] = useState("");
 
+  const validateEmail = (value) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    setEmail(value);
+    if (!emailRegex.test(value)) {
+      setEmailError("Please enter a valid email address");
+    } else {
+      setEmailError("");
+    }
+  };
+
+  const validatePhone = (value) => {
+    const phoneRegex = /^01[0-9]{9}$/;
+    setPhone(value);
+    if (!phoneRegex.test(value)) {
+      setPhoneError("Please enter a valid Bangladeshi phone number");
+    } else {
+      setPhoneError("");
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (emailError || phoneError || !email || !phone) {
+      Swal.fire({
+        title: "Validation Error!",
+        text: "Please fix email or phone number before submitting.",
+        icon: "warning",
+      });
+      return;
+    }
 
     const payload = {
       name,
@@ -32,30 +63,74 @@ const CampaignForm = () => {
       console.log("Server Response:", response);
 
       Swal.fire({
-        title: "Success!",
-        text: "Your campaign form has been submitted.",
-        icon: "success",
-        showConfirmButton: false,
-        showCloseButton: true,
         html: `
-        <button id="custom-btn" class="swal2-confirm swal2-styled" style="background:#f97316">
+    <div style="position:relative; display:block; margin:0; padding:0; text-align:center;">
+      <!-- Title -->
+      <h2 style="margin-bottom: 12px; font-size: 20px;  font-weight: bold; color: #fff;">
+        Exclusive Jeans Offer!
+      </h2>
+
+      <!-- Image -->
+      <img 
+        src="https://i.ibb.co/1Y8ZmjCH/88bab7f03dd26429e8ce00f700e45e9571204cb7.jpg"
+        style="width:100%; height:auto; display:block; margin:0 auto 15px; border-radius:12px;"
+      />
+
+      <!-- Buttons -->
+      <div style="display:flex; gap:10px; margin-top:12px;">
+        <button id="buy-now-btn" 
+          style="flex:1; background:#2563eb; color:white; padding:10px 0; border:none; border-radius:8px; cursor:pointer;">
           Buy Now
         </button>
-      `,
-        didOpen: () => {
-          const customBtn = document.getElementById("custom-btn");
-          if (customBtn) {
-            customBtn.addEventListener("click", () => {
-              window.open(
-                "https://i.ibb.co/1Y8ZmjCH/88bab7f03dd26429e8ce00f700e45e9571204cb7.jpg",
-                "_blank"
-              );
-            });
+        <button id="thank-you-btn" 
+          style="flex:1; background:#f97316; color:white; padding:10px 0; border:none; border-radius:8px; cursor:pointer;">
+          Thank You
+        </button>
+      </div>
+    </div>
+  `,
+        showConfirmButton: false,
+        showCloseButton: true,
+        background: "transparent", // pure look
+        customClass: {
+          popup:
+            "!p-0 !m-0 !shadow-none !bg-transparent !rounded-none !w-auto !h-auto",
+          htmlContainer: "!p-0 !m-0",
+          closeButton: "!text-red-600 !text-[40px]",
+        },
+        willOpen: () => {
+          const closeBtn = document.querySelector(".swal2-close");
+          if (closeBtn) {
+            closeBtn.style.position = "absolute";
+            closeBtn.style.top = "-10px";
+            closeBtn.style.right = "-10px";
+            closeBtn.style.background = "#fff";
+            closeBtn.style.borderRadius = "50%";
+            closeBtn.style.width = "40px";
+            closeBtn.style.height = "40px";
+            closeBtn.style.display = "flex";
+            closeBtn.style.alignItems = "center";
+            closeBtn.style.justifyContent = "center";
+            closeBtn.style.boxShadow = "0 2px 6px rgba(0,0,0,0.2)";
           }
+        },
+        backdrop: "rgba(0,0,0,0.7)",
+        didOpen: () => {
+          document
+            .getElementById("buy-now-btn")
+            .addEventListener("click", () => {
+              window.location.href =
+                "https://i.ibb.co/4gJnVgGd/24dc1ace4a191dd3a3edcb6120edf9dd9b317fc2.jpg";
+            });
+          document
+            .getElementById("thank-you-btn")
+            .addEventListener("click", () => {
+              Swal.close();
+            });
         },
       });
 
-      // ফর্ম রিসেট
+      // form reset
       setName("");
       setPhone("");
       setEmail("");
@@ -77,7 +152,7 @@ const CampaignForm = () => {
   return (
     <div className="w-full max-w-7xl bg-white rounded-3xl shadow-xl p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row gap-8 md:gap-12 items-center justify-center">
       {/* Left Section: Send Message Form */}
-      <div className="md:w-1/2">
+      <div className="w-full md:w-1/2">
         <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-gray-300 pb-2">
           Campaign Form
         </h2>
@@ -105,18 +180,21 @@ const CampaignForm = () => {
               htmlFor="phoneNumber"
               className="block text-gray-700 font-medium mb-2"
             >
-              Phone Number:
+              WhatsApp Number:
             </label>
             <input
               type="tel"
               id="phoneNumber"
               name="phoneNumber"
               value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              onChange={(e) => validatePhone(e.target.value)}
               placeholder="Phone Number"
               className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-orange-500 transition-colors"
               required
             />
+            {phoneError && (
+              <p className="text-red-500 text-sm mt-1">{phoneError}</p>
+            )}
           </div>
           <div>
             <label
@@ -130,18 +208,21 @@ const CampaignForm = () => {
               id="email"
               name="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => validateEmail(e.target.value)}
               placeholder="Email....."
               className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-orange-500 transition-colors"
               required
             />
+            {emailError && (
+              <p className="text-red-500 text-sm mt-1">{emailError}</p>
+            )}
           </div>
           <div>
             <label
               htmlFor="address"
               className="block text-gray-700 font-medium mb-2"
             >
-              address:
+              Gift Address:
             </label>
             <input
               type="text"
