@@ -203,8 +203,6 @@ const ProductActions = ({ product }) => {
             </div>
 
         </div>
-      </div>
-    </div>
   );
 };
 

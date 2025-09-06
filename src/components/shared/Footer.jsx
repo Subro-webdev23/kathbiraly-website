@@ -127,6 +127,7 @@ const Footer = () => {
                   >
                     terms & conditions
                   </a>
+                  <a
                     href="/privacy-policy"
                     className="hover:underline hover:text-white transition"
                   >
