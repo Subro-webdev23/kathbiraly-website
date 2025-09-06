@@ -2,8 +2,8 @@ import { LogIn, Search, ShoppingCart, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getCategories } from "../../api/categoryApi";
-import { useDispatch, useSelector } from 'react-redux';
-import { cartAddProduct, decreamentQtyFromCart } from '../../redux';
+import { useDispatch, useSelector } from "react-redux";
+import { cartAddProduct, decreamentQtyFromCart } from "../../redux";
 import SearchBar from "./SearchBar";
 
 const Navbar = () => {
@@ -40,7 +40,6 @@ const Navbar = () => {
             <img src="/logo.png" alt="Logo" />
           </Link>
         </div>
-
 
         {/* Center */}
         {/* <div className="navbar-center hidden lg:flex">
