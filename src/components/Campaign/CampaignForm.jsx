@@ -60,7 +60,7 @@ const CampaignForm = () => {
         html: `
     <div style="position:relative; display:block; margin:0; padding:0; text-align:center;">
       <!-- Title -->
-      <h2 style="margin-bottom: 10px; border-radius:10px; font-size: 20px;  font-weight: bold; color: green; padding:7px; background: orange;">
+      <h2 style="margin-bottom: 10px; border-radius:10px; font-size: 20px;  font-weight: bold; color: white; padding:7px; background: #ee5b21;">
         Thank You. Submitted
       </h2>
 
@@ -76,10 +76,7 @@ const CampaignForm = () => {
           style="flex:1; background:#02ae02; color:white; padding:10px 0; border:none; border-radius:8px; cursor:pointer;">
           Thank You
         </button>
-        <button id="buy-now-btn" 
-          style="flex:1; background:#f97316; color:white; padding:10px 0; border:none; border-radius:8px; cursor:pointer;">
-          Buy Now
-        </button>
+        <button class="btn-primary" style="flex:1;">Buy Now</button>
       </div>
     </div>
   `,
@@ -144,8 +141,8 @@ const CampaignForm = () => {
     <div className="w-full max-w-7xl bg-white rounded-3xl  p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row gap-8 md:gap-12 items-center justify-center">
       {/* Left Section: Send Message Form */}
       <div className="w-full md:w-1/2">
-        <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-gray-300 pb-2">
-          Campaign Form
+        <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-gray-300 pb-2 text-center">
+          You are Smart Lady
         </h2>
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
