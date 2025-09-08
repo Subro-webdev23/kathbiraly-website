@@ -34,10 +34,10 @@ const CampaignForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (emailError || phoneError || !email || !phone) {
+    if (phoneError || !phone) {
       Swal.fire({
         title: "Validation Error!",
-        text: "Please fix email or phone number before submitting.",
+        text: "Please fix phone number before submitting.",
         icon: "warning",
       });
       return;
@@ -60,26 +60,23 @@ const CampaignForm = () => {
         html: `
     <div style="position:relative; display:block; margin:0; padding:0; text-align:center;">
       <!-- Title -->
-      <h2 style="margin-bottom: 12px; font-size: 20px;  font-weight: bold; color: #fff;">
-        Exclusive Jeans Offer!
+      <h2 style="  font-size: 25px;  font-weight: bold; color: white; padding:17px; background: linear-gradient(to right, #EE5D20, #FF8717);  border-radius: 5px 5px 0 0;">
+        Thank You. Submitted
       </h2>
 
       <!-- Image -->
       <img 
         src="https://i.ibb.co/1Y8ZmjCH/88bab7f03dd26429e8ce00f700e45e9571204cb7.jpg"
-        style="width:100%; height:auto; display:block; margin:0 auto 15px; border-radius:12px;"
+        style="width:100%; height:auto; display:block; margin:0  "
       />
 
       <!-- Buttons -->
-      <div style="display:flex; gap:10px; margin-top:12px;">
-        <button id="buy-now-btn" 
-          style="flex:1; background:#2563eb; color:white; padding:10px 0; border:none; border-radius:8px; cursor:pointer;">
-          Buy Now
-        </button>
+      <div style="display:flex; ">
         <button id="thank-you-btn" 
-          style="flex:1; background:#f97316; color:white; padding:10px 0; border:none; border-radius:8px; cursor:pointer;">
+          style="flex:1; background:#EE5D20; color:white; padding:10px 0; border-right:1px solid black;  cursor:pointer; border-radius: 0 0 0 5px; ">
           Thank You
         </button>
+        <button style="flex:1; background:#FF8717; color:white; padding:10px 0;   cursor:pointer;border-radius: 0 0 5px 0; border-left: 1px solid black" >Buy Now</button>
       </div>
     </div>
   `,
@@ -144,8 +141,8 @@ const CampaignForm = () => {
     <div className="w-full max-w-7xl bg-white rounded-3xl  p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row gap-8 md:gap-12 items-center justify-center">
       {/* Left Section: Send Message Form */}
       <div className="w-full md:w-1/2">
-        <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-gray-300 pb-2">
-          Campaign Form
+        <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-gray-300 pb-2 text-center">
+          You are Smart Lady
         </h2>
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
@@ -187,7 +184,7 @@ const CampaignForm = () => {
               <p className="text-red-500 text-sm mt-1">{phoneError}</p>
             )}
           </div>
-          <div>
+          {/* <div>
             <label
               htmlFor="email"
               className="block text-gray-700 font-medium mb-2"
@@ -207,8 +204,8 @@ const CampaignForm = () => {
             {emailError && (
               <p className="text-red-500 text-sm mt-1">{emailError}</p>
             )}
-          </div>
-          <div>
+          </div> */}
+          {/* <div>
             <label
               htmlFor="address"
               className="block text-gray-700 font-medium mb-2"
@@ -225,7 +222,7 @@ const CampaignForm = () => {
               className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-orange-500 transition-colors"
               required
             />
-          </div>
+          </div> */}
           <div>
             <label
               htmlFor="trips"
