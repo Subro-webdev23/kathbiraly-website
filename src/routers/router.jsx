@@ -19,7 +19,6 @@ import ContactUs from "../pages/ContactUs";
 import TermsCondition from "../pages/TermsConditions";
 import DeliveryPolicy from "../pages/DeliveryPolicy";
 import CampaignForm from "../pages/Campaign";
-import WebFlow from "../components/webflow/webflow";
 
 const router = createBrowserRouter([
   {
@@ -118,10 +117,6 @@ const router = createBrowserRouter([
       {
         path: "/campaign",
         element: <CampaignForm />,
-      },
-      {
-        path: "/webflow",
-        element: <WebFlow />,
       },
     ],
   },
