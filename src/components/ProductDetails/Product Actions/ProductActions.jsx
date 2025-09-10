@@ -224,8 +224,6 @@ const ProductActions = ({ product }) => {
             )}
           </button>
         </div>
-      </div>
-    </div>
   );
 };
 

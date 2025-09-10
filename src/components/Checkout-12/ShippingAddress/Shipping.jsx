@@ -37,6 +37,9 @@ const Shipping = () => {
         if (!data.name.trim()) {
             newErrors.name = "Name is required";
         }
+        if (!/^01/.test(data.mobile)) {
+            newErrors.mobile = "Mobile number must start with 01";
+        }
         if (!/^\d{11}$/.test(data.mobile)) {
             newErrors.mobile = "Mobile number must be exactly 11 digits";
         }
@@ -48,6 +51,25 @@ const Shipping = () => {
         }
         return newErrors;
     };
+    // Load data from LocalStorage 
+    useEffect(() => {
+        const savedData = localStorage.getItem("shippingData");
+        if (savedData) {
+            const parsed = JSON.parse(savedData);
+            if (parsed.name) document.getElementById("name").value = parsed.name;
+            if (parsed.mobile) document.getElementById("mobile").value = parsed.mobile;
+            if (parsed.address)
+                document.getElementById("address").value = parsed.address;
+            if (parsed.shipmentPlace) {
+                const radios = document.getElementsByName("shipmentPlace");
+                radios.forEach((r) => {
+                    if (r.value === parsed.shipmentPlace) {
+                        r.checked = true;
+                    }
+                });
+            }
+        }
+    }, []);
 
 
     const handleContinuePayment = (e) => {
@@ -68,6 +90,8 @@ const Shipping = () => {
         if (Object.keys(newErrors).length > 0) {
             return; // stop if error found
         }
+        // ✅ Save in LocalStorage
+        localStorage.setItem("shippingData", JSON.stringify(formData));
         let data = {
             deliveryName: name,
             deliveryPhone: mobile,
@@ -109,6 +133,7 @@ const Shipping = () => {
                             <input
                                 placeholder="Full Name"
                                 name="name"
+                                id="name"
                                 className="w-full border border-gray-300 rounded-md px-4 py-3"
                             />
                             {errors.name && <p className="text-red-500 text-sm">{errors.name}</p>}
@@ -121,55 +146,13 @@ const Shipping = () => {
                             <input
                                 placeholder="01XXXXXXXXX"
                                 name="mobile"
+                                id="mobile"
                                 className="w-full border border-gray-300 rounded-md px-4 py-3"
                             />
                             {errors.mobile && (
                                 <p className="text-red-500 text-sm">{errors.mobile}</p>)}
                         </div>
                     </div>
-
-                    {/* <div className="grid md:grid-cols-2 gap-3">
-                    <div>
-                        <label className="label">
-                            Division <span className="text-red-500">*</span>
-                        </label>
-                        <select className="w-full border border-gray-300 rounded-md px-4 py-3">
-                            <option value="" className='border border-gray-300 rounded-md px-4 py-3'>Division-1</option>
-                            <option value="" className='border border-gray-300 rounded-md px-4 py-3'>Division-2</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label className="label">
-                            District <span className="text-red-500">*</span>
-                        </label>
-                        <select className="w-full border border-gray-300 rounded-md px-4 py-3">
-                            <option value="" className='border border-gray-300 rounded-md px-4 py-3'>District-1</option>
-                            <option value="" className='border border-gray-300 rounded-md px-4 py-3'>District-2</option>
-                        </select>
-                    </div>
-                </div>
-
-
-                <div className="grid md:grid-cols-2 gap-3">
-                    <div>
-                        <label className="label">
-                            Upazila <span className="text-red-500">*</span>
-                        </label>
-                        <select className="w-full border border-gray-300 rounded-md px-4 py-3">
-                            <option value="" className='border border-gray-300 rounded-md px-4 py-3'>Upazila-1</option>
-                            <option value="" className='border border-gray-300 rounded-md px-4 py-3'>Upazila-2</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label className="label">
-                            Post Code <span className="text-red-500">*</span>
-                        </label>
-                        <input
-                            placeholder="Post Code"
-                            className="w-full border border-gray-300 rounded-md px-4 py-3"
-                        />
-                    </div>
-                </div> */}
 
                     <div className="grid">
                         <div>
@@ -178,6 +161,7 @@ const Shipping = () => {
                             </label>
                             <textarea
                                 name="address"
+                                id="address"
                                 className="w-full border border-gray-300 rounded-md px-4 py-3" placeholder='(House No, Road No) /  Village Name, Post Office, Thana, District, Division'>
 
                             </textarea>
@@ -185,7 +169,7 @@ const Shipping = () => {
                         </div>
                     </div>
 
-                    <div className='grid'>
+                    {/* <div className='grid'>
                         <div className='flex items-center'>
                             <label htmlFor="">
                                 Delivary Location <span className="text-red-500">*</span>
@@ -197,6 +181,7 @@ const Shipping = () => {
                                     <input
                                         type='radio'
                                         name='shipmentPlace'
+
                                     />
                                     <span className="">Inside Dhaka</span>
                                 </label>
@@ -206,13 +191,14 @@ const Shipping = () => {
                                     <input
                                         type='radio'
                                         name='shipmentPlace'
+
                                     />
                                     <span className="">Outside Dhaka</span>
                                 </label>
                             </div>
                             {errors.shipmentPlace && (<p className="text-red-500 text-sm">{errors.shipmentPlace}</p>)}
                         </div>
-                    </div>
+                    </div> */}
 
 
                     <div className="grid my-3">
@@ -224,7 +210,7 @@ const Shipping = () => {
                     <div className="grid">
                         <div className="flex gap-5">
                             <button className="flex items-center justify-center px-6 py-3 rounded-sm font-semibold text-gray-700 bg-gray-200 hover:bg-gray-300 transition-colors duration-300 shadow-lg">Cancle</button>
-                            <button type="submit" className="btn-primary cursor-pointer">Continue to Payment</button>
+                            <button type="submit" className="btn-primary cursor-pointer">Place Order</button>
                             {/* onClick={handleContinuePayment}  */}
                         </div>
                     </div>

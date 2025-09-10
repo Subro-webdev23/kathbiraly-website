@@ -128,15 +128,6 @@ const Footer = () => {
                     terms & conditions
                   </a>
                 </li>
-
-                <li>
-                  <a
-                    href="/privacy-policy"
-                    className="hover:underline hover:text-white transition"
-                  >
-                    Terms & Condition
-                  </a>
-                </li>
               </ul>
             </div>
             <div>
