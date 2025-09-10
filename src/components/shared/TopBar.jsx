@@ -1,4 +1,4 @@
-import { Facebook, Instagram, Youtube } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 import { FaTiktok, FaXTwitter } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 
@@ -22,6 +22,15 @@ const TopBar = () => {
               rel="noopener noreferrer"
             >
               <Facebook />
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.linkedin.com/company/kathbiraly/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Linkedin />
             </a>
           </li>
           <li>
