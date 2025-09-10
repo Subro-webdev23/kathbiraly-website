@@ -60,23 +60,23 @@ const CampaignForm = () => {
         html: `
     <div style="position:relative; display:block; margin:0; padding:0; text-align:center;">
       <!-- Title -->
-      <h2 style="margin-bottom: 10px; border-radius:10px; font-size: 20px;  font-weight: bold; color: white; padding:7px; background: #ee5b21;">
+      <h2 style="  font-size: 25px;  font-weight: bold; color: white; padding:17px; background: linear-gradient(to right, #EE5D20, #FF8717);  border-radius: 5px 5px 0 0;">
         Thank You. Submitted
       </h2>
 
       <!-- Image -->
       <img 
         src="https://i.ibb.co/1Y8ZmjCH/88bab7f03dd26429e8ce00f700e45e9571204cb7.jpg"
-        style="width:100%; height:auto; display:block; margin:0 auto 15px; border-radius:12px;"
+        style="width:100%; height:auto; display:block; margin:0  "
       />
 
       <!-- Buttons -->
-      <div style="display:flex; gap:10px; margin-top:12px;">
+      <div style="display:flex; ">
         <button id="thank-you-btn" 
-          style="flex:1; background:#02ae02; color:white; padding:10px 0; border:none; border-radius:8px; cursor:pointer;">
+          style="flex:1; background:#EE5D20; color:white; padding:10px 0; border-right:1px solid black;  cursor:pointer; border-radius: 0 0 0 5px; ">
           Thank You
         </button>
-        <button class="btn-primary" style="flex:1;">Buy Now</button>
+        <button style="flex:1; background:#FF8717; color:white; padding:10px 0;   cursor:pointer;border-radius: 0 0 5px 0; border-left: 1px solid black" >Buy Now</button>
       </div>
     </div>
   `,

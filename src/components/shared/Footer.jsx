@@ -20,7 +20,6 @@ const Footer = () => {
       setEmail("");
     } catch (error) {
       console.error("Subscription failed:", error);
-
     }
   };
   return (
@@ -128,15 +127,15 @@ const Footer = () => {
                     Privacy Policy
                   </a>
                 </li>
+
                 <li>
                   <a
-                    href="/privacy-policy"
+                    href="/terms-conditions"
                     className="hover:underline hover:text-white transition"
                   >
-                    Terms & Condition
+                    terms & conditions
                   </a>
                 </li>
-
               </ul>
             </div>
             <div>
