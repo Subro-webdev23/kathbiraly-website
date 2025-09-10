@@ -169,7 +169,7 @@ const Shipping = () => {
                         </div>
                     </div>
 
-                    <div className='grid'>
+                    {/* <div className='grid'>
                         <div className='flex items-center'>
                             <label htmlFor="">
                                 Delivary Location <span className="text-red-500">*</span>
@@ -198,7 +198,7 @@ const Shipping = () => {
                             </div>
                             {errors.shipmentPlace && (<p className="text-red-500 text-sm">{errors.shipmentPlace}</p>)}
                         </div>
-                    </div>
+                    </div> */}
 
 
                     <div className="grid my-3">
