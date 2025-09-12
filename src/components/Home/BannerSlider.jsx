@@ -93,7 +93,7 @@ const BannerSlider = () => {
                         [...Array(3)].map((_, index) => (
                             <SwiperSlide key={index}>
                                 <div className="rounded-xl overflow-hidden shadow-lg p-2 md:p-3 border-2 border-dashed border-gray-300">
-                                    <Skeleton height={200} className="block rounded-xl" />
+                                    <Skeleton height={125} className="block rounded-xl" />
                                 </div>
                             </SwiperSlide>
                         ))
@@ -104,7 +104,7 @@ const BannerSlider = () => {
                                     <img
                                         src={s.image}
                                         alt={s.alt}
-                                        className="w-full h-auto object-cover block rounded-xl"
+                                        className="w-full h-[125px] object-cover block rounded-xl"
                                     />
                                 </div>
                             </SwiperSlide>

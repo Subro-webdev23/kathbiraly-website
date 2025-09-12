@@ -10,7 +10,7 @@ import { SkeletonTheme } from 'react-loading-skeleton';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <SkeletonTheme baseColor="#E4E7EA" highlightColor="#444">
+    <SkeletonTheme baseColor="#E9E9E9" highlightColor="#D4D4D4">
       <Provider store={store}>
         <RouterProvider router={router} />
       </Provider>
