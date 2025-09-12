@@ -1,6 +1,7 @@
 import React from "react";
 import TopBar from "./TopBar";
 import Navbar from "./Navbar";
+import Banner from "../Home/Banner";
 
 const Header = () => {
   return (

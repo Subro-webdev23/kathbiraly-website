@@ -6,8 +6,10 @@ import "swiper/css/autoplay";
 import { useEffect, useState } from "react";
 import { getCategories } from "../../api/categoryApi";
 import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
 const Banner = () => {
   const [categories, setCategories] = useState([]);
+  const isSidebarOpen = useSelector((state) => state.sidebar.isSidebarOpen);
 
   useEffect(() => {
     getCategories()
@@ -70,13 +72,17 @@ const Banner = () => {
     <div className="max-w-7xl mx-auto ">
       <div className="flex h-[200px] md:h-[300px]">
         {/* Left Category Menu */}
-        <div className="w-1/4 bg-white hidden md:block shadow p-4">
+        <div
+          className={` bg-white  shadow transition-all duration-500 ease-in-out ${
+            isSidebarOpen ? "w-0 overflow-hidden p-0" : "w-1/4"
+          }`}
+        >
           <ul className="space-y-2">
             {categories.slice(0, 9).map((cat, index) => (
               <li key={index}>
                 <Link
                   to={`/products?category=${cat.name}`}
-                  className="flex justify-between items-center cursor-pointer hover:text-orange-500"
+                  className="flex justify-between pt-2 items-center cursor-pointer hover:text-orange-500 pr-4"
                 >
                   <span>{cat.name}</span>
                   <span>{">"}</span>
@@ -88,8 +94,9 @@ const Banner = () => {
         <Swiper
           pagination={{ clickable: true }}
           autoplay={{ delay: 3000 }}
+          speed={1000}
           modules={[Pagination, Autoplay]}
-          className="mySwiper flex-1"
+          className={`mySwiper  ${isSidebarOpen ? "w-full" : "flex-1"}`}
         >
           {slides.map((slide) => (
             <SwiperSlide key={slide.id}>

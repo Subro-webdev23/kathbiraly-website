@@ -10,6 +10,7 @@ const CampaignForm = () => {
   const [trips, setTrips] = useState("");
   const [emailError, setEmailError] = useState("");
   const [phoneError, setPhoneError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const validateEmail = (value) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -34,12 +35,15 @@ const CampaignForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    setLoading(true);
+
     if (phoneError || !phone) {
       Swal.fire({
         title: "Validation Error!",
         text: "Please fix phone number before submitting.",
         icon: "warning",
       });
+      setLoading(false);
       return;
     }
 
@@ -66,7 +70,7 @@ const CampaignForm = () => {
 
       <!-- Image -->
       <img 
-        src="https://i.ibb.co/1Y8ZmjCH/88bab7f03dd26429e8ce00f700e45e9571204cb7.jpg"
+        src="https://i.ibb.co.com/SDzjS3Qk/popup-image.webp"
         style="width:100%; height:auto; display:block; margin:0  "
       />
 
@@ -127,8 +131,11 @@ const CampaignForm = () => {
       setEmail("");
       setAddress("");
       setTrips("");
+      setLoading(false);
     } catch (error) {
       console.error("Error submitting form:", error);
+
+      setLoading(false);
       Swal.fire({
         title: "Error!",
         text: "Something went wrong while submitting your form.",
@@ -318,8 +325,15 @@ const CampaignForm = () => {
             </div>
           </div> */}
 
-          <button type="submit" className="btn-primary w-full">
-            Submit
+          <button
+            type="submit"
+            className="btn-primary w-full flex items-center justify-center"
+          >
+            {loading ? (
+              <div className="w-8 h-8 border-4 border-gray-300 border-t-green-500 rounded-full animate-spin"></div>
+            ) : (
+              "Submit"
+            )}
           </button>
         </form>
       </div>
