@@ -215,31 +215,6 @@ const Shipping = () => {
             </div>
           </div>
 
-          <div className="grid">
-            <div className="flex items-center">
-              <label htmlFor="">
-                Delivary Location <span className="text-red-500">*</span>
-              </label>
-            </div>
-            <div className="grid md:grid-cols-2 gap-2 h-16">
-              <div className="flex items-center gap-3 border border-gray-300 px-3 rounded-md">
-                <label className="space-x-3 py-3 w-full hover:cursor-pointer">
-                  <input type="radio" name="shipmentPlace" />
-                  <span className="">Inside Dhaka</span>
-                </label>
-              </div>
-              <div className="flex items-center gap-3 border border-gray-300 px-3 rounded-md">
-                <label className="space-x-3 py-3 w-full hover:cursor-pointer">
-                  <input type="radio" name="shipmentPlace" />
-                  <span className="">Outside Dhaka</span>
-                </label>
-              </div>
-              {errors.shipmentPlace && (
-                <p className="text-red-500 text-sm">{errors.shipmentPlace}</p>
-              )}
-            </div>
-          </div>
-
           <div className="grid my-3">
             <label htmlFor="checkbox">
               <input type="checkbox" id="checkbox" />
