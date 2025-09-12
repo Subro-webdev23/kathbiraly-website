@@ -4,32 +4,68 @@ import { HiChevronLeft, HiChevronRight } from "react-icons/hi";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/autoplay";
+import { useEffect, useState } from "react";
+import Skeleton from "react-loading-skeleton";
 
-const slides = [
-    {
-        id: 1,
-        image: "https://i.ibb.co/chzDd4YD/e1579ef41a00dcf4df46b1c310443a28a9a762eb.png",
-        alt: "Sale is live now",
-    },
-    {
-        id: 2,
-        image: "https://i.ibb.co/397BGVK5/aaac6a92556644cf1f89d7ed074bafb9d01208ed.png",
-        alt: "Buy More & Win",
-    },
-    {
-        id: 3,
-        image: "https://i.ibb.co/chzDd4YD/e1579ef41a00dcf4df46b1c310443a28a9a762eb.png",
-        alt: "Sale is live now",
-    },
-    {
-        id: 4,
-        image: "https://i.ibb.co/397BGVK5/aaac6a92556644cf1f89d7ed074bafb9d01208ed.png",
-        alt: "Buy More & Win",
-    },
+// const slides = [
+//     {
+//         id: 1,
+//         image: "https://i.ibb.co/chzDd4YD/e1579ef41a00dcf4df46b1c310443a28a9a762eb.png",
+//         alt: "Sale is live now",
+//     },
+//     {
+//         id: 2,
+//         image: "https://i.ibb.co/397BGVK5/aaac6a92556644cf1f89d7ed074bafb9d01208ed.png",
+//         alt: "Buy More & Win",
+//     },
+//     {
+//         id: 3,
+//         image: "https://i.ibb.co/chzDd4YD/e1579ef41a00dcf4df46b1c310443a28a9a762eb.png",
+//         alt: "Sale is live now",
+//     },
+//     {
+//         id: 4,
+//         image: "https://i.ibb.co/397BGVK5/aaac6a92556644cf1f89d7ed074bafb9d01208ed.png",
+//         alt: "Buy More & Win",
+//     },
 
-];
+// ];
 
 const BannerSlider = () => {
+    const [loading, setLoading] = useState(true);
+    const [slides, setSlides] = useState([]);
+
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            const fetchedSlides = [
+                {
+                    id: 1,
+                    image: "https://i.ibb.co/chzDd4YD/e1579ef41a00dcf4df46b1c310443a28a9a762eb.png",
+                    alt: "Sale is live now",
+                },
+                {
+                    id: 2,
+                    image: "https://i.ibb.co/397BGVK5/aaac6a92556644cf1f89d7ed074bafb9d01208ed.png",
+                    alt: "Buy More & Win",
+                },
+                {
+                    id: 3,
+                    image: "https://i.ibb.co/chzDd4YD/e1579ef41a00dcf4df46b1c310443a28a9a762eb.png",
+                    alt: "Sale is live now",
+                },
+                {
+                    id: 4,
+                    image: "https://i.ibb.co/397BGVK5/aaac6a92556644cf1f89d7ed074bafb9d01208ed.png",
+                    alt: "Buy More & Win",
+                },
+            ];
+            setSlides(fetchedSlides);
+            setLoading(false);
+        }, 100);
+
+        return () => clearTimeout(timer);
+    }, []);
     return (
         <div className="max-w-7xl mx-auto">
             <div className="relative w-full max-w-full overflow-hidden p-6 md:px-15">
@@ -53,17 +89,27 @@ const BannerSlider = () => {
                     }}
                     className="py-2"
                 >
-                    {slides.map((s) => (
-                        <SwiperSlide key={s.id}>
-                            <div className="rounded-xl overflow-hidden shadow-lg p-2 md:p-3  border-2 border-dashed border-amber-500">
-                                <img
-                                    src={s.image}
-                                    alt={s.alt}
-                                    className="w-full h-30 object-cover block rounded-xl "
-                                />
-                            </div>
-                        </SwiperSlide>
-                    ))}
+                    {loading ? (
+                        [...Array(3)].map((_, index) => (
+                            <SwiperSlide key={index}>
+                                <div className="rounded-xl overflow-hidden shadow-lg p-2 md:p-3 border-2 border-dashed border-gray-300">
+                                    <Skeleton height={125} className="block rounded-xl" />
+                                </div>
+                            </SwiperSlide>
+                        ))
+                    ) : (
+                        slides.map((s) => (
+                            <SwiperSlide key={s.id}>
+                                <div className="rounded-xl overflow-hidden shadow-lg p-2 md:p-3 border-2 border-dashed border-amber-500">
+                                    <img
+                                        src={s.image}
+                                        alt={s.alt}
+                                        className="w-full h-[125px] object-cover block rounded-xl"
+                                    />
+                                </div>
+                            </SwiperSlide>
+                        ))
+                    )}
                 </Swiper>
 
                 {/* Custom arrows */}

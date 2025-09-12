@@ -3,15 +3,24 @@ import ProductCard from "../ProductCard/ProductCard";
 import { Link } from "react-router-dom";
 import Card from "../Checkout-12/Discounted/Card";
 import { getDiscountedProducts } from "../../api/productApi";
+import Skeleton from "react-loading-skeleton";
+import 'react-loading-skeleton/dist/skeleton.css'
+import ProductCardSkeleton from "./ProductCardSkeleton";
 
 
 
 const DiscountProducts = () => {
     const [products, setProducts] = useState([])
+    const [loading, setLoading] = useState(false)
     useEffect(() => {
+        setLoading(true)
         getDiscountedProducts()
             // .then((res) => res.json())
-            .then((data) => setProducts(data.data.slice(0, 4)))
+            .then((data) => {
+                setProducts(data.data.slice(0, 4));
+                setLoading(false);
+            })
+
     }, [])
     return (
         // protom line e items-center hobe 
@@ -22,9 +31,11 @@ const DiscountProducts = () => {
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4  gap-5 items-center justify-center place-items-center ">
 
-                {
+                {loading ? (
+                    [...Array(4)].map((_, index) => <ProductCardSkeleton key={index} />)
+                ) : (
                     products.map(product => <ProductCard key={product.id} item={product} />)
-                }
+                )}
             </div>
         </div>
     );
