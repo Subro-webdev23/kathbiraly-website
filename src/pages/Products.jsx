@@ -5,6 +5,8 @@ import ProductCard from "../components/ProductCard/ProductCard";
 import CompanyInfo from "../components/shared/CompanyInfo";
 import { getProducts } from "../api/productApi";
 import { getCategory } from "../api/categoryApi";
+import ProductCardSkeleton from "../components/Home/ProductCardSkeleton";
+import 'react-loading-skeleton/dist/skeleton.css';
 
 const Products = () => {
     const [searchParams] = useSearchParams();
@@ -47,8 +49,16 @@ const Products = () => {
 
     if (loading)
         return (
-            <div className="p-10 flex justify-center items-center">
-                <span className="text-gray-500 text-lg">Loading...</span>
+            <div className="flex justify-center">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 items-center justify-center place-items-center">
+                    {loading ? (
+                        [...Array(8)].map((_, index) => <ProductCardSkeleton key={index} />)
+                    ) : (
+                        products.map((item) => (
+                            <ProductCard key={item._id || item.title} item={item} />
+                        ))
+                    )}
+                </div>
             </div>
         );
 

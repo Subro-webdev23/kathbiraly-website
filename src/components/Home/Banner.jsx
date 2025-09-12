@@ -6,17 +6,24 @@ import "swiper/css/autoplay";
 import { useEffect, useState } from "react";
 import { getCategories } from "../../api/categoryApi";
 import { Link } from "react-router-dom";
+import Skeleton from "react-loading-skeleton";
+import 'react-loading-skeleton/dist/skeleton.css'
 const Banner = () => {
   const [categories, setCategories] = useState([]);
+  const [loading, setLoading] = useState(false)
 
   useEffect(() => {
+    setLoading(true)
     getCategories()
       .then((data) => {
         setCategories(data.data);
+        setLoading(false)
       })
       .catch((error) => {
         console.error("Error fetching users:", error);
+        setLoading(false)
       });
+
   }, []);
   const slides = [
     {
@@ -70,20 +77,32 @@ const Banner = () => {
     <div className="max-w-7xl mx-auto ">
       <div className="flex h-[200px] md:h-[300px]">
         {/* Left Category Menu */}
-        <div className="w-1/4 bg-white hidden md:block shadow p-4">
-          <ul className="space-y-2">
-            {categories.slice(0, 9).map((cat, index) => (
-              <li key={index}>
-                <Link
-                  to={`/products?category=${cat.name}`}
-                  className="flex justify-between items-center cursor-pointer hover:text-orange-500"
-                >
-                  <span>{cat.name}</span>
-                  <span>{">"}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div className="w-1/6 bg-white hidden md:block shadow p-4">
+          {loading ? (
+            <ul className="space-y-2">
+              {[...Array(3)].map((_, index) => (
+                <li key={index}>
+                  <Skeleton height={20} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+
+            <ul className="space-y-2">
+              {categories.map((cat, index) => (
+                <li key={index}>
+                  <Link
+                    to={`/products?category=${cat.name}`}
+                    className="flex justify-between items-center cursor-pointer hover:text-orange-500"
+                  >
+                    <span>{cat.name}</span>
+                    <span>{">"}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+          )}
         </div>
         <Swiper
           pagination={{ clickable: true }}
@@ -91,15 +110,27 @@ const Banner = () => {
           modules={[Pagination, Autoplay]}
           className="mySwiper flex-1"
         >
-          {slides.map((slide) => (
-            <SwiperSlide key={slide.id}>
-              <img
-                src={slide.image}
-                alt={slide.alt || `Slide ${slide.id}`}
-                className="w-full h-[300px] object-cover"
-              />
-            </SwiperSlide>
-          ))}
+          {loading ? (
+            [...Array(3)].map((_, index) => (
+              <SwiperSlide key={index}>
+                <div >
+                  <Skeleton height={300} className="block rounded-xl" />
+                </div>
+              </SwiperSlide>
+            ))
+          ) : (
+            slides.map((slide) => (
+              <SwiperSlide key={slide.id}>
+                <div>
+                  <img
+                    src={slide.image}
+                    alt={slide.alt}
+                    className="w-full h-[300px] object-cover block rounded-xl"
+                  />
+                </div>
+              </SwiperSlide>
+            ))
+          )}
         </Swiper>
       </div>
     </div>
