@@ -8,9 +8,13 @@ import { getCategories } from "../../api/categoryApi";
 import { Link } from "react-router-dom";
 import Skeleton from "react-loading-skeleton";
 import 'react-loading-skeleton/dist/skeleton.css'
+import { useSelector } from "react-redux";
+
 const Banner = () => {
   const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(false);
+  const isSidebarOpen = useSelector((state) => state.sidebar.isSidebarOpen);
+
 
   useEffect(() => {
     setLoading(true)
@@ -77,7 +81,10 @@ const Banner = () => {
     <div className="max-w-7xl mx-auto ">
       <div className="flex h-[200px] md:h-[300px]">
         {/* Left Category Menu */}
-        <div className="w-1/6 bg-white hidden md:block shadow p-4">
+
+        <div className={` bg-white  shadow transition-all duration-500 ease-in-out ${
+            isSidebarOpen ? "w-0 overflow-hidden p-0" : "w-1/4"
+          }`}>
           {loading ? (
             <ul className="space-y-2">
               {[...Array(3)].map((_, index) => (
@@ -103,12 +110,14 @@ const Banner = () => {
             </ul>
 
           )}
+
         </div>
         <Swiper
           pagination={{ clickable: true }}
           autoplay={{ delay: 3000 }}
+          speed={1000}
           modules={[Pagination, Autoplay]}
-          className="mySwiper flex-1"
+          className={`mySwiper  ${isSidebarOpen ? "w-full" : "flex-1"}`}
         >
           {loading ? (
             [...Array(3)].map((_, index) => (
