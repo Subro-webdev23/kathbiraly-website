@@ -2,15 +2,17 @@ import { useEffect, useState } from "react";
 import ProductCard from "../ProductCard/ProductCard";
 import { Link } from "react-router-dom";
 import { getCategoryMen } from "../../api/categoryApi";
+import ProductCardSkeleton from "./ProductCardSkeleton";
 
 const Men = () => {
     const [products, setProducts] = useState([]);
+    const [loading, setLoading] = useState(false)
     useEffect(() => {
+        setLoading(true)
         getCategoryMen()
             .then((data) => {
-                // console.log(data.data);
-
                 setProducts(data.data.slice(0, 4));
+                setLoading(false)
             });
     }, []);
     return (
@@ -22,9 +24,11 @@ const Men = () => {
             </div>
             {/* Corrected grid layout below */}
             <div className="grid grid-cols-2 mx-auto sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-                {
-                    products.map((item, index) => <ProductCard key={index} item={item} />)
-                }
+                {loading ? (
+                    [...Array(4)].map((_, index) => <ProductCardSkeleton key={index} />)
+                ) : (
+                    products.map(product => <ProductCard key={product.id} item={product} />)
+                )}
             </div>
         </div>
     );

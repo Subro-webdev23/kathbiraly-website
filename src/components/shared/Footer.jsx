@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FaFacebookF, FaInstagram, FaYoutube, FaCcVisa } from "react-icons/fa";
-import { FaTiktok, FaXTwitter } from "react-icons/fa6";
+import { FaLinkedin, FaTiktok, FaXTwitter } from "react-icons/fa6";
 import { subscriptions } from "../../api/subscriptionApi";
 
 const Footer = () => {
@@ -59,6 +59,14 @@ const Footer = () => {
                 target="_blank"
               >
                 <FaFacebookF className="text-sm" />
+              </a>
+              <a
+                href="https://www.linkedin.com/company/kathbiraly"
+                aria-label="Facebook"
+                className="w-9 h-9 flex items-center justify-center bg-[#1f2e55] rounded-full hover:bg-[#2a3d75] transition"
+                target="_blank"
+              >
+                <FaLinkedin className="text-sm" />
               </a>
               <a
                 href="https://www.instagram.com/kathbiraly.official/"

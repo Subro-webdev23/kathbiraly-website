@@ -1,13 +1,19 @@
 import { useEffect, useState } from "react";
 import ProductCard from "../ProductCard/ProductCard";
 import { getProducts } from "../../api/productApi";
+import ProductCardSkeleton from "./ProductCardSkeleton";
 
 
 const Recommended = () => {
     const [products, setProducts] = useState([])
+    const [loading, setLoading] = useState(false)
     useEffect(() => {
+        setLoading(true)
         getProducts()
-            .then((data) => setProducts(data.data.slice(0, 4)))
+            .then((data) => {
+                setProducts(data.data.slice(0, 4));
+                setLoading(false)
+            })
     }, [])
     return (
 
@@ -17,9 +23,11 @@ const Recommended = () => {
                 {/* <button className="bg-amber-500 px-5 py-2 rounded-md font-bold text-white">View All</button> */}
             </div>
             <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4  gap-5 items-center justify-center place-items-center ">
-                {
-                    products.map((item, index) => <ProductCard key={index} item={item} />)
-                }
+                {loading ? (
+                    [...Array(4)].map((_, index) => <ProductCardSkeleton key={index} />)
+                ) : (
+                    products.map(product => <ProductCard key={product.id} item={product} />)
+                )}
             </div>
         </div>
     );
