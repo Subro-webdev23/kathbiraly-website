@@ -36,10 +36,10 @@ const Navbar = () => {
             </span>
           </Link>
 
-          {/* Sidebar Toggle (Desktop Only - বাম পাশে থাকবে) */}
+          {/* Sidebar Toggle (Desktop Only) */}
           <button
             onClick={() => dispatch(toggleSidebar())}
-            className="btn btn-ghost hidden md:block"
+            className="btn btn-ghost hidden md:block mr-4 space-x-2 px-2 py-2 rounded-lg  text-orange-600 hover:bg-orange-50 transition-all duration-300 focus:outline-none font-medium"
           >
             <Menu className="h-6 w-6" />
           </button>
@@ -47,24 +47,25 @@ const Navbar = () => {
 
         {/* Middle Buttons (Desktop only) */}
         <div className="flex items-center gap-4">
-          <button className="px-2 py-2 border rounded-lg hover:bg-gray-300 transition whitespace-nowrap">
+          <button className="flex items-center cursor-pointer space-x-2 px-4 py-2 rounded-lg border border-orange-300 text-orange-600 hover:bg-orange-50 transition-all duration-300 focus:outline-none font-medium">
             All Products
           </button>
-          <button className="px-6 py-2 border rounded-lg hover:bg-gray-300 transition">
+          <button className="flex items-center cursor-pointer space-x-2 px-4 py-2 rounded-lg border border-orange-300 text-orange-600 hover:bg-orange-50 transition-all duration-300 focus:outline-none font-medium">
             Combo
           </button>
         </div>
 
         {/* SearchBar (Desktop only) */}
-        <div className="hidden md:flex flex-1 ">
+        <div className="hidden md:flex flex-1 mx-5">
           <SearchBar />
         </div>
 
         {/* Right Side (Desktop only) */}
         <div className="hidden md:flex items-center gap-4">
-          <button className="p-3 bg-white border-gray-100 border rounded-xl">
-            <Link className="flex items-center gap-1">
-              <LogIn />
+          <button className="bg-white border-gray-100 border rounded-xl">
+            <Link className="flex items-center space-x-2 px-4 py-2 rounded-lg border border-orange-300 text-orange-600 hover:bg-orange-50 transition-all duration-300 focus:outline-none font-medium">
+              {/* <LogIn /> */}
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
               Login
             </Link>
           </button>
@@ -82,7 +83,7 @@ const Navbar = () => {
         <div className="md:hidden">
           <button
             onClick={() => setIsMobileOpen(true)}
-            className="p-2 bg-yellow-400 rounded-md"
+            className="rounded-lg  text-orange-600 hover:bg-orange-50 transition-all duration-300 focus:outline-none font-medium"
           >
             <Menu className="h-6 w-6" />
           </button>

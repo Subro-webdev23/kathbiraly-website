@@ -8,9 +8,7 @@ const SuccessOrderSummary = ({ odi, paidThrough, successData }) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-
                 if (successData?.orderProducts) {
-
                     setData(successData.orderProducts);
                 }
             } catch (error) {
