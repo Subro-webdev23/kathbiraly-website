@@ -69,10 +69,10 @@ const Navbar = () => {
               Login
             </Link>
           </button>
-          <button className="p-3 bg-gray-800 text-white border rounded-xl">
-            <Link to={"/cart"} className="flex gap-1 items-center">
+          <button className="relative hover:bg-orange-100 px-3 py-2 transition-all duration-400 rounded-lg border border-orange-300 outline-none focus:outline-none">
+            <Link to={"/cart"} className="flex text-orange-600 gap-1 items-center">
               <ShoppingCart />
-              <div className="badge font-bold badge-xs">
+              <div className=" absolute top-0 right-0 text-orange-600 bg-transparent badge font-bold badge-xs">
                 {Object.entries(cartProducts).length}
               </div>
             </Link>
