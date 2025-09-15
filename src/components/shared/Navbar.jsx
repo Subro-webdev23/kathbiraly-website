@@ -21,7 +21,7 @@ const Navbar = () => {
       .catch((error) => console.error("Error fetching users:", error));
   }, []);
 
-  console.log("catagory", categories);
+  // console.log("catagory", categories);
 
   return (
     <div className="bg-white shadow-sm py-1 fixed top-0 md:top-10 z-50 w-full">

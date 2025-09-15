@@ -29,7 +29,7 @@ const OrderSummary = ({ odi, paidThrough }) => {
         (prev) =>
           prev +
           cartProducts[cartProduct].price *
-            cartProducts[cartProduct].cartQuantity
+          cartProducts[cartProduct].cartQuantity
       );
     }
   }, [cartProducts]);
@@ -54,85 +54,85 @@ const OrderSummary = ({ odi, paidThrough }) => {
       <div className="space-y-5 mb-8">
         {loading
           ? Array(3)
-              .fill(0)
-              .map((_, index) => (
-                <div key={index} className="flex items-center">
-                  <Skeleton
-                    width={64}
-                    height={64}
-                    className="rounded-md mr-4"
-                  />
-                  <div className="flex-1">
-                    <Skeleton width="80%" height={20} />
-                    <Skeleton width="60%" height={15} />
-                  </div>
-                  <Skeleton width={50} height={20} />
-                </div>
-              ))
-          : Object.entries(cartProducts).map((cartProduct, index) => (
+            .fill(0)
+            .map((_, index) => (
               <div key={index} className="flex items-center">
-                <img
-                  src={
-                    cartProduct[1].image
-                      ? `${domain}/${cartProduct[1].image}`
-                      : ""
-                  }
-                  alt={cartProduct[1].name}
-                  className="w-16 h-16 rounded-md mr-4 object-cover"
+                <Skeleton
+                  width={64}
+                  height={64}
+                  className="rounded-md mr-4"
                 />
                 <div className="flex-1">
-                  <p className="text-gray-800 font-medium">
-                    {cartProduct[1].name}
-                  </p>
-                  <p className="text-gray-500 text-sm">
-                    ৳ {cartProduct[1].price} x {cartProduct[1].cartQuantity}
-                  </p>
+                  <Skeleton width="80%" height={20} />
+                  <Skeleton width="60%" height={15} />
                 </div>
-                <p className="text-gray-800 font-semibold text-lg">
-                  ৳ {cartProduct[1].cartQuantity * cartProduct[1].price}
-                </p>
-                {odi || paidThrough ? (
-                  ""
-                ) : (
-                  <button
-                    className="text-red-500 cursor-pointer ml-4"
-                    onClick={() => dispatch(removeFromCart(cartProduct[1]))}
-                  >
-                    <LuTrash2 />
-                  </button>
-                )}
+                <Skeleton width={50} height={20} />
               </div>
-            ))}
-
-
-            {/* Order Items */}
-            <div className="space-y-5 mb-8">
-                {
-                    Object.entries(cartProducts).map((cartProduct, index) =>
-                        <div key={index} className="flex items-center">
-                            <img src={cartProduct[1].image ? `${domain}/${cartProduct[1].image}` : ""} alt={cartProduct[1].name} className="w-16 h-16 rounded-md mr-4 object-cover" />
-                            <div className="flex-1">
-                                <p className="text-gray-800 font-medium">{cartProduct[1].name}</p>
-                                <p className="text-gray-500 text-sm">৳ {cartProduct[1].price} x {cartProduct[1].cartQuantity}</p>
-                            </div>
-                            <p className="text-gray-800 font-semibold text-lg">৳ {cartProduct[1].cartQuantity * cartProduct[1].price}</p>
-                            {odi || paidThrough ? "" : <button className="text-red-500 cursor-pointer ml-4" onClick={() => dispatch(removeFromCart(cartProduct[1]))}><LuTrash2 /></button>}
-                        </div>
-                    )
+            ))
+          : Object.entries(cartProducts).map((cartProduct, index) => (
+            <div key={index} className="flex items-center">
+              <img
+                src={
+                  cartProduct[1].image
+                    ? `${domain}/${cartProduct[1].image}`
+                    : ""
                 }
+                alt={cartProduct[1].name}
+                className="w-16 h-16 rounded-md mr-4 object-cover"
+              />
+              <div className="flex-1">
+                <p className="text-gray-800 font-medium">
+                  {cartProduct[1].name}
+                </p>
+                <p className="text-gray-500 text-sm">
+                  ৳ {cartProduct[1].price} x {cartProduct[1].cartQuantity}
+                </p>
+              </div>
+              <p className="text-gray-800 font-semibold text-lg">
+                ৳ {cartProduct[1].cartQuantity * cartProduct[1].price}
+              </p>
+              {odi || paidThrough ? (
+                ""
+              ) : (
+                <button
+                  className="text-red-500 cursor-pointer ml-4"
+                  onClick={() => dispatch(removeFromCart(cartProduct[1]))}
+                >
+                  <LuTrash2 />
+                </button>
+              )}
             </div>
+          ))}
 
-            {/* Price Details */}
-            <div className="space-y-3 text-gray-700 text-base">
-                <div className="flex justify-between font-bold text-xl text-gray-800 pt-4 border-t border-gray-200 mt-4">
-                    <span>Total</span>
-                    <span>৳ {totalCartPrice}</span>
+
+        {/* Order Items */}
+        <div className="space-y-5 mb-8">
+          {
+            Object.entries(cartProducts).map((cartProduct, index) =>
+              <div key={index} className="flex items-center">
+                <img src={cartProduct[1].image ? `${domain}/${cartProduct[1].image}` : ""} alt={cartProduct[1].name} className="w-16 h-16 rounded-md mr-4 object-cover" />
+                <div className="flex-1">
+                  <p className="text-gray-800 font-medium">{cartProduct[1].name}</p>
+                  <p className="text-gray-500 text-sm">৳ {cartProduct[1].price} x {cartProduct[1].cartQuantity}</p>
                 </div>
-            </div>
-
+                <p className="text-gray-800 font-semibold text-lg">৳ {cartProduct[1].cartQuantity * cartProduct[1].price}</p>
+                {odi || paidThrough ? "" : <button className="text-red-500 cursor-pointer ml-4" onClick={() => dispatch(removeFromCart(cartProduct[1]))}><LuTrash2 /></button>}
+              </div>
+            )
+          }
         </div>
+
+        {/* Price Details */}
+        <div className="space-y-3 text-gray-700 text-base">
+          <div className="flex justify-between font-bold text-xl text-gray-800 pt-4 border-t border-gray-200 mt-4">
+            <span>Total</span>
+            <span>৳ {totalCartPrice}</span>
+          </div>
+        </div>
+
       </div>
     </div>
+
   );
 };
 

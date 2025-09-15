@@ -13,7 +13,7 @@ const PaymentSuccess = () => {
     const { successData } = location.state || {};
     const [discountProduct, setDiscountProduct] = useState(null);
 
-    // console.log("Success Data payment:", successData);
+    console.log("Success Data payment:", successData);
     useEffect(() => {
         // console.log("Success Data in useEffect:", successData);
 
