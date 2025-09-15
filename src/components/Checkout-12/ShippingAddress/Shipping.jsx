@@ -73,6 +73,7 @@ const Shipping = () => {
     // console.log("shipping data", { name, mobile, address });
 
     const formData = { name, mobile, address, shipmentPlace };
+    console.log("formdata", formData);
 
     // validation call
     const newErrors = validateForm(formData);

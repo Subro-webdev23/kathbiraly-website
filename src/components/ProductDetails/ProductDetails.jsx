@@ -76,7 +76,7 @@ const ProductDetails = () => {
         {/* Left Section: Product Image Gallery */}
 
         {loading ? (
-          <Skeleton height={400} width={400} />
+          <Skeleton height={490} width={590} />
         ) : (
           <ProductImage product={signleProduct} />
         )}
@@ -84,9 +84,9 @@ const ProductDetails = () => {
         {/* Right Section: Product Details and Actions */}
         {loading ? (
           <div className="flex flex-col gap-3 w-full">
-            <Skeleton height={30} width="70%" />
-            <Skeleton height={25} width="50%" />
-            <Skeleton height={40} width="40%" />
+            <Skeleton height={40} width="70%" />
+            <Skeleton height={30} width="60%" />
+            <Skeleton height={60} width="80%" />
             <Skeleton count={3} height={20} />
           </div>
         ) : (
