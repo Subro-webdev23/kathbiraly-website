@@ -109,15 +109,15 @@ const Navbar = () => {
         {/* login and ShoppingCart for mobile */}
         <div className="flex items-center justify-between mt-2 px-4">
           <button className="p-3 bg-white border-gray-100 border rounded-xl">
-            <Link className="flex items-center gap-1">
-              <LogIn />
+            <Link className="flex items-center gap-1 text-orange-600">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
               Login
             </Link>
           </button>
-          <button className="p-3 bg-gray-800 text-white border rounded-xl">
-            <Link to={"/cart"} className="flex gap-1 items-center">
+          <button className="relative hover:bg-orange-100 px-3 py-2 transition-all duration-400 rounded-lg outline-none focus:outline-none">
+            <Link to={"/cart"} className="flex text-orange-600 gap-1 items-center">
               <ShoppingCart />
-              <div className="badge font-bold badge-xs">
+              <div className=" absolute top-0 right-0 text-orange-600 bg-transparent badge font-bold badge-xs">
                 {Object.entries(cartProducts).length}
               </div>
             </Link>
