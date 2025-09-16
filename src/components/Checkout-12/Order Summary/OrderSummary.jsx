@@ -102,44 +102,6 @@ const OrderSummary = ({ odi, paidThrough }) => {
               </div>
             ))}
 
-        {/* Order Items */}
-        <div className="space-y-5 mb-8">
-          {Object.entries(cartProducts).map((cartProduct, index) => (
-            <div key={index} className="flex items-center">
-              <img
-                src={
-                  cartProduct[1].image
-                    ? `${domain}/${cartProduct[1].image}`
-                    : ""
-                }
-                alt={cartProduct[1].name}
-                className="w-16 h-16 rounded-md mr-4 object-cover"
-              />
-              <div className="flex-1">
-                <p className="text-gray-800 font-medium">
-                  {cartProduct[1].name}
-                </p>
-                <p className="text-gray-500 text-sm">
-                  ৳ {cartProduct[1].price} x {cartProduct[1].cartQuantity}
-                </p>
-              </div>
-              <p className="text-gray-800 font-semibold text-lg">
-                ৳ {cartProduct[1].cartQuantity * cartProduct[1].price}
-              </p>
-              {odi || paidThrough ? (
-                ""
-              ) : (
-                <button
-                  className="text-red-500 cursor-pointer ml-4"
-                  onClick={() => dispatch(removeFromCart(cartProduct[1]))}
-                >
-                  <LuTrash2 />
-                </button>
-              )}
-            </div>
-          ))}
-        </div>
-
         {/* Price Details */}
         <div className="space-y-3 text-gray-700 text-base">
           <div className="flex justify-between font-bold text-xl text-gray-800 pt-4 border-t border-gray-200 mt-4">

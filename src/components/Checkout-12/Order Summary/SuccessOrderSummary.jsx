@@ -3,7 +3,7 @@ import domain from '../../../api/domain';
 
 const SuccessOrderSummary = ({ odi, paidThrough, successData }) => {
     const [data, setData] = useState();
-    console.log("Success data in order summary:", successData);
+    // console.log("Success data in order summary:", successData);
 
     useEffect(() => {
         const fetchData = async () => {
@@ -21,7 +21,7 @@ const SuccessOrderSummary = ({ odi, paidThrough, successData }) => {
         fetchData();
     }, [successData]);
 
-    console.log("Order summary data:", data);
+    // console.log("Order summary data:", data);
 
     const totalCartPrice = data?.reduce(
         (acc, item) => acc + (item?.price || 0) * (item?.quantity || 0),

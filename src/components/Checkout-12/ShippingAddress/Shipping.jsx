@@ -21,7 +21,7 @@ const Shipping = () => {
   const [errors, setErrors] = useState({});
   let productIds = [];
   const [loading, setLoading] = useState(false);
-  const [placingOrder, setPlacingOrder] = useState(false);
+  // const [placingOrder, setPlacingOrder] = useState(false);
 
   useEffect(() => {
     if (cartProducts && cartProducts.length > 0) {
@@ -32,7 +32,7 @@ const Shipping = () => {
           (prev) =>
             prev +
             cartProducts[cartProduct].price *
-              cartProducts[cartProduct].cartQuantity
+            cartProducts[cartProduct].cartQuantity
         );
         productIds.push({
           id: cartProducts[cartProduct].productId,
@@ -57,23 +57,42 @@ const Shipping = () => {
     if (!data.address.trim()) {
       newErrors.address = "Address is required";
     }
-    if (!data.shipmentPlace) {
-      newErrors.shipmentPlace = "Please select delivery location";
-    }
+    // if (!data.shipmentPlace) {
+    //   newErrors.shipmentPlace = "Please select delivery location";
+    // }
     return newErrors;
   };
-
+  // Load data from LocalStorage 
+  useEffect(() => {
+    const savedData = localStorage.getItem("shippingData");
+    if (savedData) {
+      const parsed = JSON.parse(savedData);
+      if (parsed.name) document.getElementById("name").value = parsed.name;
+      if (parsed.mobile) document.getElementById("mobile").value = parsed.mobile;
+      if (parsed.address)
+        document.getElementById("address").value = parsed.address;
+      if (parsed.shipmentPlace) {
+        const radios = document.getElementsByName("shipmentPlace");
+        radios.forEach((r) => {
+          if (r.value === parsed.shipmentPlace) {
+            r.checked = true;
+          }
+        });
+      }
+    }
+  }, []);
   const handleContinuePayment = (e) => {
     e.preventDefault();
     const form = e.target;
     const name = form.name.value;
     const mobile = form.mobile.value;
     const address = form.address.value;
-    const shipmentPlace = form.shipmentPlace.value;
+    // const shipmentPlace = form.shipmentPlace.value;
     // console.log("shipping data", { name, mobile, address });
 
-    const formData = { name, mobile, address, shipmentPlace };
-    console.log("formdata", formData);
+
+    const formData = { name, mobile, address };
+
 
     // validation call
     const newErrors = validateForm(formData);
@@ -82,7 +101,9 @@ const Shipping = () => {
     if (Object.keys(newErrors).length > 0) {
       return; // stop if error found
     }
-    setPlacingOrder(true);
+    // setPlacingOrder(true);
+    // ✅ Save in LocalStorage
+    localStorage.setItem("shippingData", JSON.stringify(formData));
 
     let data = {
       deliveryName: name,
@@ -106,7 +127,7 @@ const Shipping = () => {
       .catch((err) => {
         console.log(err);
       })
-      .finally(() => setPlacingOrder(false));
+    // .finally(() => setPlacingOrder(false));
     // navigate('/payment-method')
   };
 
@@ -117,13 +138,13 @@ const Shipping = () => {
       </h2>
       <div className="space-y-2">
         <div className="">
-          {loading ? (
+          {/* {loading ? (
             <Skeleton width={150} height={25} />
           ) : (
             <div>
               Total Price: {totalCartPrice + deliveryCharge - discount} TK
             </div>
-          )}
+          )} */}
         </div>
 
         <form onSubmit={handleContinuePayment} className="space-y-4">
@@ -135,6 +156,7 @@ const Shipping = () => {
               <input
                 placeholder="Full Name"
                 name="name"
+                id="name"
                 className="w-full border border-gray-300 rounded-md px-4 py-3"
               />
               {errors.name && (
@@ -149,6 +171,7 @@ const Shipping = () => {
               <input
                 placeholder="01XXXXXXXXX"
                 name="mobile"
+                id="mobile"
                 className="w-full border border-gray-300 rounded-md px-4 py-3"
               />
               {errors.mobile && (
@@ -157,49 +180,6 @@ const Shipping = () => {
             </div>
           </div>
 
-          {/* <div className="grid md:grid-cols-2 gap-3">
-                    <div>
-                        <label className="label">
-                            Division <span className="text-red-500">*</span>
-                        </label>
-                        <select className="w-full border border-gray-300 rounded-md px-4 py-3">
-                            <option value="" className='border border-gray-300 rounded-md px-4 py-3'>Division-1</option>
-                            <option value="" className='border border-gray-300 rounded-md px-4 py-3'>Division-2</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label className="label">
-                            District <span className="text-red-500">*</span>
-                        </label>
-                        <select className="w-full border border-gray-300 rounded-md px-4 py-3">
-                            <option value="" className='border border-gray-300 rounded-md px-4 py-3'>District-1</option>
-                            <option value="" className='border border-gray-300 rounded-md px-4 py-3'>District-2</option>
-                        </select>
-                    </div>
-                </div>
-
-
-                <div className="grid md:grid-cols-2 gap-3">
-                    <div>
-                        <label className="label">
-                            Upazila <span className="text-red-500">*</span>
-                        </label>
-                        <select className="w-full border border-gray-300 rounded-md px-4 py-3">
-                            <option value="" className='border border-gray-300 rounded-md px-4 py-3'>Upazila-1</option>
-                            <option value="" className='border border-gray-300 rounded-md px-4 py-3'>Upazila-2</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label className="label">
-                            Post Code <span className="text-red-500">*</span>
-                        </label>
-                        <input
-                            placeholder="Post Code"
-                            className="w-full border border-gray-300 rounded-md px-4 py-3"
-                        />
-                    </div>
-                </div> */}
-
           <div className="grid">
             <div>
               <label className="label">
@@ -207,6 +187,7 @@ const Shipping = () => {
               </label>
               <textarea
                 name="address"
+                id="address"
                 className="w-full border border-gray-300 rounded-md px-4 py-3"
                 placeholder="(House No, Road No) /  Village Name, Post Office, Thana, District, Division"
               ></textarea>
@@ -225,7 +206,7 @@ const Shipping = () => {
                   href="/terms-conditions"
                   className="hover:underline text-green-400 transition"
                 >
-                  terms & conditions
+                  Terms & conditions
                 </a>
               </span>
             </label>
@@ -236,14 +217,13 @@ const Shipping = () => {
                 Cancle
               </button>
               <button type="submit" className="btn-primary cursor-pointer">
-                {/* Continue to Payment */}
-                {placingOrder ? (
+                Place Order
+                {/* {placingOrder ? (
                   <div className="w-8 h-8 border-4 border-gray-300 border-t-green-500 rounded-full animate-spin"></div>
                 ) : (
                   "Continue to Payment"
-                )}
+                )} */}
               </button>
-              {/* onClick={handleContinuePayment}  */}
             </div>
           </div>
         </form>
