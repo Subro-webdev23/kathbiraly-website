@@ -37,12 +37,26 @@ const Navbar = () => {
           </Link>
 
           {/* Sidebar Toggle (Desktop Only) */}
-          <button
-            onClick={() => dispatch(toggleSidebar())}
-            className="btn btn-ghost hidden md:block mr-4 space-x-2 px-2 py-2 rounded-lg  text-orange-600 hover:bg-orange-50 transition-all duration-300 focus:outline-none font-medium"
-          >
-            <Menu className="h-6 w-6" />
-          </button>
+          <div className="relative group">
+            <button
+              // onClick={() => dispatch(toggleSidebar())}
+              className="btn btn-ghost hidden md:block mr-4 space-x-2 px-2 py-2 rounded-lg  text-orange-600 hover:bg-orange-50 transition-all duration-300 focus:outline-none font-medium"
+            >
+              <Menu className="h-6 w-6" />
+            </button>
+            <div className="absolute left-0 mt-2 w-48 bg-white shadow-lg rounded-lg opacity-0 group-hover:opacity-100 group-hover:visible invisible transition-all duration-300">
+              <ul className="py-2 text-sm text-gray-700">
+                {categories?.map((cat, i) => (
+                  <li
+                    key={i}
+                    className="px-4 py-2 hover:bg-orange-50 hover:text-orange-500 cursor-pointer"
+                  >
+                    {cat.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
 
         {/* Middle Buttons (Desktop only) */}
