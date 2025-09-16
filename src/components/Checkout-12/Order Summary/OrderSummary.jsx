@@ -27,7 +27,7 @@ const OrderSummary = ({ odi, paidThrough }) => {
       setTotalCartPrice(
         (prev) =>
           prev +
-          cartProducts[cartProduct].price *
+          (cartProducts[cartProduct].discountPrice ?? cartProducts[cartProduct].price) *
             cartProducts[cartProduct].cartQuantity
       );
     }
@@ -83,11 +83,11 @@ const OrderSummary = ({ odi, paidThrough }) => {
                     {cartProduct[1].name}
                   </p>
                   <p className="text-gray-500 text-sm">
-                    ৳ {cartProduct[1].price} x {cartProduct[1].cartQuantity}
+                    ৳ {cartProduct[1].discountPrice ?? cartProduct[1].price} x {cartProduct[1].cartQuantity}
                   </p>
                 </div>
                 <p className="text-gray-800 font-semibold text-lg">
-                  ৳ {cartProduct[1].cartQuantity * cartProduct[1].price}
+                  ৳ {cartProduct[1].cartQuantity * (cartProduct[1].discountPrice ?? cartProduct[1].price)}
                 </p>
                 {odi || paidThrough ? (
                   ""

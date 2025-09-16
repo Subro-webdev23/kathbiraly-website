@@ -64,6 +64,8 @@ function productCartAdd(products, product) {
             productId: product.id,
             name: product.name,
             price: product.price,
+            discountPrice: product.discountPrice,
+            finalPrice: product.discountPrice ?? product.price,
             image: product.image,
             stock: product.stock,
             quantity: product.quantity,
