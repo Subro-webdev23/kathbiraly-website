@@ -25,7 +25,7 @@ const Shipping = () => {
   // const [placingOrder, setPlacingOrder] = useState(false);
 
   useEffect(() => {
-    if (cartProducts && cartProducts.length > 0) {
+    if (cartProducts && Object.entries(cartProducts).length > 0) {
       setLoading(true);
       setTotalCartPrice(0);
       for (let cartProduct in cartProducts) {
