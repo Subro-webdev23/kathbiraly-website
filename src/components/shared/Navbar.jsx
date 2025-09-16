@@ -51,7 +51,9 @@ const Navbar = () => {
                     key={i}
                     className="px-4 py-2 hover:bg-orange-50 hover:text-orange-500 cursor-pointer"
                   >
-                    {cat.name}
+                    <Link to={`/products?category=${encodeURIComponent(cat.name)}`}>
+                      {cat.name}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -61,9 +63,9 @@ const Navbar = () => {
 
         {/* Middle Buttons (Desktop only) */}
         <div className="flex items-center gap-4">
-          <button className="flex items-center cursor-pointer space-x-2 px-4 py-2 rounded-lg border border-orange-300 text-orange-600 hover:bg-orange-50 transition-all duration-300 focus:outline-none font-medium">
+          <Link to={'/products'} className="flex items-center cursor-pointer space-x-2 px-4 py-2 rounded-lg border border-orange-300 text-orange-600 hover:bg-orange-50 transition-all duration-300 focus:outline-none font-medium">
             All Products
-          </button>
+          </Link>
           <button className="flex items-center cursor-pointer space-x-2 px-4 py-2 rounded-lg border border-orange-300 text-orange-600 hover:bg-orange-50 transition-all duration-300 focus:outline-none font-medium">
             Combo
           </button>
