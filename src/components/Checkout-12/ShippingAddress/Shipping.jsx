@@ -19,6 +19,7 @@ const Shipping = () => {
   const [discount] = useState(0);
   const [successData, setSuccessData] = useState(null);
   const [errors, setErrors] = useState({});
+  const [agree, setAgree] = useState(false);
   let productIds = [];
   const [loading, setLoading] = useState(false);
   // const [placingOrder, setPlacingOrder] = useState(false);
@@ -56,6 +57,9 @@ const Shipping = () => {
     }
     if (!data.address.trim()) {
       newErrors.address = "Address is required";
+    }
+    if (!agree) {
+      newErrors.terms = "You must agree to the Terms & Conditions.";
     }
     // if (!data.shipmentPlace) {
     //   newErrors.shipmentPlace = "Please select delivery location";
@@ -113,7 +117,8 @@ const Shipping = () => {
     };
     createOrder(data)
       .then((res) => {
-        // console.log(res.data)
+        console.log("data for pupup", res.data)
+
 
         if (res.statusCode === 200) {
           setSuccessData(res.data);
@@ -198,9 +203,15 @@ const Shipping = () => {
           </div>
 
           <div className="grid my-3">
-            <label htmlFor="checkbox">
-              <input type="checkbox" id="checkbox" />
-              <span className="ml-3 text-[#737373]">
+            <label htmlFor="checkbox" className="flex items-center">
+              <input
+                type="checkbox"
+                id="checkbox"
+                checked={agree}
+                onChange={(e) => setAgree(e.target.checked)}
+                className="mr-2"
+              />
+              <span className="text-[#737373]">
                 I agree with{" "}
                 <a
                   href="/terms-conditions"
@@ -210,11 +221,12 @@ const Shipping = () => {
                 </a>
               </span>
             </label>
+            {errors.terms && <p className="text-red-500 text-sm mt-1">{errors.terms}</p>}
           </div>
           <div className="grid">
             <div className="flex gap-5">
               <button className="flex items-center justify-center px-6 py-3 rounded-sm font-semibold text-gray-700 bg-gray-200 hover:bg-gray-300 transition-colors duration-300 shadow-lg">
-                Cancle
+                Cancel
               </button>
               <button type="submit" className="btn-primary cursor-pointer">
                 Place Order

@@ -13,14 +13,16 @@ const PaymentSuccess = () => {
     const { successData } = location.state || {};
     const [discountProduct, setDiscountProduct] = useState(null);
 
-    console.log("Success Data payment:", successData);
+    // console.log("Success Data payment:", successData);
     useEffect(() => {
         // console.log("Success Data in useEffect:", successData);
 
         for (const orderProduct of successData?.orderProducts || []) {
             if (orderProduct?.product?.CheckoutDiscountProduct) {
                 console.log("Product in order:", orderProduct);
-                setDiscountProduct(orderProduct.product);
+                setDiscountProduct(orderProduct?.product);
+                console.log("data for popup", orderProduct?.product);
+
                 setIsPopupVisible(true);
                 break
             }
