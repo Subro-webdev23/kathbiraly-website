@@ -6,19 +6,21 @@ import { Home } from "lucide-react";
 import Footer from "../components/shared/Footer";
 import Header from "../components/shared/Header";
 import ScrollToTop from "../components/shared/ScrollToTop";
+import PageLoader from "../components/TopLoader/PageLoader";
 
 const MainLayout = () => {
-    return (
-        <div >
-            <Header />
-            {/* <NavLinks /> */}
-            <ScrollToTop/>
-            <div className="mt-21 md:mt-31">
-                <Outlet />
-            </div>
-            <Footer />
-        </div>
-    );
+  return (
+    <div>
+      <PageLoader />
+      <Header />
+      {/* <NavLinks /> */}
+      <ScrollToTop />
+      <div className="mt-21 md:mt-31">
+        <Outlet />
+      </div>
+      <Footer />
+    </div>
+  );
 };
 
 export default MainLayout;

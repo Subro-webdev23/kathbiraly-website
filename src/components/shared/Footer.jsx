@@ -48,7 +48,7 @@ const Footer = () => {
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-amber-400">✉️</span>
-                <span>info@kathbiraly.xyz</span>
+                <span>info@kathbiraly.com</span>
               </div>
             </div>
             <div className="flex gap-4 mt-2">

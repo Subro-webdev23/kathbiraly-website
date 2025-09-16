@@ -90,7 +90,9 @@ const Shipping = () => {
     // const shipmentPlace = form.shipmentPlace.value;
     // console.log("shipping data", { name, mobile, address });
 
+
     const formData = { name, mobile, address };
+
 
     // validation call
     const newErrors = validateForm(formData);

@@ -25,7 +25,7 @@ const Navbar = () => {
 
   return (
     <div className="bg-white shadow-sm py-1 fixed top-0 md:top-10 z-50 w-full">
-      <div className="navbar max-w-7xl mx-auto flex items-center justify-between px-4">
+      <div className="navbar max-w-7xl mx-auto flex items-center justify-between ">
         {/* Left Side */}
         <div className="flex items-center gap-2">
           {/* Logo */}

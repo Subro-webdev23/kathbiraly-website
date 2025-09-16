@@ -80,7 +80,7 @@ const CampaignForm = () => {
           style="flex:1; background:#EE5D20; color:white; padding:10px 0; border-right:1px solid black;  cursor:pointer; border-radius: 0 0 0 5px; ">
           Thank You
         </button>
-        <button style="flex:1; background:#FF8717; color:white; padding:10px 0;   cursor:pointer;border-radius: 0 0 5px 0; border-left: 1px solid black" >Buy Now</button>
+        <button  id="buy-now-btn" style="flex:1; background:#FF8717; color:white; padding:10px 0;   cursor:pointer;border-radius: 0 0 5px 0; border-left: 1px solid black" >Buy Now</button>
       </div>
     </div>
   `,
@@ -114,8 +114,10 @@ const CampaignForm = () => {
           document
             .getElementById("buy-now-btn")
             .addEventListener("click", () => {
-              window.location.href =
-                "https://i.ibb.co/4gJnVgGd/24dc1ace4a191dd3a3edcb6120edf9dd9b317fc2.jpg";
+              window.open(
+                "https://i.ibb.co/4gJnVgGd/24dc1ace4a191dd3a3edcb6120edf9dd9b317fc2.jpg",
+                "_blank"
+              );
             });
           document
             .getElementById("thank-you-btn")
