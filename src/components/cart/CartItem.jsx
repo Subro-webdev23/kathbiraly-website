@@ -55,10 +55,10 @@ const CartItem = ({ item, onQuantityChange, onRemove }) => {
                     </div>
                     <div className="flex items-center gap-6">
                         <div className="text-sm">
-                            Price: <span className="font-medium">{formatCurrency(item.price)}</span>
+                            Price: <span className="font-medium">{formatCurrency(item.discountPrice ?? item.price)}</span>
                         </div>
                         <div className="text-sm font-semibold">
-                            Total: {formatCurrency(item.price * item.cartQuantity)}
+                            Total: {formatCurrency((item.discountPrice ?? item.price) * item.cartQuantity)}
                         </div>
                     </div>
                     <button

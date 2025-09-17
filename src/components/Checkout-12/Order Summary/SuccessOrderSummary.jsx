@@ -22,7 +22,7 @@ const SuccessOrderSummary = ({ odi, paidThrough, successData }) => {
     // console.log("Order summary data:", data);
 
     const totalCartPrice = data?.reduce(
-        (acc, item) => acc + (item?.price || 0) * (item?.quantity || 0),
+        (acc, item) => acc + ((item?.discountPrice ?? item?.price) || 0),
         0
     );
     return (
@@ -48,10 +48,10 @@ const SuccessOrderSummary = ({ odi, paidThrough, successData }) => {
                         />
                         <div className="flex-1">
                             <p className="text-gray-800 font-medium">{item?.product?.name}</p>
-                            <p className="text-gray-500 text-sm"> Quantity : {item?.quantity} * {item?.price}</p>
+                            <p className="text-gray-500 text-sm"> Quantity : {item?.quantity} * {(item?.discountPrice ?? item?.price)/item?.quantity}</p>
 
                         </div>
-                        <p className="text-gray-800 font-semibold text-lg">৳ {item?.price * item?.quantity}</p>
+                        <p className="text-gray-800 font-semibold text-lg">৳ {(item?.discountPrice ?? item?.price) }</p>
                     </div>
                 ))}
             </div>

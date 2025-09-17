@@ -33,7 +33,7 @@ const SummarySidebar = ({
     useEffect(() => {
         setTotalCartPrice(0);
         for (let cartProduct in cartProducts) {
-            setTotalCartPrice(prev => prev + cartProducts[cartProduct].price * cartProducts[cartProduct].cartQuantity)
+            setTotalCartPrice(prev => prev + (cartProducts[cartProduct].discountPrice ?? cartProducts[cartProduct].price) * cartProducts[cartProduct].cartQuantity)
         }
     }, [cartProducts]);
 
@@ -119,10 +119,10 @@ const SummarySidebar = ({
                         <span>Design by Flutertop</span>
                         <span className="text-green-600">Free</span>
                     </div> */}
-                    <div className="flex justify-between">
+                    {/* <div className="flex justify-between">
                         <span>Discount</span>
                         <span className="text-red-600">-{formatCurrency(discount)}</span>
-                    </div>
+                    </div> */}
                     <div className="flex justify-between">
                         <span>Shipping</span>
                         <span>{shippingCost > 0 ? formatCurrency(shippingCost) : "—"}</span>
