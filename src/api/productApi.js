@@ -11,12 +11,16 @@ export const getProducts = async () => {
 };
 
 export const getSingleProduct = async (id) => {
-  const response = await api.get("/products/"+id);
+  const response = await api.get("/products/" + id);
+  return response.data;
+};
+export const getComboProducts = async () => {
+  const response = await api.get("/products?productType=Combo");
   return response.data;
 };
 
 export const productSearch = async (searchQuery) => {
-  const response = await api.get("/products/search/"+searchQuery);
+  const response = await api.get("/products/search/" + searchQuery);
   return response.data;
 };
 
