@@ -66,9 +66,9 @@ const Navbar = () => {
           <Link to={'/products'} className="flex items-center cursor-pointer space-x-2 px-4 py-2 rounded-lg border border-orange-300 text-orange-600 hover:bg-orange-50 transition-all duration-300 focus:outline-none font-medium">
             All Products
           </Link>
-          <button className="flex items-center cursor-pointer space-x-2 px-4 py-2 rounded-lg border border-orange-300 text-orange-600 hover:bg-orange-50 transition-all duration-300 focus:outline-none font-medium">
+          <Link to={`/combo-products`} className="flex items-center cursor-pointer space-x-2 px-4 py-2 rounded-lg border border-orange-300 text-orange-600 hover:bg-orange-50 transition-all duration-300 focus:outline-none font-medium">
             Combo
-          </button>
+          </Link>
         </div>
 
         {/* SearchBar (Desktop only) */}
@@ -81,7 +81,7 @@ const Navbar = () => {
           <button className="bg-white border-gray-100 border rounded-xl">
             <Link className="flex items-center space-x-2 px-4 py-2 rounded-lg border border-orange-300 text-orange-600 hover:bg-orange-50 transition-all duration-300 focus:outline-none font-medium">
               {/* <LogIn /> */}
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
               Login
             </Link>
           </button>
@@ -126,7 +126,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between mt-2 px-4">
           <button className="p-3 bg-white border-gray-100 border rounded-xl">
             <Link className="flex items-center gap-1 text-orange-600">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
               Login
             </Link>
           </button>
