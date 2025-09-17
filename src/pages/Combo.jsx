@@ -5,6 +5,7 @@ import CompanyInfo from '../components/shared/CompanyInfo';
 import ProductCardSkeleton from '../components/Home/ProductCardSkeleton';
 import ProductCard from '../components/ProductCard/ProductCard';
 import 'react-loading-skeleton/dist/skeleton.css';
+import ComboCard from '../components/Combo/ComboCard';
 
 const Combo = () => {
     const [loading, setLoading] = useState(false);
@@ -56,8 +57,8 @@ const Combo = () => {
                                 <ProductCardSkeleton key={index} />
                             ))
                         ) : (
-                            comboProducts.map((item) => (
-                                <ProductCard key={item._id || item.title} item={item} />
+                            comboProducts.map((item, i) => (
+                                <ComboCard key={i} item={item} />
                             ))
                         )}
                     </div>

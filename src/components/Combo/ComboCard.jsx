@@ -1,0 +1,81 @@
+import React from "react";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { cartAddProduct } from "../../redux";
+import domain from "../../api/domain";
+
+const ComboCard = ({ item }) => {
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
+
+    const handleDetails = (id) => {
+        navigate(`/product-details/${id}`);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    const handleBuyNow = () => {
+        dispatch(cartAddProduct(item));
+        navigate("/shipping", { state: { product: item } });
+    };
+
+    const {
+        id,
+        image,
+        name,
+        description,
+        discountPrice,
+        price,
+        currentPrice = price - discountPrice
+    } = item || {};
+
+    return (
+        <div className="rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 
+                        bg-gradient-to-br from-orange-50 via-white to-orange-100">
+            {/* Image */}
+            <div
+                className="relative cursor-pointer group"
+                onClick={() => handleDetails(id)}
+            >
+                <img
+                    src={`${domain}/${image}`}
+                    alt={name}
+                    className="w-full h-48 object-contain p-4 group-hover:scale-105 transition-transform duration-300"
+                />
+            </div>
+
+            {/* Content */}
+            <div className="px-5 pb-5 text-center">
+                {/* Title */}
+                <h2
+                    className="text-2xl font-bold text-gray-800 line-clamp-1 cursor-pointer hover:text-orange-600"
+                    onClick={() => handleDetails(id)}
+                >
+                    {name}
+                </h2>
+
+                {/* Description */}
+                <p
+                    dangerouslySetInnerHTML={{ __html: description }}
+                    className="text-gray-500 text-sm mt-2 line-clamp-3"
+                />
+
+                {/* Price */}
+                <div className="flex items-center justify-center gap-2 mt-3">
+                    <span className="text-xl font-bold text-gray-800">৳{currentPrice}</span>
+                </div>
+
+                {/* Buttons */}
+                <div className="flex justify-center gap-3 mt-4">
+                    <button
+                        onClick={handleBuyNow}
+                        className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-xl text-sm font-medium shadow-md transition"
+                    >
+                        Order Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default ComboCard;
