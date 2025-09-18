@@ -73,7 +73,7 @@ const ComboCard = ({ item }) => {
                 <div className="flex justify-center gap-3 mt-4">
                     <button
                         onClick={handleBuyNow}
-                        className="bg-orange-500 hover:bg-orange-600 w-full text-white px-4 py-2 rounded-sm text-sm font-medium shadow-md transition"
+                        className="bg-orange-500 cursor-pointer hover:bg-orange-600 w-full text-white px-4 py-2 rounded-sm text-sm font-medium shadow-md transition"
                     >
                         Order Now
                     </button>
