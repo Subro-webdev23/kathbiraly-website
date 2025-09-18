@@ -90,7 +90,7 @@ const Navbar = () => {
             <NavLink
               className={({ isActive }) =>
                 `flex items-center cursor-pointer space-x-2 px-4 py-2 rounded-lg border 
-            ${isActive ? "bg-orange-100 text-orange-700 border-orange-500" : "border-orange-300 text-orange-600"} 
+            ${!isActive ? "bg-orange-100 text-orange-700 border-orange-500" : "border-orange-300 text-orange-600"} 
            hover:bg-orange-50 transition-all duration-300 focus:outline-none font-medium`
               }
             >
@@ -99,8 +99,8 @@ const Navbar = () => {
               Login
             </NavLink>
           </button>
-          <button className="relative hover:bg-orange-100 px-3 py-2 transition-all duration-400 rounded-lg border border-orange-300 outline-none focus:outline-none">
-            <Link to={"/cart"} className="flex text-orange-600 gap-1 items-center">
+          <button className="relative hover:bg-orange-100  transition-all cursor-pointer duration-400 rounded-lg border border-orange-300 outline-none focus:outline-none">
+            <Link to={"/cart"} className="flex text-orange-600 px-3 py-2 gap-1 items-center">
               <ShoppingCart />
               <div className=" absolute top-0 right-0 text-orange-600 bg-transparent badge font-bold badge-xs">
                 {Object.entries(cartProducts).length}
