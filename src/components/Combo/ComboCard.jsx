@@ -29,8 +29,18 @@ const ComboCard = ({ item }) => {
     } = item || {};
 
     return (
-        <div className="rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 
+        <div className="rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 
                         bg-gradient-to-br from-orange-50 via-white to-orange-100">
+            <div className="bg-orange-500">
+                <div className="px-5 py-2 text-start">
+                    <h2
+                        className="text-xl font-bold text-center text-gray-100 line-clamp-1 cursor-pointer"
+                        onClick={() => handleDetails(id)}
+                    >
+                        {name}
+                    </h2>
+                </div>
+            </div>
             {/* Image */}
             <div
                 className="relative cursor-pointer group"
@@ -39,19 +49,14 @@ const ComboCard = ({ item }) => {
                 <img
                     src={`${domain}/${image}`}
                     alt={name}
-                    className="w-full h-48 object-contain p-4 group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-48 object-contain  group-hover:scale-105 transition-transform duration-300"
                 />
             </div>
 
             {/* Content */}
-            <div className="px-5 pb-5 text-center">
+            <div className="px-5 pb-5 text-start">
                 {/* Title */}
-                <h2
-                    className="text-2xl font-bold text-gray-800 line-clamp-1 cursor-pointer hover:text-orange-600"
-                    onClick={() => handleDetails(id)}
-                >
-                    {name}
-                </h2>
+
 
                 {/* Description */}
                 <p
@@ -68,7 +73,7 @@ const ComboCard = ({ item }) => {
                 <div className="flex justify-center gap-3 mt-4">
                     <button
                         onClick={handleBuyNow}
-                        className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-xl text-sm font-medium shadow-md transition"
+                        className="bg-orange-500 hover:bg-orange-600 w-full text-white px-4 py-2 rounded-sm text-sm font-medium shadow-md transition"
                     >
                         Order Now
                     </button>
