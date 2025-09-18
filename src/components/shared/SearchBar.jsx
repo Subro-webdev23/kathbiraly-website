@@ -47,8 +47,8 @@ const SearchBar = () => {
   return (
     <div className="w-full max-w-2xl mx-auto relative">
       {/* Search Bar Container */}
-      <div className="flex items-center bg-white p-1.5 rounded-xl border border-gray-200 shadow-sm  focus-within:border-orange-500 focus-within:ring-2 focus-within:ring-orange-200 transition-all duration-300">
-        <span className="pl-3 pr-2 text-gray-400">
+      <div className="group  flex items-center bg-white p-1.5 rounded-xl border border-orange-400 shadow-sm  focus-within:border-orange-500 focus-within:ring-2 focus-within:ring-orange-200 transition-all duration-300">
+        <span className="pl-3 pr-2 text-orange-400 group-focus-within:rotate-[360deg] duration-600">
           {/* Search Icon on the left */}
           <svg
             xmlns="http://www.w3.org/2000/svg"
