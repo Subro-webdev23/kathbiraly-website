@@ -31,7 +31,7 @@ const Combo = () => {
         fetchCombo();
     }, []);
 
-    console.log("cp", comboProducts);
+    // console.log("cp", comboProducts);
 
     return (
         <div className="bg-white">
