@@ -117,11 +117,15 @@ const ProductActions = ({ product }) => {
       {/* Price */}
       <div className="flex items-baseline mb-6">
         <span className="text-3xl sm:text-4xl font-bold text-gray-900">
-          ৳{product.price - product.discountPrice}
+          ৳{product?.discountPrice ?? product?.price}
         </span>
-        <span className="text-base sm:text-lg text-gray-400 line-through ml-3">
-          ৳{product.price}
-        </span>
+        {
+          product?.discountPrice && product?.discountPrice!=product?.price &&
+
+          <span className="text-base sm:text-lg text-gray-400 line-through ml-3">
+            ৳{product.price}
+          </span>
+        }
       </div>
 
       {/* Quantity Selector */}

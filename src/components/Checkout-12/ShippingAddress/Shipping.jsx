@@ -105,6 +105,7 @@ const Shipping = () => {
     if (Object.keys(newErrors).length > 0) {
       return; // stop if error found
     }
+    if(!Object.entries(cartProducts).length) return;
     // setPlacingOrder(true);
     // ✅ Save in LocalStorage
     localStorage.setItem("shippingData", JSON.stringify(formData));
