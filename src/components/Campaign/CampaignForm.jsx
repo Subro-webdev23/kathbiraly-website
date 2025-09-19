@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import { createCampaign } from "../../api/campaign";
+import { campaignsData } from "../../api/campaignPopup";
 
 const CampaignForm = () => {
   const [name, setName] = useState("");
@@ -11,6 +12,28 @@ const CampaignForm = () => {
   const [emailError, setEmailError] = useState("");
   const [phoneError, setPhoneError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [campaigns, setCampaigns] = useState([]);
+
+  // campaignsPopup data
+  useEffect(() => {
+    const fetchCampaignsPopup = async () => {
+      try {
+        const res = await campaignsData(); // API call
+        console.log("API Response:", res); // এখানে পুরো response
+        setCampaigns(res.data); // ✅ শুধু data array set করতে হবে
+      } catch (error) {
+        console.error("Error fetching campaigns:", error);
+      }
+    };
+    fetchCampaignsPopup();
+  }, []);
+
+  const fullImageUrl = campaigns[0]?.campaignProducts?.[0]?.product
+    ?.CheckoutDiscountImage
+    ? `http://18.141.225.53:3000/${campaigns[0].campaignProducts[0].product.CheckoutDiscountImage}`
+    : null;
+
+  console.log("fullImageUrl", fullImageUrl); // ✅ এখন আসলে correct URL দেখাবে
 
   const validateEmail = (value) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -70,8 +93,8 @@ const CampaignForm = () => {
 
       <!-- Image -->
       <img 
-        src="https://i.ibb.co.com/SDzjS3Qk/popup-image.webp"
-        style="width:100%; height:auto; display:block; margin:0  "
+        src="${fullImageUrl || "fallback-image.jpg"}"
+        style="width:100%;  display:block; margin:0;height: 400px; object-fit: cover; border-radius: 0 0 5px 5px; "
       />
 
       <!-- Buttons -->

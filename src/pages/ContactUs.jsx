@@ -3,11 +3,16 @@ import React, { useState } from "react";
 import { BsInstagram, BsTwitter, BsTwitterX, BsYoutube } from "react-icons/bs";
 import { CgInstagram, CgYoutube } from "react-icons/cg";
 import { FaFacebook, FaFacebookF, FaTiktok } from "react-icons/fa";
+import { createContact } from "../api/contact_us";
 
 const ContactUs = () => {
+  const [loading, setLoading] = useState(false);
+  const [successMsg, setSuccessMsg] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
+
   const [formData, setFormData] = useState({
     fullName: "",
-    phoneNumber: "",
+    email: "",
     message: "",
   });
 
@@ -19,14 +24,42 @@ const ContactUs = () => {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Message sent:", formData);
+    // console.log("Message sent:", formData);
+    setLoading(true);
+    setSuccessMsg("");
+    setErrorMsg("");
+
+    try {
+      const response = await createContact({
+        name: formData.fullName,
+        email: formData.email,
+        message: formData.message,
+      });
+      console.log("Api Response", response);
+      setSuccessMsg("Message sen successfully");
+
+      setTimeout(() => {
+        setSuccessMsg("");
+      }, 1500);
+
+      setFormData({
+        fullName: "",
+        email: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error("Error sending message:", error);
+      setErrorMsg("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
 
     setFormData({
       // Clear form after submission
       fullName: "",
-      phoneNumber: "",
+      email: "",
       message: "",
     });
   };
@@ -83,18 +116,18 @@ const ContactUs = () => {
             </div>
             <div>
               <label
-                htmlFor="phoneNumber"
+                htmlFor="email"
                 className="block text-gray-700 font-medium mb-2"
               >
-                Phone Number:
+                email:
               </label>
               <input
                 type="tel"
-                id="phoneNumber"
-                name="phoneNumber"
-                value={formData.phoneNumber}
+                id="email"
+                name="email"
+                value={formData.email}
                 onChange={handleChange}
-                placeholder="Phone Number"
+                placeholder="email"
                 className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-orange-500 transition-colors"
                 required
               />
@@ -118,8 +151,10 @@ const ContactUs = () => {
               ></textarea>
             </div>
             <button type="submit" className="btn-primary w-full">
-              Send
+              {loading ? "Sending..." : "Send Message"}
             </button>
+            {successMsg && <p className="text-green-600">{successMsg}</p>}
+            {errorMsg && <p className="text-red-600">{errorMsg}</p>}
           </form>
         </div>
 
