@@ -24,7 +24,7 @@ const Navbar = () => {
   // console.log("catagory", categories);
 
   return (
-    <div className="bg-white shadow-sm py-1 fixed top-0 z-50 w-full">
+    <div className="bg-white shadow-xl py-1 fixed top-0 z-50 w-full">
       <div className="navbar max-w-7xl mx-auto flex items-center justify-between ">
         {/* Left Side */}
         <div className="flex items-center gap-2">
@@ -44,7 +44,7 @@ const Navbar = () => {
             >
               <Menu className="h-6 w-6" />
             </button>
-            <div className="absolute left-0 mt-2 w-48 bg-white shadow-lg rounded-lg opacity-0 group-hover:opacity-100 group-hover:visible invisible transition-all duration-300">
+            <div className="absolute left-0 mt-2 w-60 bg-white shadow-lg rounded-lg opacity-0 group-hover:opacity-100 group-hover:visible invisible transition-all duration-300">
               <ul className="py-2 text-sm text-gray-700">
                 {categories?.map((cat, i) => (
                   <li

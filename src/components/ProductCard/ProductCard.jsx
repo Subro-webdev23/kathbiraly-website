@@ -32,11 +32,11 @@ const ProductCard = ({ item }) => {
         price,
         currentPrice = discountPrice ?? price,
         stock,
-        discount = discountPrice ? 100 -((discountPrice *  100)/price).toFixed(2) : null,
+        discount = discountPrice ? 100 - ((discountPrice * 100) / price).toFixed(2) : null,
     } = item || {};
 
     return (
-        <div className="overflow-hidden group w-full">
+        <div className="overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 rounded-2xl border border-gray-200 group w-full">
             <div className="relative w-full">
                 {/* Discount Badge */}
                 {discount && (
@@ -46,7 +46,7 @@ const ProductCard = ({ item }) => {
                 )}
 
                 {/* Card */}
-                <div className="card w-full rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition">
+                <div className="card w-full  ">
                     <figure>
                         <img
                             onClick={() => handleDetails(id)}

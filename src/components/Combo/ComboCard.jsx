@@ -24,8 +24,8 @@ const ComboCard = ({ item }) => {
         name,
         description,
         discountPrice,
-        price,
-        currentPrice = price - discountPrice
+        price, stock,
+        currentPrice = discountPrice
     } = item || {};
 
     return (
@@ -63,11 +63,13 @@ const ComboCard = ({ item }) => {
                     dangerouslySetInnerHTML={{ __html: description }}
                     className="text-gray-500 text-sm mt-2 line-clamp-3"
                 />
-
+                <hr className="text-gray-400" />
                 {/* Price */}
-                {/* <div className="flex items-center justify-center gap-2 mt-3">
-                    <span className="text-xl font-bold text-gray-800">৳{currentPrice}</span>
-                </div> */}
+                <div className="flex items-center justify-between gap-2 mt-3">
+
+                    <span className="text-sm font-bold text-gray-500">৳{stock} Pics</span>
+                    <span className="text-sm font-bold text-gray-500">৳{currentPrice}</span>
+                </div>
 
                 {/* Buttons */}
                 <div className="flex justify-center gap-3 mt-4">
