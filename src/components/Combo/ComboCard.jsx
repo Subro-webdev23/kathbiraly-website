@@ -29,7 +29,7 @@ const ComboCard = ({ item }) => {
     } = item || {};
 
     return (
-        <div className="rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 
+        <div className="rounded-xl w-[280px] shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 
                         bg-gradient-to-br from-orange-50 via-white to-orange-100">
             <div className="bg-orange-500">
                 <div className="px-5 py-2 text-start">
@@ -49,7 +49,7 @@ const ComboCard = ({ item }) => {
                 <img
                     src={`${domain}/${image}`}
                     alt={name}
-                    className="w-full h-48 object-contain  group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-48 object-cover  group-hover:scale-105 transition-transform duration-300"
                 />
             </div>
 
@@ -65,9 +65,9 @@ const ComboCard = ({ item }) => {
                 />
 
                 {/* Price */}
-                <div className="flex items-center justify-center gap-2 mt-3">
+                {/* <div className="flex items-center justify-center gap-2 mt-3">
                     <span className="text-xl font-bold text-gray-800">৳{currentPrice}</span>
-                </div>
+                </div> */}
 
                 {/* Buttons */}
                 <div className="flex justify-center gap-3 mt-4">

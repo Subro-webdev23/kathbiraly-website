@@ -15,7 +15,7 @@ const MainLayout = () => {
       <Header />
       {/* <NavLinks /> */}
       <ScrollToTop />
-      <div className="mt-21 md:mt-31">
+      <div className="mt-20 md:mt-20">
         <Outlet />
       </div>
       <Footer />
