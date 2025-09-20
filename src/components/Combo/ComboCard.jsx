@@ -24,12 +24,12 @@ const ComboCard = ({ item }) => {
         name,
         description,
         discountPrice,
-        price,
-        currentPrice = price - discountPrice
+        price, stock,
+        currentPrice = discountPrice
     } = item || {};
 
     return (
-        <div className="rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 
+        <div className="rounded-xl w-[280px] shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 
                         bg-gradient-to-br from-orange-50 via-white to-orange-100">
             <div className="bg-orange-500">
                 <div className="px-5 py-2 text-start">
@@ -49,7 +49,7 @@ const ComboCard = ({ item }) => {
                 <img
                     src={`${domain}/${image}`}
                     alt={name}
-                    className="w-full h-48 object-contain  group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-48 object-cover  group-hover:scale-105 transition-transform duration-300"
                 />
             </div>
 
@@ -63,10 +63,12 @@ const ComboCard = ({ item }) => {
                     dangerouslySetInnerHTML={{ __html: description }}
                     className="text-gray-500 text-sm mt-2 line-clamp-3"
                 />
-
+                <hr className="text-gray-400" />
                 {/* Price */}
-                <div className="flex items-center justify-center gap-2 mt-3">
-                    <span className="text-xl font-bold text-gray-800">৳{currentPrice}</span>
+                <div className="flex items-center justify-between gap-2 mt-3">
+
+                    <span className="text-sm font-bold text-gray-500">৳{stock} Pics</span>
+                    <span className="text-sm font-bold text-gray-500">৳{currentPrice}</span>
                 </div>
 
                 {/* Buttons */}
