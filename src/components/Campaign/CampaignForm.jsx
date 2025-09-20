@@ -9,7 +9,6 @@ const CampaignForm = () => {
   const [email, setEmail] = useState("");
   const [address, setAddress] = useState("");
   const [trips, setTrips] = useState("");
-  const [emailError, setEmailError] = useState("");
   const [phoneError, setPhoneError] = useState("");
   const [loading, setLoading] = useState(false);
   const [campaigns, setCampaigns] = useState([]);
@@ -19,8 +18,8 @@ const CampaignForm = () => {
     const fetchCampaignsPopup = async () => {
       try {
         const res = await campaignsData(); // API call
-        console.log("API Response:", res); // এখানে পুরো response
-        setCampaigns(res.data); // ✅ শুধু data array set করতে হবে
+        console.log("API Response:", res);
+        setCampaigns(res.data); //
       } catch (error) {
         console.error("Error fetching campaigns:", error);
       }
@@ -33,15 +32,17 @@ const CampaignForm = () => {
     ? `http://18.141.225.53:3000/${campaigns[0].campaignProducts[0].product.CheckoutDiscountImage}`
     : null;
 
-  console.log("fullImageUrl", fullImageUrl); // ✅ এখন আসলে correct URL দেখাবে
+  // console.log("fullImageUrl", fullImageUrl); //
 
-  const validateEmail = (value) => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    setEmail(value);
-    if (!emailRegex.test(value)) {
-      setEmailError("Please enter a valid email address");
+  const productId = campaigns[0]?.campaignProducts[0].productId;
+  // const products = campaigns[]?.campaignProducts || [];
+
+  console.log("productId d", productId);
+  const handleBuyNowClick = () => {
+    if (productId) {
+      window.location.href = `/product-details/${productId}`;
     } else {
-      setEmailError("");
+      console.error("Product ID not found!");
     }
   };
 
@@ -94,6 +95,7 @@ const CampaignForm = () => {
       <!-- Image -->
       <img 
         src="${fullImageUrl || "fallback-image.jpg"}"
+         onclick="handleImageClick()"
         style="width:100%;  display:block; margin:0;height: 400px; object-fit: cover; border-radius: 0 0 5px 5px; "
       />
 
@@ -103,7 +105,7 @@ const CampaignForm = () => {
           style="flex:1; background:#EE5D20; color:white; padding:10px 0; border-right:1px solid black;  cursor:pointer; border-radius: 0 0 0 5px; ">
           Thank You
         </button>
-        <button  id="buy-now-btn" style="flex:1; background:#FF8717; color:white; padding:10px 0;   cursor:pointer;border-radius: 0 0 5px 0; border-left: 1px solid black" >Buy Now</button>
+        <button  id="buy-now-btn"   style="flex:1; background:#FF8717; color:white; padding:10px 0;   cursor:pointer;border-radius: 0 0 5px 0; border-left: 1px solid black" >Buy Now</button>
       </div>
     </div>
   `,
@@ -136,12 +138,7 @@ const CampaignForm = () => {
         didOpen: () => {
           document
             .getElementById("buy-now-btn")
-            .addEventListener("click", () => {
-              window.open(
-                "https://i.ibb.co/4gJnVgGd/24dc1ace4a191dd3a3edcb6120edf9dd9b317fc2.jpg",
-                "_blank"
-              );
-            });
+            .addEventListener("click", handleBuyNowClick);
           document
             .getElementById("thank-you-btn")
             .addEventListener("click", () => {
