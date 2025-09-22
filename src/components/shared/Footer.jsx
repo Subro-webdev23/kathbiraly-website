@@ -24,14 +24,14 @@ const Footer = () => {
   };
   return (
     <footer className="bg-[#0f1f3c] text-[#f5f7fa]">
-      <div className="max-w-7xl mx-auto px-6 pt-10 py-5">
+      <div className="max-w-7xl mx-auto px-2 pt-10 py-5">
         <div className="flex flex-col md:flex-row gap-10 md:gap-20">
           {/* Left block: Logo + Info + Socials */}
           <div className="flex-1 min-w-[220px]">
-            <div className="flex items-center gap-2 mb-3">
+            <div className="flex items-center gap-2 ">
               {/* Replace with actual logo */}
-              <div className="w-56 h-24 object-cover">
-                <img src="/Kathbiralylogo1.png" alt="" />
+              <div className="">
+                <img className="mb-4 w-48 h-24 object-fit" src="/FooterLogo.png" alt="" />
               </div>
             </div>
             <p className="text-sm mb-4">
@@ -133,7 +133,7 @@ const Footer = () => {
                     href="/terms-conditions"
                     className="hover:underline hover:text-white transition"
                   >
-                    terms & conditions
+                    Terms & Conditions
                   </a>
                 </li>
               </ul>
