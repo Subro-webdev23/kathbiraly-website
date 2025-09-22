@@ -4,7 +4,7 @@ const ProductDescription = ({ product }) => {
   return (
     <div
       dangerouslySetInnerHTML={{ __html: product?.description }}
-      className="text-gray-700 leading-relaxed space-y-2"
+      className="text-gray-700 leading-relaxed space-y-2 mce-content-body"
     ></div>
   );
 };

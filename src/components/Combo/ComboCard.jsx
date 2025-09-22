@@ -68,7 +68,7 @@ const ComboCard = ({ item }) => {
                 <div className="flex items-center ml-1 justify-between gap-2 mt-0">
 
                     <span className="text-sm font-bold text-orange-500">{quantity} Pics</span>
-                    <span className="text-lg font-bold text-gray-800">৳{currentPrice}</span>
+                    <span className="text-lg font-bold text-gray-800">৳{currentPrice.toLocaleString("en-IN")}</span>
                 </div>
 
                 {/* Buttons */}

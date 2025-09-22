@@ -33,3 +33,17 @@
 .cardheading {
     @apply text-[18px] font-[600] text-[#343434];
 }
+
+.mce-content-body ul {
+    list-style-type: disc !important;
+    padding-left: 1.5rem !important;
+}
+
+.mce-content-body ol {
+    list-style-type: decimal !important;
+    padding-left: 1.5rem !important;
+}
+
+.mce-content-body strong {
+    font-weight: bold !important;
+}
