@@ -30,16 +30,17 @@ const ProductCard = ({ item }) => {
         name,
         discountPrice,
         price,
+        quantity,
         currentPrice = discountPrice ?? price,
         stock,
-        discount = discountPrice ? 100 - ((discountPrice * 100) / price).toFixed(2) : null,
+        discount = discountPrice ? (100 - ((discountPrice * 100) / price)).toFixed(2) : null,
     } = item || {};
 
     return (
         <div className="overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 rounded-2xl border border-gray-200 group w-full">
             <div className="relative w-full">
                 {/* Discount Badge */}
-                {discount && (
+                {discount>0 && (
                     <p className="bg-rose-600 z-10 font-bold text-white text-center -rotate-45 absolute top-6 -left-10 px-12 text-sm">
                         {`${discount}%`}
                     </p>
@@ -72,17 +73,19 @@ const ProductCard = ({ item }) => {
                                 {name}
                             </h2>
                         </div>
-                        <p className="text-sm text-gray-500">{stock} piece</p>
+                        <p className="text-sm text-gray-500">{quantity} piece</p>
 
                         {/* Price + Button */}
                         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
                             <div className="flex gap-2 items-center">
                                 <h1 className="font-bold text-lg md:text-xl text-gray-800">
-                                    {currentPrice} tk
+                                    {currentPrice.toLocaleString("en-IN")} tk
                                 </h1>
-                                <span className="line-through text-gray-400 text-sm">
-                                    {price} tk
-                                </span>
+                                {currentPrice < price &&
+                                    <span className="line-through text-gray-400 text-sm">
+                                        {price.toLocaleString("en-IN")} tk
+                                    </span>
+                                }
                             </div>
                             <button
                                 onClick={() => handleBuyNow()}

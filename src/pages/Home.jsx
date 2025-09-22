@@ -2,6 +2,7 @@ import Banner from "../components/Home/Banner";
 import BannerSlider from "../components/Home/BannerSlider";
 import Category from "../components/Home/Category";
 import DiscountProducts from "../components/Home/DiscountProducts";
+import HomeCategory from "../components/Home/HomeCategory";
 import Men from "../components/Home/Men";
 import Recommended from "../components/Home/Recommended";
 import TestimonialCarousel from "../components/Home/TestimonialCarousel";
@@ -16,9 +17,10 @@ const Home = () => {
       <BannerSlider />
       <div className="px-2">
         <DiscountProducts />
-        <Women />
+        {/* <Women /> */}
+        <HomeCategory />
         <BannerSlider />
-        <Men />
+        {/* <Men /> */}
         <TestimonialCarousel />
         <Recommended />
         <CompanyInfo />
