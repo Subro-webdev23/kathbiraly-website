@@ -33,11 +33,7 @@ const ProductCard = ({ item }) => {
         quantity,
         currentPrice = discountPrice ?? price,
         stock,
-<<<<<<< HEAD
-        discount = discountPrice ? 100 - ((discountPrice * 100) / price).toFixed() : null,
-=======
         discount = discountPrice ? (100 - ((discountPrice * 100) / price)).toFixed(2) : null,
->>>>>>> 73ffaa0359075c54010703ee2dc1469e218f4007
     } = item || {};
 
     return (

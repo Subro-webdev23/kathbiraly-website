@@ -33,7 +33,7 @@ const Shipping = () => {
           (prev) =>
             prev +
             cartProducts[cartProduct].price *
-            cartProducts[cartProduct].cartQuantity
+              cartProducts[cartProduct].cartQuantity
         );
         productIds.push({
           id: cartProducts[cartProduct].productId,
@@ -66,13 +66,14 @@ const Shipping = () => {
     // }
     return newErrors;
   };
-  // Load data from LocalStorage 
+  // Load data from LocalStorage
   useEffect(() => {
     const savedData = localStorage.getItem("shippingData");
     if (savedData) {
       const parsed = JSON.parse(savedData);
       if (parsed.name) document.getElementById("name").value = parsed.name;
-      if (parsed.mobile) document.getElementById("mobile").value = parsed.mobile;
+      if (parsed.mobile)
+        document.getElementById("mobile").value = parsed.mobile;
       if (parsed.address)
         document.getElementById("address").value = parsed.address;
       if (parsed.shipmentPlace) {
@@ -94,9 +95,7 @@ const Shipping = () => {
     // const shipmentPlace = form.shipmentPlace.value;
     // console.log("shipping data", { name, mobile, address });
 
-
     const formData = { name, mobile, address };
-
 
     // validation call
     const newErrors = validateForm(formData);
@@ -105,7 +104,7 @@ const Shipping = () => {
     if (Object.keys(newErrors).length > 0) {
       return; // stop if error found
     }
-    if(!Object.entries(cartProducts).length) return;
+    if (!Object.entries(cartProducts).length) return;
     // setPlacingOrder(true);
     // ✅ Save in LocalStorage
     localStorage.setItem("shippingData", JSON.stringify(formData));
@@ -118,8 +117,7 @@ const Shipping = () => {
     };
     createOrder(data)
       .then((res) => {
-        console.log("data for pupup", res.data)
-
+        console.log("data for pupup", res.data);
 
         if (res.statusCode === 200) {
           setSuccessData(res.data);
@@ -132,7 +130,7 @@ const Shipping = () => {
       })
       .catch((err) => {
         console.log(err);
-      })
+      });
     // .finally(() => setPlacingOrder(false));
     // navigate('/payment-method')
   };
@@ -218,11 +216,25 @@ const Shipping = () => {
                   href="/terms-conditions"
                   className="hover:underline text-green-400 transition"
                 >
-                  Terms & conditions
+                  Terms & conditions{" "}
+                </a>
+                <a
+                  href="/privacy-policy"
+                  className="hover:underline text-orange-400 transition"
+                >
+                  Privacy Policy{" "}
+                </a>
+                <a
+                  href="/terms-conditions"
+                  className="hover:underline text-[#2731F5] transition"
+                >
+                  Return Refund Policy
                 </a>
               </span>
             </label>
-            {errors.terms && <p className="text-red-500 text-sm mt-1">{errors.terms}</p>}
+            {errors.terms && (
+              <p className="text-red-500 text-sm mt-1">{errors.terms}</p>
+            )}
           </div>
           <div className="grid">
             <div className="flex gap-5">

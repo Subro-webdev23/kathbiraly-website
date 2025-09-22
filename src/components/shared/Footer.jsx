@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FaFacebookF, FaInstagram, FaYoutube, FaCcVisa } from "react-icons/fa";
 import { FaLinkedin, FaTiktok, FaXTwitter } from "react-icons/fa6";
 import { subscriptions } from "../../api/subscriptionApi";
+import paymentBanner from "../../../public/Payment_Banner.webp";
 
 const Footer = () => {
   const [email, setEmail] = useState("");
@@ -31,7 +32,11 @@ const Footer = () => {
             <div className="flex items-center gap-2 ">
               {/* Replace with actual logo */}
               <div className="">
-                <img className="mb-4 w-36 h-18 object-fit" src="/FooterLogo.png" alt="" />
+                <img
+                  className="mb-4 w-36 h-18 object-fit"
+                  src="/FooterLogo.png"
+                  alt=""
+                />
               </div>
             </div>
             <p className="text-sm mb-4">
@@ -233,46 +238,22 @@ const Footer = () => {
             </div>
           </div>
         </div> */}
+        <div className="pt-4">
+          <div className="w-full">
+            <img
+              src={paymentBanner}
+              alt="Mastercard"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+          </div>
+        </div>
 
-        <div className="border-t border-[#2a3d75] mt-12 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="text-xs text-[#9aa3b0]">
+        <div className="border-t border-[#2a3d75] mt-4 pt-6 flex flex-col gap-4">
+          <div className="text-sm text-[#9aa3b0] text-center w-full">
             © 2025 - <span className="text-amber-500">Kathbiraly</span> -
             Designed &amp; Developed by{" "}
-            <span className="font-semibold">A Company Name</span>
-          </div>
-
-          <div className="flex items-center gap-3">
-            {/* Mastercard (transparent SVG, no bg) */}
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg"
-              alt="Mastercard"
-              className="h-5 w-auto"
-              loading="lazy"
-            />
-
-            {/* Visa (transparent SVG, no bg) */}
-            <img
-              src="https://i.ibb.co.com/gF47jMxV/Visa-Inc-logo-svg-1.png"
-              alt="Visa"
-              className="h-5 w-auto"
-              loading="lazy"
-            />
-
-            {/* bKash (transparent SVG, no bg) */}
-            <img
-              src="https://i.ibb.co.com/c98zffR/1701670512bkash-icon.png"
-              alt="bKash"
-              className="h-7 w-auto"
-              loading="lazy"
-            />
-
-            {/* Nagad (transparent SVG, no bg) */}
-            <img
-              src="https://i.ibb.co.com/v4gLk9xr/Nagad-Logo-wine-removebg-preview.png"
-              alt="Nagad"
-              className="h-12 w-auto"
-              loading="lazy"
-            />
+            <span className="font-semibold">Kathbiraly IT Team</span>
           </div>
         </div>
       </div>
