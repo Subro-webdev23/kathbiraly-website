@@ -21,19 +21,18 @@ const ProductActions = ({ product }) => {
   const phoneNumber = "+880 1328 519 407";
 
   const handleQuantityChange = (type) => {
-    // console.log(type);
-
     if (type === "increment" && quantity < product.stock) {
       setQuantity((prev) => prev + 1);
     } else if (type === "decrement" && quantity > 1) {
       setQuantity((prev) => prev - 1);
     }
-    // console.log(quantity);
   };
 
   const handleAddToCart = () => {
-    console.log(`Added ${quantity} of ${product.name} to cart.`);
-    // Add to cart logic here
+    if (quantity <= product.stock && product.stock > 0) {
+      dispatch(cartAddProduct({ ...product, quantity }));
+      console.log(`Added ${quantity} of ${product.name} to cart.`);
+    }
   };
   const handleShare = async () => {
     const productUrl = window.location.pathname;
@@ -52,8 +51,10 @@ const ProductActions = ({ product }) => {
   };
 
   const handleBuyNow = () => {
-    dispatch(cartAddProduct(product));
-    navigate("/shipping", { state: { product: product } });
+    if (product.stock > 0) {
+      dispatch(cartAddProduct({ ...product, quantity }));
+      navigate("/shipping", { state: { product, quantity } });
+    }
   };
 
   const copyToClipboard = (text) => {
@@ -127,13 +128,16 @@ const ProductActions = ({ product }) => {
         )}
       </div>
 
-      {/* Quantity Selector */}
+      {/* Quantity & Stock Info */}
       <div className="flex items-center mb-6">
         <span className="text-gray-700 font-medium mr-4">Quantity: </span>
         <div className="flex items-center border border-gray-300 rounded-lg overflow-hidden">
           <button
             onClick={() => handleQuantityChange("decrement")}
-            className="p-2 cursor-pointer border-r border-gray-300 text-gray-600 hover:bg-gray-100 transition-colors"
+            disabled={quantity === 1}
+            className={`p-2 cursor-pointer border-r border-gray-300 text-gray-600 transition-colors 
+              ${quantity === 1 ? "opacity-50 cursor-not-allowed" : "hover:bg-gray-100"}
+            `}
           >
             <Minus size={18} />
           </button>
@@ -145,7 +149,10 @@ const ProductActions = ({ product }) => {
           />
           <button
             onClick={() => handleQuantityChange("increment")}
-            className="p-2 border-l cursor-pointer border-gray-300 text-gray-600 hover:bg-gray-100 transition-colors"
+            disabled={quantity >= product.stock}
+            className={`p-2 border-l cursor-pointer border-gray-300 text-gray-600 transition-colors 
+              ${quantity >= product.stock ? "opacity-50 cursor-not-allowed" : "hover:bg-gray-100"}
+            `}
           >
             <Plus size={18} />
           </button>
@@ -153,7 +160,10 @@ const ProductActions = ({ product }) => {
         <span className="text-gray-700 font-medium ml-4">
           Stock : {product.stock} Pcs
         </span>
-        <span className="text-green-600 flex items-center ml-auto font-medium">
+        <span
+          className={`flex items-center ml-auto font-medium ${product.stock > 0 ? "text-green-600" : "text-red-600"
+            }`}
+        >
           <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
             <path
               fillRule="evenodd"
@@ -161,23 +171,37 @@ const ProductActions = ({ product }) => {
               clipRule="evenodd"
             ></path>
           </svg>
-          In Stock {product.inStock} Pcs
+          {product.stock > 0
+            ? `In Stock ${product.stock} Pcs`
+            : "Out of Stock"}
         </span>
       </div>
 
       {/* Action Buttons */}
       <div className="flex flex-col sm:flex-row gap-4 mb-8">
         <button
-          onClick={handleBuyNow}
-          className="flex-1 flex items-center justify-center px-6 py-3 cursor-pointer rounded-xl font-semibold text-gray-700 bg-gray-200 hover:bg-gray-300 transition-colors duration-300 shadow-lg"
+          onClick={handleAddToCart}
+          disabled={product.stock === 0}
+          className={`flex-1 flex items-center justify-center px-6 py-3 rounded-xl font-semibold transition-colors duration-300 shadow-lg 
+            ${product.stock === 0
+              ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+              : "bg-gray-200 text-gray-700 hover:bg-gray-300 cursor-pointer"
+            }
+          `}
         >
           <ShoppingCart size={20} className="mr-2" /> Add to Cart
         </button>
         <button
           onClick={handleBuyNow}
-          className="flex-1 cursor-pointer btn-primary"
+          disabled={product.stock === 0}
+          className={`flex-1 rounded-xl font-semibold py-3 transition-colors duration-300 
+            ${product.stock === 0
+              ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+              : "btn-primary cursor-pointer"
+            }
+          `}
         >
-          Buy Now
+          {product.stock === 0 ? "Out of Stock" : "Buy Now"}
         </button>
       </div>
 

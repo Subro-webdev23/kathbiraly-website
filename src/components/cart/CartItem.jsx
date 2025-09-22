@@ -4,10 +4,22 @@ import { incrementQtyFromCart, decreamentQtyFromCart, removeFromCart } from '../
 import domain from "../../api/domain";
 
 const formatCurrency = (num) =>
-    `${num.toFixed(2)} tk`; 
+    `${num.toFixed(2)} tk`;
 
 const CartItem = ({ item, onQuantityChange, onRemove }) => {
     const dispatch = useDispatch();
+    const handleDecrement = () => {
+        if (item.cartQuantity > 1) {
+            dispatch(decreamentQtyFromCart(item));
+        }
+    };
+
+    const handleIncrement = () => {
+        if (item.cartQuantity < item.stock) {
+            dispatch(incrementQtyFromCart(item));
+        }
+    };
+
     return (
         <div className="flex flex-col md:flex-row gap-4 py-6 border-b last:border-b-0">
             {/* Image */}
@@ -34,20 +46,31 @@ const CartItem = ({ item, onQuantityChange, onRemove }) => {
                     </div>
                 </div>
                 <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    {/* Quantity */}
                     <div className="flex items-center border rounded-md overflow-hidden w-max">
                         <button
-                            onClick={() =>
-                                dispatch(decreamentQtyFromCart(item))
-                            }
-                            className="px-3 py-1 hover:bg-gray-100 cursor-pointer"
+                            onClick={handleDecrement}
+                            disabled={item.cartQuantity === 1}
+                            className={`px-3 py-1 cursor-pointer transition-colors 
+                            ${item.cartQuantity === 1
+                                    ? "opacity-50 cursor-not-allowed"
+                                    : "hover:bg-gray-100"
+                                }`}
                             aria-label="decrease"
                         >
                             <FiMinus />
                         </button>
-                        <div className="px-4 py-1">{item.cartQuantity}</div>
+
+                        <div className="px-4 py-1 font-medium">{item.cartQuantity}</div>
+
                         <button
-                            onClick={() => dispatch(incrementQtyFromCart(item))}
-                            className="px-3 py-1 hover:bg-gray-100 cursor-pointer"
+                            onClick={handleIncrement}
+                            disabled={item.cartQuantity >= item.stock}
+                            className={`px-3 py-1 cursor-pointer transition-colors 
+                           ${item.cartQuantity >= item.stock
+                                    ? "opacity-50 cursor-not-allowed"
+                                    : "hover:bg-gray-100"
+                                }`}
                             aria-label="increase"
                         >
                             <FiPlus />

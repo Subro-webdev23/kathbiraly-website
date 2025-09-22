@@ -238,8 +238,7 @@ const Footer = () => {
             </div>
           </div>
         </div> */}
-
-        <div className="border-t border-[#2a3d75] mt-12 pt-6 flex flex-col gap-4">
+        <div className="pt-4">
           <div className="w-full">
             <img
               src={paymentBanner}
@@ -248,11 +247,13 @@ const Footer = () => {
               loading="lazy"
             />
           </div>
+        </div>
 
+        <div className="border-t border-[#2a3d75] mt-4 pt-6 flex flex-col gap-4">
           <div className="text-sm text-[#9aa3b0] text-center w-full">
             © 2025 - <span className="text-amber-500">Kathbiraly</span> -
             Designed &amp; Developed by{" "}
-            <span className="font-semibold">A Company Name</span>
+            <span className="font-semibold">Kathbiraly IT Team</span>
           </div>
         </div>
       </div>
