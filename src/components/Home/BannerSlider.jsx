@@ -6,7 +6,6 @@ import "swiper/css/navigation";
 import "swiper/css/autoplay";
 import { useEffect, useState } from "react";
 import Skeleton from "react-loading-skeleton";
-import image1 from "./../../assets/KC-Web-Banner-1.jpg"
 
 // const slides = [
 
@@ -63,33 +62,6 @@ const BannerSlider = () => {
       setLoading(false);
     }, 100);
 
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            const fetchedSlides = [
-                {
-                    id: 1,
-                    image: image1,
-                    alt: "Sale is live now",
-                },
-                {
-                    id: 2,
-                    image: "https://i.ibb.co/397BGVK5/aaac6a92556644cf1f89d7ed074bafb9d01208ed.png",
-                    alt: "Buy More & Win",
-                },
-                {
-                    id: 3,
-                    image: image1,
-                    alt: "Sale is live now",
-                },
-                {
-                    id: 4,
-                    image: "https://i.ibb.co/397BGVK5/aaac6a92556644cf1f89d7ed074bafb9d01208ed.png",
-                    alt: "Buy More & Win",
-                },
-            ];
-            setSlides(fetchedSlides);
-            setLoading(false);
-        }, 100);
     return () => clearTimeout(timer);
   }, []);
   return (
