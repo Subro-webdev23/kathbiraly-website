@@ -8,42 +8,48 @@ import {
 import "swiper/css";
 import "swiper/css/navigation";
 import "./testimonial.css";
+import Tomal from "./../../assets/Tomal_web.jpg";
+import Abdur from "./../../assets/Abdur_Rouf_web.jpg";
+import Akhi from "./../../assets/Akhi_web.jpg";
+import Suborna from "./../../assets/Subarna_web.jpg";
+import Sarah from "./../../assets/Sarah_web.jpg";
+import Mithila from "./../../assets/Mithila_web.jpg";
 const testimonials = [
   {
     name: "Arefin Tomal",
     location: "Banani",
     text: "Kathbiraly is one of the fastest-growing e-commerce platforms in Bangladesh with a great product range and service.",
-    image: "https://i.ibb.co.com/S7X1580b/Arefin-Tomal.webp",
+    image: Tomal,
   },
   {
     name: "Jannatul Akhi",
     location: "Dhanmondi",
     text: "Amazing experience! Fast delivery and the overall service was beyond expectations. Highly satisfied.",
-    image: "https://i.ibb.co.com/xS2yBkwM/Jannatul-Akhi.webp",
+    image: Akhi,
   },
   {
     name: "Abdur Rouf",
     location: "Gulshan",
     text: "One of the best online shopping platforms in Bangladesh—smooth process and excellent product quality.",
-    image: "https://i.ibb.co.com/rfb88rHQ/Abdur-Rouf.webp",
+    image: Abdur,
   },
   {
-    name: "Suborna Roy",
+    name: "Subarna Roy",
     location: "Mirpur",
     text: "Very reliable! Timely delivery and impressive customer service make shopping here a great experience.",
-    image: "https://i.ibb.co.com/ndHwRhD/Suborna-Roy.webp",
+    image: Suborna,
   },
   {
     name: "Sarah Sadia Hasan",
     location: "Uttara",
     text: "Shopping here is always pleasant—fast service, good products, and a platform I can fully trust.",
-    image: "https://i.ibb.co.com/N4CvyP8/Sarah-Sadia-Hasan.webp",
+    image: Sarah,
   },
   {
     name: "Mithila Rahman",
     location: "Uttara",
     text: "Love this platform! Easy to use, quick delivery, and consistently dependable service every time.",
-    image: "https://i.ibb.co.com/sdHwYxRm/Mithila-Rahman.webp",
+    image: Mithila,
   },
 ];
 
@@ -98,7 +104,7 @@ const TestimonialCarousel = () => {
                 <img
                   src={testimonial.image}
                   alt="testimonial-avatar"
-                  className="testimonial-avatar"
+                  className="testimonial-avatar object-cover top-0"
                 />
               </div>
 
