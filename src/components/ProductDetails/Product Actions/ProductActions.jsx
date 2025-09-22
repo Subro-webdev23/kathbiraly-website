@@ -21,7 +21,7 @@ const ProductActions = ({ product }) => {
   const phoneNumber = "+880 1328 519 407";
 
   const handleQuantityChange = (type) => {
-    if (type === "increment" && quantity < product.stock) {
+    if (type === "increment" && quantity < product.quantity) {
       setQuantity((prev) => prev + 1);
     } else if (type === "decrement" && quantity > 1) {
       setQuantity((prev) => prev - 1);
@@ -29,7 +29,7 @@ const ProductActions = ({ product }) => {
   };
 
   const handleAddToCart = () => {
-    if (quantity <= product.stock && product.stock > 0) {
+    if (quantity <= product.quantity && product.quantity > 0) {
       dispatch(cartAddProduct({ ...product, quantity }));
       console.log(`Added ${quantity} of ${product.name} to cart.`);
     }
@@ -51,7 +51,7 @@ const ProductActions = ({ product }) => {
   };
 
   const handleBuyNow = () => {
-    if (product.stock > 0) {
+    if (product.quantity > 0) {
       dispatch(cartAddProduct({ ...product, quantity }));
       navigate("/shipping", { state: { product, quantity } });
     }
@@ -117,18 +117,23 @@ const ProductActions = ({ product }) => {
 
       {/* Price */}
       <div className="flex items-baseline mb-6">
-        <span className="text-3xl sm:text-4xl font-bold text-gray-900">
-          ৳{product?.discountPrice ?? product?.price}
-        </span>
-
-        {product?.discountPrice && product?.discountPrice != product?.price && (
-          <span className="text-base sm:text-lg text-gray-400 line-through ml-3">
-            ৳{product.price}
+        {product?.discountPrice && product?.discountPrice != product?.price ? (
+          <>
+            <span className="text-3xl sm:text-4xl font-bold text-gray-900">
+              ৳{product.discountPrice}
+            </span>
+            <span className="text-base sm:text-lg text-gray-400 line-through ml-3">
+              ৳{product.price}
+            </span>
+          </>
+        ) : (
+          <span className="text-3xl sm:text-4xl font-bold text-gray-900">
+            ৳{product?.price}
           </span>
         )}
       </div>
 
-      {/* Quantity & Stock Info */}
+      {/* Quantity & quantity Info */}
       <div className="flex items-center mb-6">
         <span className="text-gray-700 font-medium mr-4">Quantity: </span>
         <div className="flex items-center border border-gray-300 rounded-lg overflow-hidden">
@@ -149,19 +154,19 @@ const ProductActions = ({ product }) => {
           />
           <button
             onClick={() => handleQuantityChange("increment")}
-            disabled={quantity >= product.stock}
+            disabled={quantity >= product.quantity}
             className={`p-2 border-l cursor-pointer border-gray-300 text-gray-600 transition-colors 
-              ${quantity >= product.stock ? "opacity-50 cursor-not-allowed" : "hover:bg-gray-100"}
+              ${quantity >= product.quantity ? "opacity-50 cursor-not-allowed" : "hover:bg-gray-100"}
             `}
           >
             <Plus size={18} />
           </button>
         </div>
-        <span className="text-gray-700 font-medium ml-4">
+        {/* <span className="text-gray-700 font-medium ml-4">
           Stock : {product.stock} Pcs
-        </span>
+        </span> */}
         <span
-          className={`flex items-center ml-auto font-medium ${product.stock > 0 ? "text-green-600" : "text-red-600"
+          className={`flex items-center ml-auto font-medium ${product.quantity > 0 ? "text-green-600" : "text-red-600"
             }`}
         >
           <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
@@ -171,8 +176,8 @@ const ProductActions = ({ product }) => {
               clipRule="evenodd"
             ></path>
           </svg>
-          {product.stock > 0
-            ? `In Stock ${product.stock} Pcs`
+          {product.quantity > 0
+            ? `In Stock (${product.quantity})`
             : "Out of Stock"}
         </span>
       </div>
@@ -181,9 +186,9 @@ const ProductActions = ({ product }) => {
       <div className="flex flex-col sm:flex-row gap-4 mb-8">
         <button
           onClick={handleAddToCart}
-          disabled={product.stock === 0}
+          disabled={product.quantity === 0}
           className={`flex-1 flex items-center justify-center px-6 py-3 rounded-xl font-semibold transition-colors duration-300 shadow-lg 
-            ${product.stock === 0
+            ${product.quantity === 0
               ? "bg-gray-300 text-gray-500 cursor-not-allowed"
               : "bg-gray-200 text-gray-700 hover:bg-gray-300 cursor-pointer"
             }
@@ -193,15 +198,15 @@ const ProductActions = ({ product }) => {
         </button>
         <button
           onClick={handleBuyNow}
-          disabled={product.stock === 0}
+          disabled={product.quantity === 0}
           className={`flex-1 rounded-xl font-semibold py-3 transition-colors duration-300 
-            ${product.stock === 0
+            ${product.quantity === 0
               ? "bg-gray-300 text-gray-500 cursor-not-allowed"
               : "btn-primary cursor-pointer"
             }
           `}
         >
-          {product.stock === 0 ? "Out of Stock" : "Buy Now"}
+          {product.quantity === 0 ? "Out of Stock" : "Buy Now"}
         </button>
       </div>
 
