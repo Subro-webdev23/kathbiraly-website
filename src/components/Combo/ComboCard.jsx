@@ -67,7 +67,7 @@ const ComboCard = ({ item }) => {
                 {/* Price */}
                 <div className="flex items-center justify-between gap-2 mt-3">
 
-                    <span className="text-sm font-bold text-gray-500">৳{stock} Pics</span>
+                    <span className="text-sm font-bold text-gray-500">{stock} Pics</span>
                     <span className="text-sm font-bold text-gray-500">৳{currentPrice}</span>
                 </div>
 

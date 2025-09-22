@@ -30,10 +30,10 @@ const Navbar = () => {
         <div className="flex items-center gap-2">
           {/* Logo */}
           <Link to={"/"} className="flex items-center text-xl max-w">
-            <img src="/logo2.jpg" alt="Logo" className="h-14" />
-            <span className="hidden md:inline font-bold text-lg ">
+            <img src="/NavberLogo.png" alt="Logo" className="h-14" />
+            {/* <span className="hidden md:inline font-bold text-lg ">
               kathbiraly
-            </span>
+            </span> */}
           </Link>
 
           {/* Sidebar Toggle (Desktop Only) */}

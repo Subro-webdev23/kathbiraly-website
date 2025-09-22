@@ -120,7 +120,7 @@ const ProductActions = ({ product }) => {
           ৳{product?.discountPrice ?? product?.price}
         </span>
         {
-          product?.discountPrice && product?.discountPrice!=product?.price &&
+          product?.discountPrice && product?.discountPrice != product?.price &&
 
           <span className="text-base sm:text-lg text-gray-400 line-through ml-3">
             ৳{product.price}
@@ -152,7 +152,7 @@ const ProductActions = ({ product }) => {
           </button>
         </div>
         <span className="text-gray-700 font-medium ml-4">
-          Unit: {product.stock} Pcs
+          Stock : {product.stock} Pcs
         </span>
         <span className="text-green-600 flex items-center ml-auto font-medium">
           <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
@@ -186,8 +186,8 @@ const ProductActions = ({ product }) => {
       <div className="space-y-3 bg-orange-500/10 p-8 rounded-2xl text-gray-700 mb-8">
         <p className="font-semibold">Delivery Charge:</p>
         <ul className="list-disc list-inside ml-4 space-y-1">
-          <li>Inside Dhaka: 90 Taka</li>
-          <li>Outside Dhaka: 150 Taka</li>
+          <li>Inside Dhaka: 60 Taka</li>
+          <li>Outside Dhaka: 130 Taka</li>
         </ul>
         <p className="font-semibold mt-4">Delivery Timeline:</p>
         <ul className="list-disc list-inside ml-4 space-y-1">
