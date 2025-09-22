@@ -9,17 +9,17 @@ import SearchBar from "./SearchBar";
 import { toggleSidebar } from "../../redux/sidebarSlice/sidebarSlice";
 
 const Navbar = () => {
-  const [categories, setCategories] = useState([]);
+  const categories = useSelector((state) => state.category.categories);
   const cartProducts = useSelector((state) => state.cart.cartProducts);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   const dispatch = useDispatch();
 
-  useEffect(() => {
-    getCategories()
-      .then((data) => setCategories(data.data))
-      .catch((error) => console.error("Error fetching users:", error));
-  }, []);
+  // useEffect(() => {
+  //   getCategories()
+  //     .then((data) => setCategories(data.data))
+  //     .catch((error) => console.error("Error fetching users:", error));
+  // }, []);
 
   // console.log("catagory", categories);
 

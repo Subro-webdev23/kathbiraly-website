@@ -7,6 +7,6 @@ const store = createStore(
     rootReducer, applyMiddleware(thunk)
 )
 
-// store.dispatch(fetchCategories());
+store.dispatch(fetchCategories());
 
 export default store

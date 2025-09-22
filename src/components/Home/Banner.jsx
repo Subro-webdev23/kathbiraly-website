@@ -11,24 +11,24 @@ import 'react-loading-skeleton/dist/skeleton.css'
 import { useSelector } from "react-redux";
 
 const Banner = () => {
-  const [categories, setCategories] = useState([]);
+  const categories = useSelector((state) => state.category.categories);
   const [loading, setLoading] = useState(false);
   const isSidebarOpen = useSelector((state) => state.sidebar.isSidebarOpen);
 
 
-  useEffect(() => {
-    setLoading(true)
-    getCategories()
-      .then((data) => {
-        setCategories(data.data);
-        setLoading(false)
-      })
-      .catch((error) => {
-        console.error("Error fetching users:", error);
-        setLoading(false)
-      });
+  // useEffect(() => {
+  //   setLoading(true)
+  //   getCategories()
+  //     .then((data) => {
+  //       setCategories(data.data);
+  //       setLoading(false)
+  //     })
+  //     .catch((error) => {
+  //       console.error("Error fetching users:", error);
+  //       setLoading(false)
+  //     });
 
-  }, []);
+  // }, []);
   const slides = [
     {
       id: 1,
