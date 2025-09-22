@@ -63,12 +63,12 @@ const ComboCard = ({ item }) => {
                     dangerouslySetInnerHTML={{ __html: description }}
                     className="text-gray-500 text-sm mt-2 line-clamp-3"
                 />
-                <hr className="text-gray-400" />
+                {/* <hr className="text-gray-400" /> */}
                 {/* Price */}
-                <div className="flex items-center justify-between gap-2 mt-3">
+                <div className="flex items-center ml-1 justify-between gap-2 mt-0">
 
-                    <span className="text-sm font-bold text-gray-500">{quantity} Pics</span>
-                    <span className="text-sm font-bold text-gray-500">৳{currentPrice}</span>
+                    <span className="text-sm font-bold text-orange-500">{quantity} Pics</span>
+                    <span className="text-lg font-bold text-gray-800">৳{currentPrice}</span>
                 </div>
 
                 {/* Buttons */}
