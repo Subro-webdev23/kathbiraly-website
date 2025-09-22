@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { cartAddProduct, decreamentQtyFromCart, removeFromCart } from '../../redux';
 import { useNavigate } from 'react-router-dom';
 const formatCurrency = (num) =>
-    `${num.toFixed(2)} tk`; 
+    `${num.toLocaleString("en-IN")} tk`;
 
 
 
@@ -132,7 +132,7 @@ const SummarySidebar = ({
                         <span>{formatCurrency(totalCartPrice)}</span>
                     </div>
                 </div>
-                <button className="w-full mt-5 bg-black text-white rounded-full py-3 font-semibold hover:brightness-105 transition cursor-pointer" onClick={()=> Object.entries(cartProducts).length && navigate('/shipping')}>
+                <button className="w-full mt-5 bg-black text-white rounded-full py-3 font-semibold hover:brightness-105 transition cursor-pointer" onClick={() => Object.entries(cartProducts).length && navigate('/shipping')}>
                     Checkout
                 </button>
             </div>

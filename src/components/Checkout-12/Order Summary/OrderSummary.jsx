@@ -91,7 +91,7 @@ const OrderSummary = ({ odi, paidThrough }) => {
                 </p>
               </div>
               <p className="text-gray-800 font-semibold text-lg">
-                ৳ {cartProduct[1].cartQuantity * (cartProduct[1].discountPrice ?? cartProduct[1].price)}
+                ৳ {(cartProduct[1].cartQuantity * (cartProduct[1].discountPrice ?? cartProduct[1].price)).toLocaleString("en-IN")}
               </p>
               {odi || paidThrough ? (
                 ""
@@ -110,7 +110,7 @@ const OrderSummary = ({ odi, paidThrough }) => {
         <div className="space-y-3 text-gray-700 text-base">
           <div className="flex justify-between font-bold text-xl text-gray-800 pt-4 border-t border-gray-200 mt-4">
             <span>Total</span>
-            <span>৳ {totalCartPrice}</span>
+            <span>৳ {totalCartPrice.toLocaleString("en-IN")}</span>
           </div>
         </div>
       </div>

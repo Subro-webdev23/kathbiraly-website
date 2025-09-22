@@ -4,7 +4,7 @@ import { incrementQtyFromCart, decreamentQtyFromCart, removeFromCart } from '../
 import domain from "../../api/domain";
 
 const formatCurrency = (num) =>
-    `${num.toFixed(2)} tk`;
+    `${num.toLocaleString("en-IN")} tk`;
 
 const CartItem = ({ item, onQuantityChange, onRemove }) => {
     const dispatch = useDispatch();
@@ -81,7 +81,7 @@ const CartItem = ({ item, onQuantityChange, onRemove }) => {
                             Price: <span className="font-medium">{formatCurrency(item.discountPrice ?? item.price)}</span>
                         </div>
                         <div className="text-sm font-semibold">
-                            Total: {formatCurrency((item.discountPrice ?? item.price) * item.cartQuantity)}
+                            Total: {(formatCurrency((item.discountPrice ?? item.price) * item.cartQuantity))}
                         </div>
                     </div>
                     <button
