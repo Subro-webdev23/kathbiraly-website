@@ -11,6 +11,7 @@ import ProductCardSkeleton from "./ProductCardSkeleton";
 
 const DiscountProducts = () => {
     const [products, setProducts] = useState([])
+    const [discountPercent, setDiscountPercent] = useState(0)
     const [loading, setLoading] = useState(false)
     useEffect(() => {
         setLoading(true)
@@ -22,12 +23,20 @@ const DiscountProducts = () => {
             })
 
     }, [])
+    useEffect(() => {
+        products.forEach(product=>{
+            let discount = product.discountPrice ? (100 - ((product.discountPrice * 100) / product.price)).toFixed(0) : 0;
+            if(discount>0 && discount>discountPercent) setDiscountPercent(discount);
+        })
+    }, [products])   
     return (
         // protom line e items-center hobe 
+        <>
+        { discountPercent &&
         <div className="container mx-auto  flex flex-col py-10 ">
             <div className="flex flex-col items-center md:flex-row md:justify-between md:items-center mb-5">
-                <h2 className="text-xl lg:text-3xl mb-5 ">🔥  Upto <span className="text-amber-500 font-bold">30% Discount</span></h2>
-                <Link to={'/products'} className="btn-secondary">View All</Link>
+                <h2 className="text-xl lg:text-3xl mb-5 ">🔥  Upto <span className="text-amber-500 font-bold">{discountPercent}% Discount</span></h2>
+                {/* <Link to={'/products'} className="btn-secondary">View All</Link> */}
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4  gap-5 items-center justify-center place-items-center ">
 
@@ -37,7 +46,8 @@ const DiscountProducts = () => {
                     products.map(product => <ProductCard key={product.id} item={product} />)
                 )}
             </div>
-        </div>
+        </div>}
+        </>
     );
 };
 
