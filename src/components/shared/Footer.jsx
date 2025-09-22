@@ -31,7 +31,7 @@ const Footer = () => {
             <div className="flex items-center gap-2 ">
               {/* Replace with actual logo */}
               <div className="">
-                <img className="mb-4 w-48 h-24 object-fit" src="/FooterLogo.png" alt="" />
+                <img className="mb-4 w-36 h-18 object-fit" src="/FooterLogo.png" alt="" />
               </div>
             </div>
             <p className="text-sm mb-4">
