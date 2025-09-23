@@ -5,6 +5,7 @@ import { getCategories } from "../../api/categoryApi";
 import { useDispatch, useSelector } from "react-redux";
 import { cartAddProduct, decreamentQtyFromCart } from "../../redux";
 import SearchBar from "./SearchBar";
+import logo from "/NavbarLogo.png"
 
 import { toggleSidebar } from "../../redux/sidebarSlice/sidebarSlice";
 
@@ -30,10 +31,10 @@ const Navbar = () => {
         <div className="flex items-center gap-2">
           {/* Logo */}
           <Link to={"/"} className="flex items-center text-xl max-w">
-            <img src="/logo2.jpg" alt="Logo" className="h-14" />
-            <span className="hidden md:inline font-bold text-lg ">
+            <img src={logo} alt="Logo" className="h-14" />
+            {/* <span className="hidden md:inline font-bold text-lg ">
               kathbiraly
-            </span>
+            </span> */}
           </Link>
 
           {/* Sidebar Toggle (Desktop Only) */}
