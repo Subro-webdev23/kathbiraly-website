@@ -120,15 +120,15 @@ const ProductActions = ({ product }) => {
         {product?.discountPrice && product?.discountPrice != product?.price ? (
           <>
             <span className="text-3xl sm:text-4xl font-bold text-gray-900">
-              ৳{product.discountPrice.toLocaleString("en-IN")}
+              ৳{product.discountPrice?.toLocaleString("en-IN")}
             </span>
             <span className="text-base sm:text-lg text-gray-400 line-through ml-3">
-              ৳{product.price.toLocaleString("en-IN")}
+              ৳{product.price?.toLocaleString("en-IN")}
             </span>
           </>
         ) : (
           <span className="text-3xl sm:text-4xl font-bold text-gray-900">
-            ৳{product?.price.toLocaleString("en-IN")}
+            ৳{product?.price?.toLocaleString("en-IN")}
           </span>
         )}
       </div>
@@ -141,7 +141,11 @@ const ProductActions = ({ product }) => {
             onClick={() => handleQuantityChange("decrement")}
             disabled={quantity === 1}
             className={`p-2 cursor-pointer border-r border-gray-300 text-gray-600 transition-colors 
-              ${quantity === 1 ? "opacity-50 cursor-not-allowed" : "hover:bg-gray-100"}
+              ${
+                quantity === 1
+                  ? "opacity-50 cursor-not-allowed"
+                  : "hover:bg-gray-100"
+              }
             `}
           >
             <Minus size={18} />
@@ -156,7 +160,11 @@ const ProductActions = ({ product }) => {
             onClick={() => handleQuantityChange("increment")}
             disabled={quantity >= product.quantity}
             className={`p-2 border-l cursor-pointer border-gray-300 text-gray-600 transition-colors 
-              ${quantity >= product.quantity ? "opacity-50 cursor-not-allowed" : "hover:bg-gray-100"}
+              ${
+                quantity >= product.quantity
+                  ? "opacity-50 cursor-not-allowed"
+                  : "hover:bg-gray-100"
+              }
             `}
           >
             <Plus size={18} />
@@ -166,8 +174,9 @@ const ProductActions = ({ product }) => {
           Stock : {product.stock} Pcs
         </span> */}
         <span
-          className={`flex items-center ml-auto font-medium ${product.quantity > 0 ? "text-green-600" : "text-red-600"
-            }`}
+          className={`flex items-center ml-auto font-medium ${
+            product.quantity > 0 ? "text-green-600" : "text-red-600"
+          }`}
         >
           <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
             <path
@@ -188,9 +197,10 @@ const ProductActions = ({ product }) => {
           onClick={handleAddToCart}
           disabled={product.quantity === 0}
           className={`flex-1 flex items-center justify-center px-6 py-3 rounded-xl font-semibold transition-colors duration-300 shadow-lg 
-            ${product.quantity === 0
-              ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-              : "bg-gray-200 text-gray-700 hover:bg-gray-300 cursor-pointer"
+            ${
+              product.quantity === 0
+                ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                : "bg-gray-200 text-gray-700 hover:bg-gray-300 cursor-pointer"
             }
           `}
         >
@@ -200,9 +210,10 @@ const ProductActions = ({ product }) => {
           onClick={handleBuyNow}
           disabled={product.quantity === 0}
           className={`flex-1 rounded-xl font-semibold py-3 transition-colors duration-300 
-            ${product.quantity === 0
-              ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-              : "btn-primary cursor-pointer"
+            ${
+              product.quantity === 0
+                ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                : "btn-primary cursor-pointer"
             }
           `}
         >
