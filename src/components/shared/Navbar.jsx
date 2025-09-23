@@ -137,7 +137,7 @@ const Navbar = () => {
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b">
           <Link to={"/"} className="text-xl items-center max-w-28">
-            <img src="/logo.png" alt="Logo" />
+            <img src={logo} alt="Kathbiraly" />
           </Link>
 
           <button onClick={() => setIsMobileOpen(false)}>

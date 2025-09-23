@@ -6,8 +6,8 @@ import "swiper/css/navigation";
 import "swiper/css/autoplay";
 import { useEffect, useState } from "react";
 import Skeleton from "react-loading-skeleton";
-import image1 from "./../../assets/KC-Web-Banner-1.jpg";
-import image2 from "./../../assets/KC-Web-Banner-2.jpg";
+import image1 from "./../../assets/KCWebBanner03.jpg"
+import image2 from "./../../assets/KCWebBanner04.jpg"
 
 
 const BannerSlider = () => {
@@ -46,7 +46,7 @@ const BannerSlider = () => {
     }, []);
     return (
         <div className="max-w-7xl mx-auto">
-            <div className="relative w-full max-w-full overflow-hidden p-6 md:px-15">
+            <div className="relative w-full max-w-full overflow-hidden py-4 md:py-5 px-2 md:px-15">
                 <Swiper
                     modules={[Autoplay, Navigation]}
                     loop={true}
@@ -81,7 +81,7 @@ const BannerSlider = () => {
                                     <img
                                         src={s.image}
                                         alt={s.alt}
-                                        className="w-full h-[125px] object-cover block rounded-xl"
+                                        className="w-full h-[125px] object-fill md:object-cover block rounded-xl"
                                     />
                                 </div>
                             </SwiperSlide>
@@ -90,13 +90,13 @@ const BannerSlider = () => {
 
                 {/* Custom arrows */}
                 <button
-                    className="custom-prev absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white px-3 py-3 rounded-full shadow flex items-center justify-center"
+                    className="custom-prev absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-white/20 hover:bg-gray-300 transition decoration px-3 py-3 rounded-full shadow flex items-center justify-center"
                     aria-label="Previous"
                 >
                     <HiChevronLeft className="w-6 h-6 text-gray-700" />
                 </button>
                 <button
-                    className="custom-next absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white px-3 py-3 rounded-full shadow flex items-center justify-center"
+                    className="custom-next absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-white/20 hover:bg-gray-300 transition decoration px-3 py-3 rounded-full shadow flex items-center justify-center"
                     aria-label="Next"
                 >
                     <HiChevronRight className="w-6 h-6 text-gray-700" />
