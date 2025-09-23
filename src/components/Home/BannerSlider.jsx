@@ -46,7 +46,7 @@ const BannerSlider = () => {
     }, []);
     return (
         <div className="max-w-7xl mx-auto">
-            <div className="relative w-full max-w-full overflow-hidden py-4 md:py-5 px-2 md:px-15">
+            <div className="relative w-full max-w-full overflow-hidden py-3 md:py-5 px-2 md:px-15">
                 <Swiper
                     modules={[Autoplay, Navigation]}
                     loop={true}
