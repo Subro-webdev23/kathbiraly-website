@@ -120,10 +120,12 @@ const ProductActions = ({ product }) => {
         {product?.discountPrice && product?.discountPrice != product?.price ? (
           <>
             <span className="text-3xl sm:text-4xl font-bold text-gray-900">
+
               ৳{product.discountPrice?.toLocaleString("en-IN")}
             </span>
             <span className="text-base sm:text-lg text-gray-400 line-through ml-3">
               ৳{product.price?.toLocaleString("en-IN")}
+
             </span>
           </>
         ) : (

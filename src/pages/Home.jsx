@@ -19,7 +19,7 @@ const Home = () => {
         <DiscountProducts />
         {/* <Women /> */}
         <HomeCategory />
-        <BannerSlider />
+        {/* <BannerSlider /> */}
         {/* <Men /> */}
         <TestimonialCarousel />
         <Recommended />
