@@ -24,29 +24,29 @@ const DiscountProducts = () => {
 
     }, [])
     useEffect(() => {
-        products.forEach(product=>{
+        products.forEach(product => {
             let discount = product.discountPrice ? (100 - ((product.discountPrice * 100) / product.price)).toFixed(0) : 0;
-            if(discount>0 && discount>discountPercent) setDiscountPercent(discount);
+            if (discount > 0 && discount > discountPercent) setDiscountPercent(discount);
         })
-    }, [products])   
+    }, [products])
     return (
         // protom line e items-center hobe 
         <>
-        { discountPercent &&
-        <div className="container mx-auto  flex flex-col py-10 ">
-            <div className="flex flex-col items-center md:flex-row md:justify-between md:items-center mb-5">
-                <h2 className="text-xl lg:text-3xl mb-5 ">🔥  Upto <span className="text-amber-500 font-bold">{discountPercent}% Discount</span></h2>
-                {/* <Link to={'/products'} className="btn-secondary">View All</Link> */}
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4  gap-5 items-center justify-center place-items-center ">
+            {discountPercent &&
+                <div className="container mx-auto  flex flex-col py-2 md:py-5 ">
+                    <div className="flex flex-col items-center md:flex-row md:justify-between md:items-center">
+                        <h2 className="text-xl lg:text-3xl my-3 md:my-5">🔥  Upto <span className="text-amber-500 font-bold">{discountPercent}% Discount</span></h2>
+                        {/* <Link to={'/products'} className="btn-secondary">View All</Link> */}
+                    </div>
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4  gap-5 items-center justify-center place-items-center ">
 
-                {loading ? (
-                    [...Array(4)].map((_, index) => <ProductCardSkeleton key={index} />)
-                ) : (
-                    products.map(product => <ProductCard key={product.id} item={product} />)
-                )}
-            </div>
-        </div>}
+                        {loading ? (
+                            [...Array(4)].map((_, index) => <ProductCardSkeleton key={index} />)
+                        ) : (
+                            products.map(product => <ProductCard key={product.id} item={product} />)
+                        )}
+                    </div>
+                </div>}
         </>
     );
 };
