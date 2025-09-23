@@ -35,7 +35,7 @@ const ComboCard = ({ item }) => {
                 <div className="px-5 py-2 text-start">
                     <h2
                         className="text-xl font-bold text-center text-gray-100 line-clamp-1 cursor-pointer"
-                        onClick={() => handleDetails(id)}
+                    // onClick={handleBuyNow} // In future
                     >
                         {name}
                     </h2>
@@ -44,7 +44,7 @@ const ComboCard = ({ item }) => {
             {/* Image */}
             <div
                 className="relative cursor-pointer group"
-                onClick={() => handleDetails(id)}
+            // onClick={handleBuyNow} // In Future
             >
                 <img
                     src={`${domain}/${image}`}
@@ -68,7 +68,7 @@ const ComboCard = ({ item }) => {
                 <div className="flex items-center ml-1 justify-between gap-2 mt-0">
 
                     <span className="text-sm font-bold text-orange-500">{quantity} Pics</span>
-                    <span className="text-lg font-bold text-gray-800">৳{currentPrice.toLocaleString("en-IN")}</span>
+                    <span className="text-lg font-bold text-gray-800">৳{currentPrice ? currentPrice?.toLocaleString("en-IN") : price}</span>
                 </div>
 
                 {/* Buttons */}
