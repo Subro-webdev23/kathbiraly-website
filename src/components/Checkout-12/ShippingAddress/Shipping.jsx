@@ -225,7 +225,7 @@ const Shipping = () => {
                   Privacy Policy{" "}
                 </a>
                 <a
-                  href="/terms-conditions"
+                  href="/return-refund"
                   className="hover:underline text-[#2731F5] transition"
                 >
                   Return Refund Policy
