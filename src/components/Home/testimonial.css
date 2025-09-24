@@ -49,3 +49,10 @@
   font-weight: 500;
   font-family: "Courier New", Courier, monospace;
 }
+
+@media (max-width: 640px) {
+  .swiper-button-prev::after,
+  .swiper-button-next::after {
+    font-size: 25px;
+  }
+}

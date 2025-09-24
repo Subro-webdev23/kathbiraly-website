@@ -5,7 +5,7 @@ import ProductReviewRating from "./ProductReviewRating";
 const ProductOverview = ({ product }) => {
   const [activeTab, setActiveTab] = useState("description");
   return (
-    <div className="my-10">
+    <div className="my-0 md:my-10">
       <div className="flex mb-6">
         <div>
           <button

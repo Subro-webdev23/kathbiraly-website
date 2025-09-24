@@ -120,12 +120,10 @@ const ProductActions = ({ product }) => {
         {product?.discountPrice && product?.discountPrice != product?.price ? (
           <>
             <span className="text-3xl sm:text-4xl font-bold text-gray-900">
-
               ৳{product.discountPrice?.toLocaleString("en-IN")}
             </span>
             <span className="text-base sm:text-lg text-gray-400 line-through ml-3">
               ৳{product.price?.toLocaleString("en-IN")}
-
             </span>
           </>
         ) : (
@@ -194,11 +192,11 @@ const ProductActions = ({ product }) => {
       </div>
 
       {/* Action Buttons */}
-      <div className="flex flex-col sm:flex-row gap-4 mb-8">
+      <div className="flex gap-4 mb-8">
         <button
           onClick={handleAddToCart}
           disabled={product.quantity === 0}
-          className={`flex-1 flex items-center justify-center px-6 py-3 rounded-xl font-semibold transition-colors duration-300 shadow-lg 
+          className={`w-1/2 flex-1 flex items-center justify-center px-6 py-3 rounded-xl font-semibold transition-colors duration-300 shadow-lg 
             ${
               product.quantity === 0
                 ? "bg-gray-300 text-gray-500 cursor-not-allowed"
@@ -211,7 +209,7 @@ const ProductActions = ({ product }) => {
         <button
           onClick={handleBuyNow}
           disabled={product.quantity === 0}
-          className={`flex-1 rounded-xl font-semibold py-3 transition-colors duration-300 
+          className={`w-1/2 flex-1 rounded-xl font-semibold py-3 transition-colors duration-300 
             ${
               product.quantity === 0
                 ? "bg-gray-300 text-gray-500 cursor-not-allowed"
@@ -224,7 +222,7 @@ const ProductActions = ({ product }) => {
       </div>
 
       {/* Delivery Information */}
-      <div className="space-y-3 bg-orange-500/10 p-8 rounded-2xl text-gray-700 mb-8">
+      <div className="space-y-3 bg-orange-500/10 p-8 rounded-2xl text-gray-700 mb-6">
         <p className="font-semibold">Delivery Charge:</p>
         <ul className="list-disc list-inside ml-4 space-y-1">
           <li>Inside Dhaka: 60 Taka</li>
