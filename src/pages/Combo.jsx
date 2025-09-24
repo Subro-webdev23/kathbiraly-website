@@ -44,7 +44,7 @@ const Combo = () => {
     // console.log("cp", comboProducts);
 
     return (
-        <div className="bg-white">
+        <div className="bg-white px-2">
             <div className="container mx-auto flex flex-col py-4 md:py-10">
                 <div className="flex flex-col items-center md:flex-row md:justify-between md:items-center mb-4">
                     <h2 className="text-xl lg:text-3xl md:mb-5 font-semibold">
