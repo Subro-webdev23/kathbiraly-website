@@ -136,7 +136,7 @@ const Shipping = () => {
   };
 
   return (
-    <div className="bg-white flex-1 rounded-lg shadow-md p-8">
+    <div className="bg-white flex-1 rounded-lg shadow-md pt-0 px-4 pb-4 md:p-8">
       <h2 className="text-2xl font-weight-500 mb-4 card__heading">
         Shipping Address
       </h2>
@@ -202,13 +202,16 @@ const Shipping = () => {
           </div>
 
           <div className="grid my-3">
-            <label htmlFor="checkbox" className="flex items-center">
+            <label
+              htmlFor="checkbox"
+              className="flex md:items-center items-start"
+            >
               <input
                 type="checkbox"
                 id="checkbox"
                 checked={agree}
                 onChange={(e) => setAgree(e.target.checked)}
-                className="mr-2"
+                className="mr-2 mt-1"
               />
               <span className="text-[#737373]">
                 I agree with{" "}
@@ -238,10 +241,13 @@ const Shipping = () => {
           </div>
           <div className="grid">
             <div className="flex gap-5">
-              <button className="flex items-center justify-center px-6 py-3 rounded-sm font-semibold text-gray-700 bg-gray-200 hover:bg-gray-300 transition-colors duration-300 shadow-lg">
+              <button className="md:flex-none flex-1 flex items-center justify-center px-6 py-3 rounded-sm font-semibold text-gray-700 bg-gray-200 hover:bg-gray-300 transition-colors duration-300 shadow-lg">
                 Cancel
               </button>
-              <button type="submit" className="btn-primary cursor-pointer">
+              <button
+                type="submit"
+                className="md:flex-none flex-1 btn-primary cursor-pointer"
+              >
                 Place Order
                 {/* {placingOrder ? (
                   <div className="w-8 h-8 border-4 border-gray-300 border-t-green-500 rounded-full animate-spin"></div>

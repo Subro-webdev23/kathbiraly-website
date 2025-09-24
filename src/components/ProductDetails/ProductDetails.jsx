@@ -16,7 +16,6 @@ import "react-loading-skeleton/dist/skeleton.css";
 const ProductDetails = () => {
   const { id } = useParams();
 
-
   const [signleProduct, setSignleProduct] = useState({});
   const [loading, setLoading] = useState(false);
 
@@ -63,7 +62,7 @@ const ProductDetails = () => {
       </div>
       {/* Product Overview */}
 
-      <div className="mt-6">
+      <div className="mt-0 md:mt-6">
         {loading ? (
           <Skeleton count={5} height={15} />
         ) : (
