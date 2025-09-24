@@ -29,7 +29,7 @@ const ComboCard = ({ item }) => {
     } = item || {};
 
     return (
-        <div className="rounded-xl w-[280px] shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 
+        <div className="rounded-xl w-full md:w-[280px] shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 
                         bg-gradient-to-br from-orange-50 via-white to-orange-100">
             <div className="bg-orange-500">
                 <div className="px-5 py-2 text-start">

@@ -53,14 +53,14 @@ const Navbar = () => {
                     key={i}
                     className="px-4 py-2 hover:bg-orange-50 hover:text-orange-500 cursor-pointer"
                   >
-                    <Link to={`/products?category=${encodeURIComponent(cat.name)}`} className=" flex justify-between">
-                      <div className="flex gap-2">
+                    <Link to={`/products?category=${encodeURIComponent(cat.name)}`} className=" flex items-center justify-between">
+                      <div className="flex items-center gap-2">
                         <img
                           src={`${domain}/${cat.icon}`}
                           alt={cat.category}
                           className="w-6 h-6 object-cover"
                         />
-                        {cat.name}
+                        <p>{cat.name}</p>
                       </div>
                       <div>{">"}</div>
                     </Link>
