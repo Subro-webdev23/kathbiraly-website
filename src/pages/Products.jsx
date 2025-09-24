@@ -50,10 +50,10 @@ const Products = () => {
 
 
     return (
-        <div className="bg-white">
-            <div className="container mx-auto flex flex-col py-10">
-                <div className="flex flex-col items-center md:flex-row md:justify-between md:items-center mb-5">
-                    <h2 className="text-xl lg:text-3xl mb-5 font-semibold">
+        <div className="bg-white px-2">
+            <div className="container mx-auto flex flex-col py-4 md:py-10">
+                <div className="flex flex-col items-center md:flex-row md:justify-between md:items-center md:mb-5">
+                    <h2 className="text-xl lg:text-3xl mb-4 md:mb-5 font-semibold">
                         {loading ? (
                             <Skeleton width={250} height={30} />
                         ) : (
@@ -69,7 +69,7 @@ const Products = () => {
                 )}
 
                 <div className="flex justify-center">
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 items-start justify-center place-items-center">
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-5 items-start justify-center place-items-center">
                         {loading ? (
                             [...Array(8)].map((_, index) => <ProductCardSkeleton key={index} />)
                         ) : (
