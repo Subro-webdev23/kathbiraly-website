@@ -8,6 +8,8 @@ import { useEffect, useState } from "react";
 import Skeleton from "react-loading-skeleton";
 import image1 from "./../../assets/KCWebBanner03.jpg"
 import image2 from "./../../assets/KCWebBanner04.jpg"
+import { link } from "framer-motion/client";
+import { Link } from "react-router-dom";
 
 
 const BannerSlider = () => {
@@ -20,23 +22,15 @@ const BannerSlider = () => {
                 {
                     id: 1,
                     image: image1,
-                    alt: "Sale is live now",
+                    alt: "Grinder Machine",
+                    link: "https://kathbiraly.com/product-details/4"
                 },
                 {
                     id: 2,
                     image: image2,
-                    alt: "Buy More & Win",
-                },
-                {
-                    id: 3,
-                    image: image1,
-                    alt: "Sale is live now",
-                },
-                {
-                    id: 4,
-                    image: image2,
-                    alt: "Buy More & Win",
-                },
+                    alt: "Masic Brhush",
+                    link: "https://kathbiraly.com/product-details/3"
+                }
             ];
             setSlides(fetchedSlides);
             setLoading(false);
@@ -77,13 +71,13 @@ const BannerSlider = () => {
                         ))
                         : slides.map((s) => (
                             <SwiperSlide key={s.id}>
-                                <div className="rounded-xl overflow-hidden shadow-lg p-2 md:p-3 border-2 border-dashed border-amber-500">
+                                <Link to={s.link} className="rounded-xl cursor-pointer overflow-hidden shadow-lg p-2 md:p-3 border-2 border-dashed border-amber-500">
                                     <img
                                         src={s.image}
                                         alt={s.alt}
-                                        className="w-full h-[100px] object-fill md:object-cover block rounded-xl"
+                                        className="w-full h-[100px] md:h-[130px] object-fill md:object-cover block rounded-xl"
                                     />
-                                </div>
+                                </Link>
                             </SwiperSlide>
                         ))}
                 </Swiper>

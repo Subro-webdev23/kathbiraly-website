@@ -37,22 +37,27 @@ const Banner = () => {
     {
       id: 1,
       image: image1,
-      alt: "Website-Banner",
+      alt: "VISION Rice Cooker 1.8 L REL-40-06 SS Red (Double Pot)",
+      link: "https://vision.com.bd/home-appliance/rice-cooker/vision-rc-1-8-l-rel-40-06-ss-red-double-pot-en-2/"
+
     },
     {
       id: 2,
       image: image2,
-      alt: "Website-Banner",
+      alt: "Mini High Power Electric Grinder Machine",
+      link: "https://kathbiraly.com/product-details/3"
     },
     {
       id: 3,
       image: image3,
-      alt: "Website-Banner",
+      alt: "5in1 Magic Brush",
+      link: "https://kathbiraly.com/product-details/4"
     },
     {
       id: 4,
       image: image4,
-      alt: "Website-Banner",
+      alt: "Vision Electric Kettle",
+      link: "https://vision.com.bd/home-appliance/electric-kettle/vision-electric-kettle-1-8-liter-vis-ek-018-glass"
     },
 
   ];
@@ -108,13 +113,13 @@ const Banner = () => {
           ) : (
             slides.map((slide) => (
               <SwiperSlide key={slide.id}>
-                <div>
+                <Link to={slide.link} >
                   <img
                     src={slide.image}
                     alt={slide.alt}
                     className="w-full h-[150px] md:h-[350px] object-fill md:object-cover block "
                   />
-                </div>
+                </Link>
               </SwiperSlide>
             ))
           )}
