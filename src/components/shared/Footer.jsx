@@ -34,7 +34,7 @@ const Footer = () => {
               <div className="">
                 <img
                   className="mb-4 w-36 h-18 object-fit"
-                  src="/FooterLogo.png"
+                  src="/LogoFooter.png"
                   alt=""
                 />
               </div>

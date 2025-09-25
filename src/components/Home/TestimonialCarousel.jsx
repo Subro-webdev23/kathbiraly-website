@@ -55,7 +55,7 @@ const testimonials = [
 
 const TestimonialCarousel = () => {
   return (
-    <div className="relative bg-[#111827] text-white py-24 px-6 md:px-12 rounded-3xl overflow-hidden container mx-auto ">
+    <div className="relative bg-[#111827] text-white mt-5 py-10 md:py-15 px-6 md:px-12 rounded-3xl overflow-hidden container mx-auto ">
       <div className="text-center">
         <h2 className="text-3xl font-bold text-[#fca311]">Testimonial</h2>
         <p className="text-sm text-gray-400 mt-2">what customer say about us</p>

@@ -39,7 +39,7 @@ const ProductCard = ({ item }) => {
   } = item || {};
 
   return (
-    <div className="overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 rounded-2xl border border-gray-200 group w-full">
+    <div className="overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 rounded-2xl border border-gray-200 bg-gradient-to-br from-orange-50 via-white to-orange-100 group w-full">
       <div className="relative w-full">
         {/* Discount Badge */}
         {discount > 0 && (
@@ -75,7 +75,24 @@ const ProductCard = ({ item }) => {
                 {name}
               </h2>
             </div>
-            <p className="text-sm text-gray-500 -mb-3">{quantity} piece</p>
+            <div
+              className={`flex items-center font-medium ${quantity > 0 ? "text-green-600" : "text-red-600"
+                }`}
+            >
+              <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  fillRule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clipRule="evenodd"
+                ></path>
+              </svg>
+              <div>
+                {quantity > 0
+                  ? <p>{`In Stock (${quantity})`}</p>
+                  : <p>Out of Stock</p>
+                }
+              </div>
+            </div>
 
             {/* Price + Button */}
             <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-1 xl:gap-3">
@@ -90,10 +107,13 @@ const ProductCard = ({ item }) => {
                 )}
               </div>
               <button
-                onClick={() => handleBuyNow()}
-                className="btn-primary w-full xl:w-auto"
+                disabled={parseInt(quantity) === 0}
+                className={` w-full xl:w-auto ${parseInt(quantity) === 0
+                  ? "btn-disabled"
+                  : "btn-primary cursor-pointer"
+                  }`}
               >
-                Buy Now
+                {"Buy Now"}
               </button>
             </div>
           </div>
