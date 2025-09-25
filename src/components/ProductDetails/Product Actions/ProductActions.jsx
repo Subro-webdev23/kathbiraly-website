@@ -141,10 +141,9 @@ const ProductActions = ({ product }) => {
             onClick={() => handleQuantityChange("decrement")}
             disabled={quantity === 1}
             className={`p-2 cursor-pointer border-r border-gray-300 text-gray-600 transition-colors 
-              ${
-                quantity === 1
-                  ? "opacity-50 cursor-not-allowed"
-                  : "hover:bg-gray-100"
+              ${quantity === 1
+                ? "opacity-50 cursor-not-allowed"
+                : "hover:bg-gray-100"
               }
             `}
           >
@@ -160,10 +159,9 @@ const ProductActions = ({ product }) => {
             onClick={() => handleQuantityChange("increment")}
             disabled={quantity >= product.quantity}
             className={`p-2 border-l cursor-pointer border-gray-300 text-gray-600 transition-colors 
-              ${
-                quantity >= product.quantity
-                  ? "opacity-50 cursor-not-allowed"
-                  : "hover:bg-gray-100"
+              ${quantity >= product.quantity
+                ? "opacity-50 cursor-not-allowed"
+                : "hover:bg-gray-100"
               }
             `}
           >
@@ -174,9 +172,8 @@ const ProductActions = ({ product }) => {
           Stock : {product.stock} Pcs
         </span> */}
         <span
-          className={`flex items-center ml-auto font-medium ${
-            product.quantity > 0 ? "text-green-600" : "text-red-600"
-          }`}
+          className={`flex items-center ml-auto font-medium ${product.quantity > 0 ? "text-green-600" : "text-red-600"
+            }`}
         >
           <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
             <path
@@ -197,10 +194,9 @@ const ProductActions = ({ product }) => {
           onClick={handleAddToCart}
           disabled={product.quantity === 0}
           className={`w-1/2 flex-1 flex items-center justify-center px-6 py-3 rounded-xl font-semibold transition-colors duration-300 shadow-lg 
-            ${
-              product.quantity === 0
-                ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                : "bg-gray-200 text-gray-700 hover:bg-gray-300 cursor-pointer"
+            ${product.quantity === 0
+              ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+              : "bg-gray-200 text-gray-700 hover:bg-gray-300 cursor-pointer"
             }
           `}
         >
@@ -210,10 +206,9 @@ const ProductActions = ({ product }) => {
           onClick={handleBuyNow}
           disabled={product.quantity === 0}
           className={`w-1/2 flex-1 rounded-xl font-semibold py-3 transition-colors duration-300 
-            ${
-              product.quantity === 0
-                ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                : "btn-primary cursor-pointer"
+            ${product.quantity === 0
+              ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+              : "btn-primary cursor-pointer"
             }
           `}
         >
@@ -234,38 +229,40 @@ const ProductActions = ({ product }) => {
           <li>Outside Dhaka: 3 Days</li>
         </ul>
         {/* For Any Query */}
-        <div className="flex items-center text-gray-700">
+        <div className="md:flex items-center text-gray-700">
           <span className="font-semibold mr-2">For Any Query:</span>
-          <span
-            className="flex items-center text-blue-600 font-medium cursor-pointer hover:underline"
-            onClick={() => copyToClipboard(phoneNumber)}
-          >
-            <Phone size={18} className="mr-1" /> {phoneNumber}
-          </span>
-          <button
-            onClick={() => copyToClipboard(phoneNumber)}
-            className="ml-2 p-1 rounded-md cursor-pointer bg-gray-200 hover:bg-gray-300 transition-colors flex items-center justify-center"
-            title="Copy to clipboard"
-          >
-            {copied ? (
-              <Check size={18} className="text-green-500" />
-            ) : (
-              <svg
-                className="w-3 h-3 text-gray-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
-                ></path>
-              </svg>
-            )}
-          </button>
+          <div className="flex items-center my-1">
+            <span
+              className="flex items-center text-blue-600 font-medium cursor-pointer hover:underline"
+              onClick={() => copyToClipboard(phoneNumber)}
+            >
+              <Phone size={18} className="mr-1" /> {phoneNumber}
+            </span>
+            <button
+              onClick={() => copyToClipboard(phoneNumber)}
+              className="ml-2 p-1 rounded-md cursor-pointer bg-gray-200 hover:bg-gray-300 transition-colors flex items-center justify-center"
+              title="Copy to clipboard"
+            >
+              {copied ? (
+                <Check size={18} className="text-green-500" />
+              ) : (
+                <svg
+                  className="w-3 h-3 text-gray-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+                  ></path>
+                </svg>
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </div>
