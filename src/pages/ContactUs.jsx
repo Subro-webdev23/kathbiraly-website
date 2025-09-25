@@ -8,7 +8,11 @@ import { createContact } from "../api/contact_us";
 const ContactUs = () => {
   const [loading, setLoading] = useState(false);
   const [successMsg, setSuccessMsg] = useState("");
-  const [errorMsg, setErrorMsg] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({
+    fullName: "",
+    email: "",
+    message: "",
+  });
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -29,7 +33,30 @@ const ContactUs = () => {
     // console.log("Message sent:", formData);
     setLoading(true);
     setSuccessMsg("");
-    setErrorMsg("");
+    setFieldErrors({ fullName: "", email: "", message: "" });
+
+    let errors = {};
+
+    // validation
+    if (!formData.fullName.trim()) {
+      errors.fullName = "Name is required";
+    }
+
+    if (!formData.email.trim()) {
+      errors.email = "Email is required";
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      errors.email = "Enter a valid email";
+    }
+
+    if (!formData.message.trim()) {
+      errors.message = "Message is required";
+    }
+
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setLoading(false);
+      return;
+    }
 
     try {
       const response = await createContact({
@@ -51,17 +78,10 @@ const ContactUs = () => {
       });
     } catch (error) {
       console.error("Error sending message:", error);
-      setErrorMsg("Something went wrong. Please try again.");
+      setFieldErrors("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
-
-    setFormData({
-      // Clear form after submission
-      fullName: "",
-      email: "",
-      message: "",
-    });
   };
 
   // Default map coordinates for Kathbiraly Office in Dhaka (example)
@@ -103,6 +123,7 @@ const ContactUs = () => {
               >
                 Full Name:
               </label>
+
               <input
                 type="text"
                 id="fullName"
@@ -111,8 +132,12 @@ const ContactUs = () => {
                 onChange={handleChange}
                 placeholder="Name"
                 className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-orange-500 transition-colors"
-                required
               />
+              {fieldErrors.fullName && (
+                <p className="text-red-500 text-sm mt-1">
+                  {fieldErrors.fullName}
+                </p>
+              )}
             </div>
             <div>
               <label
@@ -129,8 +154,10 @@ const ContactUs = () => {
                 onChange={handleChange}
                 placeholder="email"
                 className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-orange-500 transition-colors"
-                required
               />
+              {fieldErrors.email && (
+                <p className="text-red-500 text-sm mt-1">{fieldErrors.email}</p>
+              )}
             </div>
             <div>
               <label
@@ -147,14 +174,24 @@ const ContactUs = () => {
                 placeholder="Message"
                 rows="5"
                 className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-orange-500 transition-colors resize-y"
-                required
               ></textarea>
+              {fieldErrors.message && (
+                <p className="text-red-500 text-sm mt-1">
+                  {fieldErrors.message}
+                </p>
+              )}
             </div>
             <button type="submit" className="btn-primary w-full">
               {loading ? "Sending..." : "Send Message"}
             </button>
-            {successMsg && <p className="text-green-600">{successMsg}</p>}
-            {errorMsg && <p className="text-red-600">{errorMsg}</p>}
+            {/* {successMsg && <p className="text-green-600">{successMsg}</p>}
+            {errorMsg && <p className="text-red-600">{errorMsg}</p>} */}
+            {/* ✅ Error message */}
+
+            {/* ✅ Success message */}
+            {successMsg && (
+              <p className="text-green-600 text-sm font-medium">{successMsg}</p>
+            )}
           </form>
         </div>
 
