@@ -81,7 +81,7 @@ const BannerSlider = () => {
                                     <img
                                         src={s.image}
                                         alt={s.alt}
-                                        className="w-full h-[125px] object-fill md:object-cover block rounded-xl"
+                                        className="w-full h-[100px] object-fill md:object-cover block rounded-xl"
                                     />
                                 </div>
                             </SwiperSlide>

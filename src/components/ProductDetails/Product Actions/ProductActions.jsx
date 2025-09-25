@@ -220,13 +220,13 @@ const ProductActions = ({ product }) => {
       <div className="space-y-3 bg-orange-500/10 p-8 rounded-2xl text-gray-700 mb-6">
         <p className="font-semibold">Delivery Charge:</p>
         <ul className="list-disc list-inside ml-4 space-y-1">
-          <li>Inside Dhaka: 60 Taka</li>
+          <li>Inside Dhaka: Small product 60৳, Large/Heavy product 80–100৳</li>
           <li>Outside Dhaka: 130 Taka</li>
         </ul>
         <p className="font-semibold mt-4">Delivery Timeline:</p>
         <ul className="list-disc list-inside ml-4 space-y-1">
-          <li>Inside Dhaka: 1 Days</li>
-          <li>Outside Dhaka: 3 Days</li>
+          <li>Inside Dhaka: 24-48 Hours</li>
+          <li>Outside Dhaka: 2-5 Days</li>
         </ul>
         {/* For Any Query */}
         <div className="md:flex items-center text-gray-700">

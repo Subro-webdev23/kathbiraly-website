@@ -5,7 +5,7 @@ import { getCategories } from "../../api/categoryApi";
 import { useDispatch, useSelector } from "react-redux";
 import { cartAddProduct, decreamentQtyFromCart } from "../../redux";
 import SearchBar from "./SearchBar";
-import logo from "/NavbarLogo.png"
+import logo from "/LogoNavber.png"
 
 import { toggleSidebar } from "../../redux/sidebarSlice/sidebarSlice";
 import domain from "../../api/domain";

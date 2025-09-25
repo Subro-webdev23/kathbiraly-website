@@ -58,7 +58,7 @@ const Banner = () => {
   ];
   return (
     <div className="max-w-7xl mx-auto ">
-      <div className="flex h-[150px] md:h-[330px]">
+      <div className="flex h-[135px] md:h-[330px]">
         {/* Left Category Menu */}
 
         <div className={` bg-white  shadow transition-all duration-500 ease-in-out ${isSidebarOpen ? "w-0 overflow-hidden p-0" : "w-1/4"

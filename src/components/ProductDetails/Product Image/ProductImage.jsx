@@ -20,7 +20,7 @@ const ProductImage = ({ product }) => {
 
                 />
                 <div className="absolute top-4 left-4 bg-gradient-to-r from-red-500 to-red-700 text-white text-sm font-bold px-3 py-1 rounded-full">
-                    {((100 * product.discountPrice) / product.price).toFixed()} % OFF
+                    {product?.discountPrice ? (100 - (product?.discountPrice * 100) / product?.price).toFixed(0) : null} % OFF
                 </div>
             </div>
             <div className="flex justify-center flex-wrap gap-2 w-full">

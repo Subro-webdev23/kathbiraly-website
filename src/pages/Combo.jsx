@@ -45,7 +45,7 @@ const Combo = () => {
 
     return (
         <div className="bg-white px-2">
-            <div className="container mx-auto flex flex-col py-4 md:py-10">
+            <div className="max-w-7xl mx-auto flex flex-col py-4 md:py-10">
                 <div className="flex flex-col items-center md:flex-row md:justify-between md:items-center mb-4">
                     <h2 className="text-xl lg:text-3xl md:mb-5 font-semibold">
                         {loading ? (
@@ -61,8 +61,8 @@ const Combo = () => {
                     <div className="text-center text-red-500 mb-5">{error}</div>
                 )}
 
-                <div className="flex justify-center">
-                    <div className="grid grid-cols-1 md:grid-cols-4  md:gap-5  items-start justify-center place-items-center">
+                <div >
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4  md:gap-5 lg:gap-5  items-start justify-center place-items-center">
                         {loading ? (
                             [...Array(8)].map((_, index) => (
                                 <ProductCardSkeleton key={index} />
