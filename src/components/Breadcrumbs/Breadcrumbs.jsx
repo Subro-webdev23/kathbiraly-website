@@ -1,13 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-const Breadcrumbs = () => {
+const Breadcrumbs = ({product}) => {
     return (
         <div>
             <div className="flex text-sm text-gray-500 mb-4">
                 <Link to={'/'} className="hover:underline">Home</Link>
                 <span className="mx-1">&gt;</span>
                 <Link to={'/products'} className="hover:underline">All Products</Link>
+                <span className="mx-1">&gt;</span>
+                <span className="hover:underline">{product.name}</span>
                 {/* <span className="mx-1">&gt;</span>
                 <Link className="hover:underline">Address</Link>
                 <span className="mx-1">&gt;</span>

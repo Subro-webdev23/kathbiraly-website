@@ -19,6 +19,45 @@ const SuccessOrderSummary = ({ odi, paidThrough, successData }) => {
         fetchData();
     }, [successData]);
 
+    useEffect(() => {
+        if(successData){
+          dataLayer.push({ ecommerce: null });
+          let items=[];
+          successData?.orderProducts.forEach((orderProduct, index) => {
+            let signleProduct = orderProduct.product;
+            items.push({
+                item_name     : signleProduct.name,
+                item_id       : signleProduct.productId,
+                price         : orderProduct.price,
+                discount      : orderProduct.discountPrice && orderProduct.discountPrice<orderProduct.price? orderProduct.price-orderProduct.discountPrice:0,
+                item_brand    : "",
+                item_category : signleProduct?.category,
+                item_category2: "",
+                item_category3: "",
+                item_category4: "",
+                item_variant  : "",
+                item_list_name: "",  
+                item_list_id  : "", 
+                index         : 0, 
+                quantity      : orderProduct.quantity,
+            })
+          })
+          dataLayer.push({
+              event    : "purchase",
+              ecommerce: {
+                    transaction_id: successData.orderId,
+                    affiliation   : "",
+                    value         : successData.totallPrice,
+                    tax           : 0,
+                    shipping      : 60,
+                    currency      : "BDT",
+                    coupon        : "",
+                  items: items
+              }
+          });
+        }
+      }, [successData]);
+
     // console.log("Order summary data:", data);
 
     const totalCartPrice = data?.reduce(

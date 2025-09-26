@@ -37,7 +37,7 @@ const HomeCategory = () => {
                         {loading ? (
                             [...Array(4)].map((_, index) => <ProductCardSkeleton key={index} />)
                         ) : (
-                            category.product.slice(0, 4).map(product => <ProductCard key={product.id} item={product} />)
+                            category.product.slice(0, 4).map(product => <ProductCard key={product.id} item={{...product, category}} />)
                         )}
                     </div>
                 </div>

@@ -12,6 +12,8 @@ import CompanyInfo from "../shared/CompanyInfo";
 import { getSingleProduct } from "../../api/productApi";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import Breadcrumbs from "../Breadcrumbs/Breadcrumbs";
+import { dataLayer } from "../../api/gtagApi";
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -37,8 +39,37 @@ const ProductDetails = () => {
     }
   }, [id]);
 
+  useEffect(() => {
+    if(signleProduct){
+      dataLayer.push({ ecommerce: null });
+      dataLayer.push({
+              event    : "view_item",
+              ecommerce: {
+                  items: [{
+                      item_name     : signleProduct.name,
+                      item_id       : signleProduct.id,
+                      price         : signleProduct.price,
+                      discount      : signleProduct.discountPrice && signleProduct.discountPrice<signleProduct.price? signleProduct.price-signleProduct.discountPrice:0,
+                      item_brand    : "",
+                      item_category : signleProduct?.category?.name ?? "",
+                      item_category2: "",
+                      item_category3: "",
+                      item_category4: "",
+                      item_variant  : "",
+                      item_list_name: "",  
+                      item_list_id  : "", 
+                      index         : 0, 
+                      quantity      : 1,
+                  }]
+              }
+        });
+    }
+    
+  },[signleProduct]);
+
   return (
     <div className=" max-w-7xl mx-auto bg-white ">
+      <Breadcrumbs product={signleProduct}/>
       <div className=" rounded-3xl w-full flex flex-col lg:flex-row gap-6 lg:gap-8">
         {/* Left Section: Product Image Gallery */}
 

@@ -29,10 +29,12 @@ const ProductActions = ({ product }) => {
   };
 
   const handleAddToCart = () => {
-    if (quantity <= product.quantity && product.quantity > 0) {
-      dispatch(cartAddProduct({ ...product, quantity }));
-      console.log(`Added ${quantity} of ${product.name} to cart.`);
-    }
+    // if (quantity <= product.quantity && product.quantity > 0) {
+      // Array.from({ length: quantity }).forEach(element => {
+        dispatch(cartAddProduct({ ...product, cartQuantity: quantity }));
+      // });
+      // console.log(`Added ${quantity} of ${product.name} to cart.`);
+    // }
   };
   const handleShare = async () => {
     const productUrl = window.location.pathname;
@@ -51,10 +53,12 @@ const ProductActions = ({ product }) => {
   };
 
   const handleBuyNow = () => {
-    if (product.quantity > 0) {
-      dispatch(cartAddProduct({ ...product, quantity }));
+    // if (product.quantity > 0) {
+      Array.from({ length: quantity }).forEach(element => {
+        dispatch(cartAddProduct({ ...product, cartQuantity: quantity }));
+      });
       navigate("/shipping", { state: { product, quantity } });
-    }
+    // }
   };
 
   const copyToClipboard = (text) => {

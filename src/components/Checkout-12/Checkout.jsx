@@ -8,7 +8,7 @@ import CompanyInfo from '../shared/CompanyInfo';
 const Checkout = ({ children }) => {
     return (
         <div className='max-w-7xl mx-auto px-4 py-8'>
-            <Breadcrumbs />
+            {/* <Breadcrumbs /> */}
             {children}
             <CompanyInfo />
         </div>

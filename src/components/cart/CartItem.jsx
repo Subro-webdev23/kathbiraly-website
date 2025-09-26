@@ -15,7 +15,7 @@ const CartItem = ({ item, onQuantityChange, onRemove }) => {
     };
 
     const handleIncrement = () => {
-        if (item.cartQuantity < item.stock) {
+        if (item.cartQuantity < parseInt(item.quantity)) {
             dispatch(incrementQtyFromCart(item));
         }
     };
@@ -65,9 +65,9 @@ const CartItem = ({ item, onQuantityChange, onRemove }) => {
 
                         <button
                             onClick={handleIncrement}
-                            disabled={item.cartQuantity >= item.stock}
+                            disabled={item.cartQuantity >= item.quantity}
                             className={`px-3 py-1 cursor-pointer transition-colors 
-                           ${item.cartQuantity >= item.stock
+                           ${item.cartQuantity >= item.quantity
                                     ? "opacity-50 cursor-not-allowed"
                                     : "hover:bg-gray-100"
                                 }`}

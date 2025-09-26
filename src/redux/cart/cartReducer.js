@@ -58,7 +58,7 @@ function productCartAdd(products, product) {
     if (products[product.name]) {
         cartQuantity = products[product.name].cartQuantity + cartQuantity;
     }
-
+console.log(product)
     let obj = {
         [product.name]: {
             productId: product.id,
@@ -69,6 +69,7 @@ function productCartAdd(products, product) {
             image: product.image,
             stock: product.stock,
             quantity: product.quantity,
+            category: product.category?.name,
             cartQuantity
         }
     }

@@ -76,7 +76,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: "/product-details/:id",
+        path: "/product-details/:id/:category?/:name?",
         element: (
           <Checkout>
             <ProductDetails />

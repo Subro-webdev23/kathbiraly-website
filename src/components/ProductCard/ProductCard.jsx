@@ -11,7 +11,7 @@ const ProductCard = ({ item }) => {
   // console.log("ProductCard item:", item);
 
   const handleDetails = (id) => {
-    navigate(`/product-details/${id}`);
+    navigate(`/product-details/${id}/${category?.name}/${name}`);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
   const handleBuyNow = () => {
@@ -30,6 +30,7 @@ const ProductCard = ({ item }) => {
     name,
     discountPrice,
     price,
+    category,
     quantity,
     currentPrice = discountPrice ?? price,
     stock,
@@ -108,6 +109,7 @@ const ProductCard = ({ item }) => {
               </div>
               <button
                 disabled={parseInt(quantity) === 0}
+                onClick={() => handleBuyNow()}
                 className={` w-full xl:w-auto ${parseInt(quantity) === 0
                   ? "btn-disabled"
                   : "btn-primary cursor-pointer"

@@ -17,7 +17,6 @@ const OrderSummary = ({ odi, paidThrough }) => {
   const [totalCartPrice, setTotalCartPrice] = useState(0);
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(true);
-  console.log(cartProducts);
 
 
   useEffect(() => {
@@ -32,6 +31,38 @@ const OrderSummary = ({ odi, paidThrough }) => {
           (cartProducts[cartProduct].discountPrice ?? cartProducts[cartProduct].price) *
           cartProducts[cartProduct].cartQuantity
       );
+    }
+  }, [cartProducts]);
+
+  useEffect(() => {
+    if(cartProducts){
+      dataLayer.push({ ecommerce: null });
+      let items=[];
+      Object.entries(cartProducts).forEach((cartProduct, index) => {
+        let signleProduct = cartProduct[1];
+        items.push({
+            item_name     : signleProduct.name,
+            item_id       : signleProduct.productId,
+            price         : signleProduct.price,
+            discount      : signleProduct.discountPrice && signleProduct.discountPrice<signleProduct.price? signleProduct.price-signleProduct.discountPrice:0,
+            item_brand    : "",
+            item_category : signleProduct.category,
+            item_category2: "",
+            item_category3: "",
+            item_category4: "",
+            item_variant  : "",
+            item_list_name: "",  
+            item_list_id  : "", 
+            index         : 0, 
+            quantity      : signleProduct.cartQuantity,
+        })
+      })
+      dataLayer.push({
+          event    : "begin_checkout",
+          ecommerce: {
+              items: items
+          }
+      });
     }
   }, [cartProducts]);
 
