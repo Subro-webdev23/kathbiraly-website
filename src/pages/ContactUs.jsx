@@ -2,8 +2,11 @@ import { Linkedin, Mail, MapPin, MapPinCheck, Phone } from "lucide-react";
 import React, { useState } from "react";
 import { BsInstagram, BsTwitter, BsTwitterX, BsYoutube } from "react-icons/bs";
 import { CgInstagram, CgYoutube } from "react-icons/cg";
-import { FaFacebook, FaFacebookF, FaTiktok } from "react-icons/fa";
+import { FaFacebook } from "react-icons/fa";
+import { FaFacebookF, FaInstagram, FaYoutube, FaCcVisa } from "react-icons/fa";
+import { FaLinkedin, FaTiktok, FaXTwitter } from "react-icons/fa6";
 import { createContact } from "../api/contact_us";
+import Swal from "sweetalert2";
 
 const ContactUs = () => {
   const [loading, setLoading] = useState(false);
@@ -11,12 +14,14 @@ const ContactUs = () => {
   const [fieldErrors, setFieldErrors] = useState({
     fullName: "",
     email: "",
+    phone: "",
     message: "",
   });
 
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
+    phone: "",
     message: "",
   });
 
@@ -33,7 +38,7 @@ const ContactUs = () => {
     // console.log("Message sent:", formData);
     setLoading(true);
     setSuccessMsg("");
-    setFieldErrors({ fullName: "", email: "", message: "" });
+    setFieldErrors({ fullName: "", email: "", phone: "", message: "" });
 
     let errors = {};
 
@@ -46,6 +51,11 @@ const ContactUs = () => {
       errors.email = "Email is required";
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
       errors.email = "Enter a valid email";
+    }
+    if (!formData.phone.trim()) {
+      errors.phone = "Phone is required";
+    } else if (!/^(\+8801[3-9][0-9]{8}|01[3-9][0-9]{8})$/.test(formData.phone.trim())) {
+      errors.phone = "Enter a valid Bangladeshi phone number";
     }
 
     if (!formData.message.trim()) {
@@ -62,18 +72,28 @@ const ContactUs = () => {
       const response = await createContact({
         name: formData.fullName,
         email: formData.email,
+        phone: formData.phone,
         message: formData.message,
       });
-      console.log("Api Response", response);
+      // console.log("Api Response", response);
       setSuccessMsg("Message sen successfully");
 
       setTimeout(() => {
         setSuccessMsg("");
       }, 1500);
+      if (response.statusCode === 200) {
+        Swal.fire({
+          icon: "success",
+          title: "Success",
+          text: "Your message has been sent successfully!",
+          confirmButtonColor: "#f97316", // Orange color
+        });
+      }
 
       setFormData({
         fullName: "",
         email: "",
+        phone: "",
         message: "",
       });
     } catch (error) {
@@ -130,7 +150,7 @@ const ContactUs = () => {
                 name="fullName"
                 value={formData.fullName}
                 onChange={handleChange}
-                placeholder="Name"
+                placeholder="Enter your Full Name"
                 className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-orange-500 transition-colors"
               />
               {fieldErrors.fullName && (
@@ -144,19 +164,39 @@ const ContactUs = () => {
                 htmlFor="email"
                 className="block text-gray-700 font-medium mb-2"
               >
-                email:
+                Email:
               </label>
               <input
-                type="tel"
+                type="email"
                 id="email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="email"
+                placeholder="Enter your Email"
                 className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-orange-500 transition-colors"
               />
               {fieldErrors.email && (
                 <p className="text-red-500 text-sm mt-1">{fieldErrors.email}</p>
+              )}
+            </div>
+            <div>
+              <label
+                htmlFor="phone"
+                className="block text-gray-700 font-medium mb-2"
+              >
+                Phone:
+              </label>
+              <input
+                type="phone"
+                id="phone"
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
+                placeholder="Enter your phone number"
+                className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-orange-500 transition-colors"
+              />
+              {fieldErrors.phone && (
+                <p className="text-red-500 text-sm mt-1">{fieldErrors.phone}</p>
               )}
             </div>
             <div>
@@ -241,54 +281,54 @@ const ContactUs = () => {
             <h3 className="text-xl font-semibold text-gray-800 mb-4">
               Stay connected with Kathbiraly
             </h3>
-            <div className="flex space-x-4">
+            <div className="flex gap-4 mt-2">
               <a
                 href="https://web.facebook.com/kathbiralyofficialpage"
+                aria-label="Facebook"
+                className="w-9 h-9 flex items-center justify-center bg-orange-500 rounded-full hover:bg-orange-600 transition"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-600 hover:text-blue-600 transition-colors"
               >
-                <FaFacebookF size={32} />
-              </a>
-              <a
-                href="https://x.com/kathbiraly"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-600 hover:text-blue-400 transition-colors"
-              >
-                <BsTwitterX size={32} />
-              </a>
-              <a
-                href="https://www.instagram.com/kathbiraly.official/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-600 hover:text-pink-600 transition-colors"
-              >
-                <CgInstagram size={32} />
-              </a>
-              <a
-                href="https://www.youtube.com/@KathBiraly.Official"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-600 hover:text-red-600 transition-colors"
-              >
-                <CgYoutube size={32} />
+                <FaFacebookF className="text-sm" />
               </a>
               <a
                 href="https://www.linkedin.com/company/kathbiraly"
+                aria-label="Facebook"
+                className="w-9 h-9 flex items-center justify-center bg-orange-500 rounded-full hover:bg-orange-600 transition"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-600 hover:text-red-600 transition-colors"
               >
-                <Linkedin size={32} />
+                <FaLinkedin className="text-sm" />
+              </a>
+              <a
+                href="https://www.instagram.com/kathbiraly.official/"
+                aria-label="Instagram"
+                className="w-9 h-9 flex items-center justify-center bg-orange-500 rounded-full hover:bg-orange-600 transition"
+                target="_blank"
+              >
+                <FaInstagram className="text-sm" />
+              </a>
+              <a
+                href="https://www.youtube.com/@KathBiraly.Official"
+                aria-label="YouTube"
+                className="w-9 h-9 flex items-center justify-center bg-orange-500 rounded-full hover:bg-orange-600 transition"
+                target="_blank"
+              >
+                <FaYoutube className="text-sm" />
               </a>
               <a
                 href="https://www.tiktok.com/@kathbiraly.official"
+                aria-label="YouTube"
+                className="w-9 h-9 flex items-center justify-center bg-orange-500 rounded-full hover:bg-orange-600 transition"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-600 hover:text-red-600 transition-colors"
               >
-                <FaTiktok size={32} />
+                <FaTiktok className="text-sm" />
+              </a>
+              <a
+                href="https://x.com/kathbiraly"
+                aria-label="YouTube"
+                className="w-9 h-9 flex items-center justify-center bg-orange-500 rounded-full hover:bg-orange-600 transition"
+                target="_blank"
+              >
+                <FaXTwitter className="text-sm" />
               </a>
             </div>
           </div>

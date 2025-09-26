@@ -15,7 +15,7 @@ import { Link, useNavigate } from "react-router-dom";
 const BannerSlider = () => {
     const [loading, setLoading] = useState(true);
     const [slides, setSlides] = useState([]);
-    const navegate = useNavigate();
+    // const navegate = useNavigate();
 
     useEffect(() => {
         const timer = setTimeout(() => {
