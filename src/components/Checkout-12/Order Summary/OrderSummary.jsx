@@ -11,6 +11,7 @@ import {
 import domain from "../../../api/domain";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import { getFbbCookie } from "../../../api/gtagApi";
 
 const OrderSummary = ({ odi, paidThrough }) => {
   const cartProducts = useSelector((state) => state.cart.cartProducts);
@@ -35,7 +36,7 @@ const OrderSummary = ({ odi, paidThrough }) => {
   }, [cartProducts]);
 
   useEffect(() => {
-    if(cartProducts){
+    if(Object.keys(cartProducts).length && totalCartPrice){
       dataLayer.push({ ecommerce: null });
       let items=[];
       Object.entries(cartProducts).forEach((cartProduct, index) => {
@@ -59,12 +60,17 @@ const OrderSummary = ({ odi, paidThrough }) => {
       })
       dataLayer.push({
           event    : "begin_checkout",
+          currency: "BDT",
+          event_time: Math.floor(Date.now() / 1000),
+          fbp: getFbbCookie("_fbp"),
+          value: totalCartPrice,
+          external_id: null, 
           ecommerce: {
               items: items
           }
       });
     }
-  }, [cartProducts]);
+  }, [cartProducts, totalCartPrice]);
 
 
 

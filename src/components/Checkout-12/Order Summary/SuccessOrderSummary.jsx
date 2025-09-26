@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import domain from '../../../api/domain';
+import { getFbbCookie } from '../../../api/gtagApi';
 
 const SuccessOrderSummary = ({ odi, paidThrough, successData }) => {
     const [data, setData] = useState();
@@ -20,7 +21,7 @@ const SuccessOrderSummary = ({ odi, paidThrough, successData }) => {
     }, [successData]);
 
     useEffect(() => {
-        if(successData){
+        if(Object.keys(successData).length){
           dataLayer.push({ ecommerce: null });
           let items=[];
           successData?.orderProducts.forEach((orderProduct, index) => {
@@ -44,6 +45,15 @@ const SuccessOrderSummary = ({ odi, paidThrough, successData }) => {
           })
           dataLayer.push({
               event    : "purchase",
+              currency: "BDT",                          // transaction currency
+              event_time: Math.floor(Date.now() / 1000), // Unix timestamp (seconds)
+              fbp: getFbbCookie("_fbp"),                   // FB browser ID cookie
+              value: successData.totallPrice,                  // total order value
+              external_id: 10000+successData?.userId || null,            // user ID / hashed email / phone
+
+            // 🔹 Custom customer fields
+              customer_name: successData.user?.name ?? "",
+              customer_phone: successData.user?.phone ?? "",
               ecommerce: {
                     transaction_id: successData.orderId,
                     affiliation   : "",

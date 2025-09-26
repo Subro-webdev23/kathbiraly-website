@@ -40,10 +40,15 @@ const ProductDetails = () => {
   }, [id]);
 
   useEffect(() => {
-    if(signleProduct){
+    if(Object.keys(signleProduct).length){
       dataLayer.push({ ecommerce: null });
       dataLayer.push({
               event    : "view_item",
+              content_ids: [10000+signleProduct.id],
+              content_name: signleProduct.name,
+              currency: "BDT",
+              external_id: 10000+signleProduct.id,
+              value: signleProduct.discountPrice || signleProduct.price, 
               ecommerce: {
                   items: [{
                       item_name     : signleProduct.name,
