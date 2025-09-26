@@ -132,7 +132,7 @@ const ContactUs = () => {
       <div className="w-full max-w-7xl bg-white rounded-3xl shadow-xl p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row gap-8 md:gap-12">
         {/* Left Section: Send Message Form */}
         <div className="md:w-1/2">
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-gray-300 pb-2">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-orange-500 pb-2">
             Send Message
           </h2>
           <form onSubmit={handleSubmit} className="space-y-6">
@@ -237,7 +237,7 @@ const ContactUs = () => {
 
         {/* Right Section: Get In Touch */}
         <div className="md:w-1/2">
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-gray-300 pb-2">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-orange-500 pb-2">
             Get In Touch
           </h2>
           <div className="space-y-4 text-gray-700">
@@ -285,7 +285,7 @@ const ContactUs = () => {
               <a
                 href="https://web.facebook.com/kathbiralyofficialpage"
                 aria-label="Facebook"
-                className="w-9 h-9 flex items-center justify-center bg-orange-500 rounded-full hover:bg-orange-600 transition"
+                className="w-9 h-9 flex items-center justify-center bg-orange-400 rounded-full hover:bg-orange-600 transition"
                 target="_blank"
               >
                 <FaFacebookF className="text-sm" />
@@ -293,7 +293,7 @@ const ContactUs = () => {
               <a
                 href="https://www.linkedin.com/company/kathbiraly"
                 aria-label="Facebook"
-                className="w-9 h-9 flex items-center justify-center bg-orange-500 rounded-full hover:bg-orange-600 transition"
+                className="w-9 h-9 flex items-center justify-center bg-orange-400 rounded-full hover:bg-orange-600 transition"
                 target="_blank"
               >
                 <FaLinkedin className="text-sm" />
@@ -301,7 +301,7 @@ const ContactUs = () => {
               <a
                 href="https://www.instagram.com/kathbiraly.official/"
                 aria-label="Instagram"
-                className="w-9 h-9 flex items-center justify-center bg-orange-500 rounded-full hover:bg-orange-600 transition"
+                className="w-9 h-9 flex items-center justify-center bg-orange-400 rounded-full hover:bg-orange-600 transition"
                 target="_blank"
               >
                 <FaInstagram className="text-sm" />
@@ -309,7 +309,7 @@ const ContactUs = () => {
               <a
                 href="https://www.youtube.com/@KathBiraly.Official"
                 aria-label="YouTube"
-                className="w-9 h-9 flex items-center justify-center bg-orange-500 rounded-full hover:bg-orange-600 transition"
+                className="w-9 h-9 flex items-center justify-center bg-orange-400 rounded-full hover:bg-orange-600 transition"
                 target="_blank"
               >
                 <FaYoutube className="text-sm" />
@@ -317,7 +317,7 @@ const ContactUs = () => {
               <a
                 href="https://www.tiktok.com/@kathbiraly.official"
                 aria-label="YouTube"
-                className="w-9 h-9 flex items-center justify-center bg-orange-500 rounded-full hover:bg-orange-600 transition"
+                className="w-9 h-9 flex items-center justify-center bg-orange-400 rounded-full hover:bg-orange-600 transition"
                 target="_blank"
               >
                 <FaTiktok className="text-sm" />
@@ -325,7 +325,7 @@ const ContactUs = () => {
               <a
                 href="https://x.com/kathbiraly"
                 aria-label="YouTube"
-                className="w-9 h-9 flex items-center justify-center bg-orange-500 rounded-full hover:bg-orange-600 transition"
+                className="w-9 h-9 flex items-center justify-center bg-orange-400 rounded-full hover:bg-orange-600 transition"
                 target="_blank"
               >
                 <FaXTwitter className="text-sm" />

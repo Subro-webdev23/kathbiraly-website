@@ -63,7 +63,7 @@ const SimilarProducts = ({ category }) => {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 justify-center">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-5 justify-center">
         {similarProducts.map((item) => (
           <div key={item.id} className="">
             <ProductCard item={item} />
