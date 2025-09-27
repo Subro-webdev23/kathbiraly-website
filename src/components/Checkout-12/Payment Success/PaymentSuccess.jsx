@@ -35,6 +35,7 @@ const PaymentSuccess = () => {
         <NewPopup
           setIsPopupVisible={setIsPopupVisible}
           data={discountProduct}
+          successData={successData}
         />
       )}
       <div className="flex flex-col lg:flex-row bg-white rounded-lg w-full">

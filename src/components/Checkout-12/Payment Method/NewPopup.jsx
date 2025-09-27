@@ -2,7 +2,7 @@ import { Link, X } from "lucide-react";
 import React from "react";
 import domain from "../../../api/domain";
 
-const NewPopup = ({ data, setIsPopupVisible }) => {
+const NewPopup = ({ data, setIsPopupVisible, successData }) => {
   if (!data || !data.CheckoutDiscountProduct) {
     setIsPopupVisible(false);
     return null; // Don't render the popup if there's no discount product
@@ -10,10 +10,9 @@ const NewPopup = ({ data, setIsPopupVisible }) => {
   const onClose = () => {
     setIsPopupVisible(false);
   };
-  // console.log("Popup data:", data);
   // console.log("Popup domain:", domain);
   const handleCheckoutProduct = () => {
-    window.location.href = `/product-details/${data?.CheckoutDiscountProduct.id}/checkout-discount/${data?.CheckoutDiscountProduct.name}/?order=${data.order_id}`;
+    window.location.href = `/product-details/${data?.CheckoutDiscountProduct.id}/checkout-discount/${data?.CheckoutDiscountProduct.name}/?order=${successData.orderId}`;
   };
 
   return (
