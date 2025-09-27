@@ -117,7 +117,7 @@ const Shipping = () => {
     };
     createOrder(data)
       .then((res) => {
-        console.log("data for pupup", res.data);
+        // console.log("data for pupup", res.data);
 
         if (res.statusCode === 200) {
           setSuccessData(res.data);

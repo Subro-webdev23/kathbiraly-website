@@ -11,7 +11,7 @@ import {
 import domain from "../../../api/domain";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
-import { getFbbCookie } from "../../../api/gtagApi";
+import { getBrowserIp, getFbbCookie } from "../../../api/gtagApi";
 
 const OrderSummary = ({ odi, paidThrough }) => {
   const cartProducts = useSelector((state) => state.cart.cartProducts);
@@ -64,7 +64,7 @@ const OrderSummary = ({ odi, paidThrough }) => {
           event_time: Math.floor(Date.now() / 1000),
           fbp: getFbbCookie("_fbp"),
           value: totalCartPrice,
-          external_id: null, 
+          external_id: getBrowserIp(), 
           ecommerce: {
               items: items
           }
