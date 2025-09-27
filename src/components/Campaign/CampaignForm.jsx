@@ -27,14 +27,19 @@ const CampaignForm = () => {
     fetchCampaignsPopup();
   }, []);
 
-  const fullImageUrl = campaigns[0]?.campaignProducts?.[0]?.product
-    ?.CheckoutDiscountImage
-    ? `http://18.141.225.53:3000/${campaigns[0].campaignProducts[0].product.CheckoutDiscountImage}`
+  const lastCampaign =
+    campaigns.length > 0 ? campaigns[campaigns.length - 1] : null;
+
+  // const fullImageUrl = campaigns[0]?.campaignProducts?.[0]?.product
+  //   ?.CheckoutDiscountImage
+  //   ? `http://18.141.225.53:3000/${campaigns[0].campaignProducts[0].product.CheckoutDiscountImage}`
+  //   : null;
+
+  const fullImageUrl = lastCampaign?.checkoutImage
+    ? `http://18.141.225.53:3000/${lastCampaign.checkoutImage}`
     : null;
 
-  // console.log("fullImageUrl", fullImageUrl); //
-
-  const productId = campaigns[0]?.campaignProducts[0].productId;
+  const productId = lastCampaign?.campaignProducts[0].productId;
   // const products = campaigns[]?.campaignProducts || [];
 
   console.log("productId d", productId);
@@ -96,7 +101,7 @@ const CampaignForm = () => {
       <img 
         src="${fullImageUrl || "fallback-image.jpg"}"
          onclick="handleImageClick()"
-        style="width:100%;  display:block; margin:0;height: 400px; object-fit: cover; border-radius: 0 0 5px 5px; "
+        style="width:500px;  display:block; margin:0;height: 400px; object-fit: cover; border-radius: 0 0 5px 5px; "
       />
 
       <!-- Buttons -->
@@ -122,8 +127,8 @@ const CampaignForm = () => {
           const closeBtn = document.querySelector(".swal2-close");
           if (closeBtn) {
             closeBtn.style.position = "absolute";
-            closeBtn.style.top = "-10px";
-            closeBtn.style.right = "-10px";
+            closeBtn.style.top = "5px";
+            closeBtn.style.right = "5px";
             closeBtn.style.background = "#fff";
             closeBtn.style.borderRadius = "50%";
             closeBtn.style.width = "40px";
