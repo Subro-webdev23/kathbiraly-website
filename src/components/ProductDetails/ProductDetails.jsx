@@ -7,24 +7,26 @@ import ProductImage from "./Product Image/ProductImage";
 import ProductActions from "./Product Actions/ProductActions";
 import ProductOverview from "./Product Overview/ProductOverview";
 import SimilarProducts from "./Similar Products/SimilarProducts";
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import CompanyInfo from "../shared/CompanyInfo";
 import { getSingleProduct } from "../../api/productApi";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import Breadcrumbs from "../Breadcrumbs/Breadcrumbs";
-import { dataLayer } from "../../api/gtagApi";
+import { dataLayer, getBrowserIp } from "../../api/gtagApi";
 
 const ProductDetails = () => {
   const { id } = useParams();
+  const [searchParams] = useSearchParams();
 
   const [signleProduct, setSignleProduct] = useState({});
   const [loading, setLoading] = useState(false);
+  const order = searchParams.get("order");
 
   useEffect(() => {
     if (id) {
       setLoading(true);
-      getSingleProduct(id)
+      getSingleProduct(id, order)
         .then((data) => {
           // console.log(data, 'single product');
 
@@ -40,29 +42,60 @@ const ProductDetails = () => {
   }, [id]);
 
   useEffect(() => {
-    if (signleProduct) {
+// <<<<<<< skeleton
+//     if (signleProduct) {
+//       dataLayer.push({ ecommerce: null });
+//       dataLayer.push({
+//         event: "view_item",
+//         ecommerce: {
+//           items: [{
+//             item_name: signleProduct.name,
+//             item_id: signleProduct.id,
+//             price: signleProduct.price,
+//             discount: signleProduct.discountPrice && signleProduct.discountPrice < signleProduct.price ? signleProduct.price - signleProduct.discountPrice : 0,
+//             item_brand: "",
+//             item_category: signleProduct?.category?.name ?? "",
+//             item_category2: "",
+//             item_category3: "",
+//             item_category4: "",
+//             item_variant: "",
+//             item_list_name: "",
+//             item_list_id: "",
+//             index: 0,
+//             quantity: 1,
+//           }]
+//         }
+//       });
+// =======
+    if(Object.keys(signleProduct).length){
       dataLayer.push({ ecommerce: null });
       dataLayer.push({
-        event: "view_item",
-        ecommerce: {
-          items: [{
-            item_name: signleProduct.name,
-            item_id: signleProduct.id,
-            price: signleProduct.price,
-            discount: signleProduct.discountPrice && signleProduct.discountPrice < signleProduct.price ? signleProduct.price - signleProduct.discountPrice : 0,
-            item_brand: "",
-            item_category: signleProduct?.category?.name ?? "",
-            item_category2: "",
-            item_category3: "",
-            item_category4: "",
-            item_variant: "",
-            item_list_name: "",
-            item_list_id: "",
-            index: 0,
-            quantity: 1,
-          }]
-        }
-      });
+              event    : "view_item",
+              content_ids: [10000+signleProduct.id],
+              content_name: signleProduct.name,
+              currency: "BDT",
+              external_id: getBrowserIp(),
+              value: signleProduct.discountPrice || signleProduct.price, 
+              ecommerce: {
+                  items: [{
+                      item_name     : signleProduct.name,
+                      item_id       : signleProduct.id,
+                      price         : signleProduct.price,
+                      discount      : signleProduct.discountPrice && signleProduct.discountPrice<signleProduct.price? signleProduct.price-signleProduct.discountPrice:0,
+                      item_brand    : "",
+                      item_category : signleProduct?.category?.name ?? "",
+                      item_category2: "",
+                      item_category3: "",
+                      item_category4: "",
+                      item_variant  : "",
+                      item_list_name: "",  
+                      item_list_id  : "", 
+                      index         : 0, 
+                      quantity      : 1,
+                  }]
+              }
+        });
+//  main
     }
 
   }, [signleProduct]);

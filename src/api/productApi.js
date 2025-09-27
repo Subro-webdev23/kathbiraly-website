@@ -10,8 +10,9 @@ export const getProducts = async () => {
   return response.data;
 };
 
-export const getSingleProduct = async (id) => {
-  const response = await api.get("/products/" + id);
+export const getSingleProduct = async (id, order = null) => {
+  let orderString = order ? "/products/" + id + "/?order="+ order : "/products/" + id ;
+  const response = await api.get(orderString);
   return response.data;
 };
 export const getComboProducts = async () => {

@@ -38,6 +38,7 @@ const Shipping = () => {
         productIds.push({
           id: cartProducts[cartProduct].productId,
           quantity: cartProducts[cartProduct].cartQuantity,
+          order_id: cartProducts[cartProduct]?.order_id,
         });
       }
       setLoading(false);
@@ -117,7 +118,7 @@ const Shipping = () => {
     };
     createOrder(data)
       .then((res) => {
-        console.log("data for pupup", res.data);
+        // console.log("data for pupup", res.data);
 
         if (res.statusCode === 200) {
           setSuccessData(res.data);
