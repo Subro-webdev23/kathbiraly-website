@@ -18,9 +18,9 @@ const PaymentSuccess = () => {
 
     for (const orderProduct of successData?.orderProducts || []) {
       if (orderProduct?.product?.CheckoutDiscountProduct) {
-        console.log("Product in order:", orderProduct);
+        // console.log("Product in order:", orderProduct);
         setDiscountProduct(orderProduct?.product);
-        console.log("data for popup", orderProduct?.product);
+        // console.log("data for popup", orderProduct?.product);
 
         setIsPopupVisible(true);
         break;

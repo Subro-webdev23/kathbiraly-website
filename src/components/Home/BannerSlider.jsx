@@ -15,7 +15,7 @@ import { Link, useNavigate } from "react-router-dom";
 const BannerSlider = () => {
     const [loading, setLoading] = useState(true);
     const [slides, setSlides] = useState([]);
-    const navegate = useNavigate();
+    // const navegate = useNavigate();
 
     useEffect(() => {
         const timer = setTimeout(() => {
@@ -31,7 +31,19 @@ const BannerSlider = () => {
                     image: image2,
                     alt: "Masic Brhush",
                     link: "https://kathbiraly.com/product-details/3"
-                }
+                },
+                {
+                    id: 3,
+                    image: image1,
+                    alt: "Grinder Machine",
+                    link: "https://kathbiraly.com/product-details/4"
+                },
+                {
+                    id: 4,
+                    image: image2,
+                    alt: "Masic Brhush",
+                    link: "https://kathbiraly.com/product-details/3"
+                },
             ];
             setSlides(fetchedSlides);
             setLoading(false);
@@ -46,7 +58,7 @@ const BannerSlider = () => {
         <div className="max-w-7xl mx-auto">
             <div className="relative w-full max-w-full overflow-hidden py-3 md:py-5 px-2 md:px-15">
                 <Swiper
-                    modules={[Autoplay, Navigation]}
+                    modules={[Autoplay, Navigation, Pagination]}
                     loop={true}
                     autoplay={{
                         delay: 3000,
@@ -75,8 +87,9 @@ const BannerSlider = () => {
                         ))
                         : slides.map((s) => (
                             <SwiperSlide key={s.id}>
-                                <button onClick={() => handleJackpot(s.link)} className="rounded-xl cursor-pointer overflow-hidden shadow-lg p-2 md:p-3 border-2 border-dashed border-amber-500">
+                                <button className="rounded-xl cursor-pointer overflow-hidden shadow-lg p-2 md:p-3 border-2 border-dashed border-amber-500">
                                     <img
+                                        onClick={() => handleJackpot(s.link)}
                                         src={s.image}
                                         alt={s.alt}
                                         className="w-full h-[100px] md:h-[130px] object-fill md:object-cover block rounded-xl"

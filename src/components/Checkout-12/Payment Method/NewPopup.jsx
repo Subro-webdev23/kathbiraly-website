@@ -10,10 +10,10 @@ const NewPopup = ({ data, setIsPopupVisible }) => {
   const onClose = () => {
     setIsPopupVisible(false);
   };
-  console.log("Popup data:", data);
-  console.log("Popup domain:", domain);
+  // console.log("Popup data:", data);
+  // console.log("Popup domain:", domain);
   const handleCheckoutProduct = () => {
-    window.location.href = `/product-details/${data?.CheckoutDiscountProduct.id}`;
+    window.location.href = `/product-details/${data?.CheckoutDiscountProduct.id}/checkout-discount/${data?.CheckoutDiscountProduct.name}/?order=${data.order_id}`;
   };
 
   return (

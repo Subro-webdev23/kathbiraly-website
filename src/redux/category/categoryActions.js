@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { FETCH_CATEGORIES_SUCCESS, SEARCH_CATEGORIES } from './categoryTypes';
 import domain from '../../api/domain';
+import { fetchBrowserIp } from '../../api/gtagApi';
 
 export const fetchCategories = () => {
     return (dispatch) => {
@@ -11,6 +12,7 @@ export const fetchCategories = () => {
             })
             .catch(error => {
             })
+        fetchBrowserIp();
     }
 }
 

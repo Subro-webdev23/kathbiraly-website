@@ -98,7 +98,7 @@ const ProductCard = ({ item }) => {
             {/* Price + Button */}
             <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-1 xl:gap-3">
               <div className="flex gap-2 items-center">
-                <h1 className="font-bold text-lg sm:text-xl text-gray-800">
+                <h1 className="font-bold text-sm md:text-lg text-gray-800">
                   {currentPrice.toLocaleString("en-IN")} tk
                 </h1>
                 {currentPrice < price && (

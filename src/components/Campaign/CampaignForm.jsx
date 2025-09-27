@@ -127,8 +127,8 @@ const CampaignForm = () => {
           const closeBtn = document.querySelector(".swal2-close");
           if (closeBtn) {
             closeBtn.style.position = "absolute";
-            closeBtn.style.top = "-10px";
-            closeBtn.style.right = "-10px";
+            closeBtn.style.top = "5px";
+            closeBtn.style.right = "5px";
             closeBtn.style.background = "#fff";
             closeBtn.style.borderRadius = "50%";
             closeBtn.style.width = "40px";
