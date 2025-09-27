@@ -2,8 +2,9 @@ import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import { createCampaign } from "../../api/campaign";
 import { campaignsData } from "../../api/campaignPopup";
+import domain from "../../api/domain";
 
-const CampaignForm = () => {
+const CampaignForm = ({campaigns}) => {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -11,38 +12,25 @@ const CampaignForm = () => {
   const [trips, setTrips] = useState("");
   const [phoneError, setPhoneError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [campaigns, setCampaigns] = useState([]);
 
   // campaignsPopup data
-  useEffect(() => {
-    const fetchCampaignsPopup = async () => {
-      try {
-        const res = await campaignsData(); // API call
-        console.log("API Response:", res);
-        setCampaigns(res.data); //
-      } catch (error) {
-        console.error("Error fetching campaigns:", error);
-      }
-    };
-    fetchCampaignsPopup();
-  }, []);
+  
 
-  const lastCampaign =
-    campaigns.length > 0 ? campaigns[campaigns.length - 1] : null;
+  // const lastCampaign =
+  //   campaigns.length > 0 ? campaigns[campaigns.length - 1] : null;
 
   // const fullImageUrl = campaigns[0]?.campaignProducts?.[0]?.product
   //   ?.CheckoutDiscountImage
   //   ? `http://18.141.225.53:3000/${campaigns[0].campaignProducts[0].product.CheckoutDiscountImage}`
   //   : null;
 
-  const fullImageUrl = lastCampaign?.checkoutImage
-    ? `http://18.141.225.53:3000/${lastCampaign.checkoutImage}`
+  const fullImageUrl = campaigns?.checkoutImage
+    ? `${domain}/${campaigns.checkoutImage}`
     : null;
-
-  const productId = lastCampaign?.campaignProducts[0].productId;
+  const productId = campaigns?.campaignProducts? campaigns?.campaignProducts[0].productId : null;
   // const products = campaigns[]?.campaignProducts || [];
 
-  console.log("productId d", productId);
+  // console.log("productId d", productId);
   const handleBuyNowClick = () => {
     if (productId) {
       window.location.href = `/product-details/${productId}`;

@@ -3,15 +3,24 @@ import ProductCard from "../ProductCard/ProductCard";
 import { Link } from "react-router-dom";
 import { getCategoryMen } from "../../api/categoryApi";
 
-const OfferProduct = () => {
+const OfferProduct = ({campaigns}) => {
   const [products, setProducts] = useState([]);
-  useEffect(() => {
-    getCategoryMen().then((data) => {
-      // console.log(data.data);
+  // useEffect(() => {
+  //   getCategoryMen().then((data) => {
+  //     // console.log(data.data);
 
-      setProducts(data.data.slice(0, 4));
-    });
-  }, []);
+  //     setProducts(data.data.slice(0, 4));
+  //   });
+  // }, []);
+
+  useEffect(() => {
+    if(!Object.keys(campaigns).length) return;
+    let prod=[];
+    campaigns?.campaignProducts?.map(camProduct=>{
+      prod.push(camProduct.product)
+    })
+    setProducts(prod)
+  }, [campaigns]);
   return (
     <div className="container mx-auto my-10 flex flex-col py-10 ">
       <div className="flex flex-col items-center md:flex-row md:justify-between md:items-center mb-5">
