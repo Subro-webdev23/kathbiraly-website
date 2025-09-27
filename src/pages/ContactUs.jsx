@@ -124,9 +124,7 @@ const ContactUs = () => {
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         ></iframe>
-        {/* <a href={`https://www.google.com/maps/search/?api=1&query=${mapCoordinates.lat},${mapCoordinates.lng}`} target="_blank" rel="noopener noreferrer" className="block text-center text-blue-600 hover:underline py-2">
-                    View larger map
-                </a> */}
+
       </div>
 
       <div className="w-full max-w-7xl bg-white rounded-3xl shadow-xl p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row gap-8 md:gap-12">
@@ -224,11 +222,7 @@ const ContactUs = () => {
             <button type="submit" className="btn-primary w-full">
               {loading ? "Sending..." : "Send Message"}
             </button>
-            {/* {successMsg && <p className="text-green-600">{successMsg}</p>}
-            {errorMsg && <p className="text-red-600">{errorMsg}</p>} */}
-            {/* ✅ Error message */}
 
-            {/* ✅ Success message */}
             {successMsg && (
               <p className="text-green-600 text-sm font-medium">{successMsg}</p>
             )}
@@ -269,7 +263,7 @@ const ContactUs = () => {
               />
               <strong className="block">Email Address:</strong>{" "}
               <a
-                href="mailto:info@kathbiraly.com"
+                href="mailto: info@kathbiraly.com"
                 className="text-blue-600 hover:underline"
               >
                 info@kathbiraly.com
