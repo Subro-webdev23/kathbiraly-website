@@ -22,12 +22,12 @@ const OfferProduct = ({campaigns}) => {
     setProducts(prod)
   }, [campaigns]);
   return (
-    <div className="container mx-auto my-10 flex flex-col py-10 ">
+    <div className="container my-10 flex flex-col py-10 ">
       <div className="flex flex-col items-center md:flex-row md:justify-between md:items-center mb-5">
         <h2 className="text-xl lg:text-3xl mb-5 font-semibold">
           Offer Collection
         </h2>
-        <Link to={"/products?category=men"} className="btn-secondary">
+        <Link to={"/products"} className="btn-secondary">
           View All
         </Link>
       </div>
