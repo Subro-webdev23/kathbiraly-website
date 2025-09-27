@@ -17,6 +17,7 @@ import { dataLayer, getBrowserIp } from "../../api/gtagApi";
 
 const ProductDetails = () => {
   const { id } = useParams();
+  const [searchParams] = useSearchParams();
 
   const [signleProduct, setSignleProduct] = useState({});
   const [loading, setLoading] = useState(false);
