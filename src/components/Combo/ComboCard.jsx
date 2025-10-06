@@ -49,7 +49,7 @@ const ComboCard = ({ item }) => {
                 <img
                     src={`${domain}/${image}`}
                     alt={name}
-                    className="w-full h-48 object-cover  group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-65 object-cover  group-hover:scale-105 transition-transform duration-300"
                 />
             </div>
 
