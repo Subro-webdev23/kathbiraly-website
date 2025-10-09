@@ -4,7 +4,7 @@ import { createCampaign } from "../../api/campaign";
 import { campaignsData } from "../../api/campaignPopup";
 import domain from "../../api/domain";
 
-const CampaignForm = ({campaigns}) => {
+const CampaignForm = ({ campaigns }) => {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -14,7 +14,7 @@ const CampaignForm = ({campaigns}) => {
   const [loading, setLoading] = useState(false);
 
   // campaignsPopup data
-  
+
 
   // const lastCampaign =
   //   campaigns.length > 0 ? campaigns[campaigns.length - 1] : null;
@@ -27,7 +27,7 @@ const CampaignForm = ({campaigns}) => {
   const fullImageUrl = campaigns?.checkoutImage
     ? `${domain}/${campaigns.checkoutImage}`
     : null;
-  const productId = campaigns?.campaignProducts? campaigns?.campaignProducts[0].productId : null;
+  const productId = campaigns?.campaignProducts ? campaigns?.campaignProducts[0].productId : null;
   // const products = campaigns[]?.campaignProducts || [];
 
   // console.log("productId d", productId);
@@ -164,7 +164,7 @@ const CampaignForm = ({campaigns}) => {
       {/* Left Section: Send Message Form */}
       <div className="w-full md:w-1/2">
         <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-gray-300 pb-2 text-center">
-          You are Smart Lady
+          You Are A Smart Lady
         </h2>
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
