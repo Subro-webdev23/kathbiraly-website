@@ -8,8 +8,8 @@ const CompanyInfo = () => {
             <div className="md:grid space-y-2 text-center grid-cols-4 gap-4">
                 <CompanyInfoCard
                     icon={LuFileBox}
-                    text="All Bangladesh Cash On Delivary (COD)"
-                    desc="All Bangladesh Cash On Delivary (COD)"
+                    text="All Bangladesh Cash On Delivery (COD)"
+                    desc="All Bangladesh Cash On Delivery (COD)"
                 />
                 <CompanyInfoCard
                     icon={LuSendToBack}
@@ -18,7 +18,7 @@ const CompanyInfo = () => {
                 />
                 <CompanyInfoCard
                     icon={LuShieldCheck}
-                    text="Secure Paymant System"
+                    text="Secure Payment System"
                     desc="Our Payment System Is Secure And Easy"
                 />
                 <CompanyInfoCard
