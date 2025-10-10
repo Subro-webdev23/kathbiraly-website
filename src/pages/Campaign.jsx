@@ -22,7 +22,6 @@ const Campaign = () => {
       };
       fetchCampaignsPopup();
     }, []);
-console.log(campaigns)
   return (
     <div>
       <CampaignForm campaigns={campaigns}/>

@@ -69,6 +69,7 @@ function productCartAdd(products, product) {
             stock: product.stock,
             quantity: product.quantity,
             order_id: product?.order_id,
+            campaign_id: product?.campaign_id,
             category: product.category?.name,
             cartQuantity
         }

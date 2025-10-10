@@ -10,7 +10,7 @@ const SuccessPopup = ({ data }) => {
   const handleCheckoutProduct = () => {
     console.log("Checkout Product ID:", data?.orderProducts[0]?.productId);
 
-    window.location.href = `/product-details/${data?.orderProducts[0]?.productId}`;
+    navigate(`/product-details/${data?.orderProducts[0]?.productId}`);
   };
   const name = data?.product?.name || "Product";
   const image = data?.orderProducts[0]?.product?.CheckoutDiscountImage;
