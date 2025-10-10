@@ -20,6 +20,7 @@ import TermsCondition from "../pages/TermsConditions";
 import DeliveryPolicy from "../pages/DeliveryPolicy";
 import CampaignForm from "../pages/Campaign";
 import Combo from "../pages/Combo";
+import ProductNotFound from "../pages/ProductNotFound";
 
 const router = createBrowserRouter([
   {
@@ -122,6 +123,10 @@ const router = createBrowserRouter([
       {
         path: "/combo-products",
         element: <Combo />
+      },
+      {
+        path: "/not-found",
+        element: <ProductNotFound />,
       }
     ],
   },

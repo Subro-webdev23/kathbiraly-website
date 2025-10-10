@@ -4,7 +4,7 @@ import { createCampaign } from "../../api/campaign";
 import { campaignsData } from "../../api/campaignPopup";
 import domain from "../../api/domain";
 
-const CampaignForm = ({campaigns}) => {
+const CampaignForm = ({ campaigns }) => {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -14,7 +14,7 @@ const CampaignForm = ({campaigns}) => {
   const [loading, setLoading] = useState(false);
 
   // campaignsPopup data
-  
+
 
   // const lastCampaign =
   //   campaigns.length > 0 ? campaigns[campaigns.length - 1] : null;
@@ -27,7 +27,7 @@ const CampaignForm = ({campaigns}) => {
   const fullImageUrl = campaigns?.checkoutImage
     ? `${domain}/${campaigns.checkoutImage}`
     : null;
-  const productId = campaigns?.campaignProducts? campaigns?.campaignProducts[0].productId : null;
+  const productId = campaigns?.campaignProducts ? campaigns?.campaignProducts[0].productId : null;
   // const products = campaigns[]?.campaignProducts || [];
 
   // console.log("productId d", productId);

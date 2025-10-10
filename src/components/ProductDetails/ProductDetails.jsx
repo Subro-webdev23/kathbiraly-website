@@ -7,7 +7,7 @@ import ProductImage from "./Product Image/ProductImage";
 import ProductActions from "./Product Actions/ProductActions";
 import ProductOverview from "./Product Overview/ProductOverview";
 import SimilarProducts from "./Similar Products/SimilarProducts";
-import { useParams, useSearchParams } from "react-router-dom";
+import { Navigate, useParams, useSearchParams } from "react-router-dom";
 import CompanyInfo from "../shared/CompanyInfo";
 import { getSingleProduct } from "../../api/productApi";
 import Skeleton from "react-loading-skeleton";
@@ -23,6 +23,7 @@ const ProductDetails = () => {
   const [loading, setLoading] = useState(false);
   const order = searchParams.get("order");
   const campaign = searchParams.get("campaign");
+  console.log("signleP", signleProduct);
 
   useEffect(() => {
     if (id) {
@@ -43,64 +44,71 @@ const ProductDetails = () => {
   }, [id]);
 
   useEffect(() => {
-// <<<<<<< skeleton
-//     if (signleProduct) {
-//       dataLayer.push({ ecommerce: null });
-//       dataLayer.push({
-//         event: "view_item",
-//         ecommerce: {
-//           items: [{
-//             item_name: signleProduct.name,
-//             item_id: signleProduct.id,
-//             price: signleProduct.price,
-//             discount: signleProduct.discountPrice && signleProduct.discountPrice < signleProduct.price ? signleProduct.price - signleProduct.discountPrice : 0,
-//             item_brand: "",
-//             item_category: signleProduct?.category?.name ?? "",
-//             item_category2: "",
-//             item_category3: "",
-//             item_category4: "",
-//             item_variant: "",
-//             item_list_name: "",
-//             item_list_id: "",
-//             index: 0,
-//             quantity: 1,
-//           }]
-//         }
-//       });
-// =======
-    if(Object.keys(signleProduct).length){
+    // <<<<<<< skeleton
+    //     if (signleProduct) {
+    //       dataLayer.push({ ecommerce: null });
+    //       dataLayer.push({
+    //         event: "view_item",
+    //         ecommerce: {
+    //           items: [{
+    //             item_name: signleProduct.name,
+    //             item_id: signleProduct.id,
+    //             price: signleProduct.price,
+    //             discount: signleProduct.discountPrice && signleProduct.discountPrice < signleProduct.price ? signleProduct.price - signleProduct.discountPrice : 0,
+    //             item_brand: "",
+    //             item_category: signleProduct?.category?.name ?? "",
+    //             item_category2: "",
+    //             item_category3: "",
+    //             item_category4: "",
+    //             item_variant: "",
+    //             item_list_name: "",
+    //             item_list_id: "",
+    //             index: 0,
+    //             quantity: 1,
+    //           }]
+    //         }
+    //       });
+    // =======
+    if (Object.keys(signleProduct).length) {
       dataLayer.push({ ecommerce: null });
       dataLayer.push({
-              event    : "view_item",
-              content_ids: [10000+signleProduct.id],
-              content_name: signleProduct.name,
-              currency: "BDT",
-              external_id: getBrowserIp(),
-              value: signleProduct.discountPrice || signleProduct.price, 
-              ecommerce: {
-                  items: [{
-                      item_name     : signleProduct.name,
-                      item_id       : signleProduct.id,
-                      price         : signleProduct.price,
-                      discount      : signleProduct.discountPrice && signleProduct.discountPrice<signleProduct.price? signleProduct.price-signleProduct.discountPrice:0,
-                      item_brand    : "",
-                      item_category : signleProduct?.category?.name ?? "",
-                      item_category2: "",
-                      item_category3: "",
-                      item_category4: "",
-                      item_variant  : "",
-                      item_list_name: "",  
-                      item_list_id  : "", 
-                      index         : 0, 
-                      quantity      : 1,
-                  }]
-              }
-        });
-//  main
+        event: "view_item",
+        content_ids: [10000 + signleProduct.id],
+        content_name: signleProduct.name,
+        currency: "BDT",
+        external_id: getBrowserIp(),
+        value: signleProduct.discountPrice || signleProduct.price,
+        ecommerce: {
+          items: [{
+            item_name: signleProduct.name,
+            item_id: signleProduct.id,
+            price: signleProduct.price,
+            discount: signleProduct.discountPrice && signleProduct.discountPrice < signleProduct.price ? signleProduct.price - signleProduct.discountPrice : 0,
+            item_brand: "",
+            item_category: signleProduct?.category?.name ?? "",
+            item_category2: "",
+            item_category3: "",
+            item_category4: "",
+            item_variant: "",
+            item_list_name: "",
+            item_list_id: "",
+            index: 0,
+            quantity: 1,
+          }]
+        }
+      });
+      //  main
     }
 
   }, [signleProduct]);
 
+  if (Object.keys(signleProduct).length && !signleProduct.id) {
+    return <Navigate to="/not-found" replace />;
+  }
+
+  // if (isNaN(Number(id))) {
+  //   return <Navigate to="/not-found" replace />;
+  // }
   return (
     <div className=" max-w-7xl mx-auto bg-white ">
       <Breadcrumbs product={signleProduct} />
