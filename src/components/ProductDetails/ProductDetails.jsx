@@ -22,11 +22,12 @@ const ProductDetails = () => {
   const [signleProduct, setSignleProduct] = useState({});
   const [loading, setLoading] = useState(false);
   const order = searchParams.get("order");
+  const campaign = searchParams.get("campaign");
 
   useEffect(() => {
     if (id) {
       setLoading(true);
-      getSingleProduct(id, order)
+      getSingleProduct(id, order, campaign)
         .then((data) => {
           // console.log(data, 'single product');
 

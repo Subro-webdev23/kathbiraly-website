@@ -39,6 +39,7 @@ const Shipping = () => {
           id: cartProducts[cartProduct].productId,
           quantity: cartProducts[cartProduct].cartQuantity,
           order_id: cartProducts[cartProduct]?.order_id,
+          campaign_id: cartProducts[cartProduct]?.campaign_id,
         });
       }
       setLoading(false);

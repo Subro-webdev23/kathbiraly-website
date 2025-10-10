@@ -10,8 +10,11 @@ export const getProducts = async () => {
   return response.data;
 };
 
-export const getSingleProduct = async (id, order = null) => {
-  let orderString = order ? "/products/" + id + "/?order="+ order : "/products/" + id ;
+export const getSingleProduct = async (id, order = null, campaign = null) => {
+  let productUrl = "/products/" + id;
+  let orderString = '';
+  orderString = order ?  productUrl + "/?order="+ order : productUrl ;
+  orderString = campaign ?  productUrl + "/?campaign="+ campaign : productUrl ;
   const response = await api.get(orderString);
   return response.data;
 };

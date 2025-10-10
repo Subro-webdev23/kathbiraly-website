@@ -33,7 +33,7 @@ const CampaignForm = ({ campaigns }) => {
   // console.log("productId d", productId);
   const handleBuyNowClick = () => {
     if (productId) {
-      window.location.href = `/product-details/${campaigns.checkoutProductId}`;
+      window.location.href = `/product-details/${campaigns.checkoutProductId}/campaign/${campaigns.name}/?campaign=${campaigns.id}`;
     } else {
       console.error("Product ID not found!");
     }
