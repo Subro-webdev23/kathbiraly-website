@@ -17,7 +17,9 @@ const PaymentSuccess = () => {
     // console.log("Success Data in useEffect:", successData);
 
     for (const orderProduct of successData?.orderProducts || []) {
-      if (orderProduct?.product?.CheckoutDiscountProduct) {
+      console.log("ss", orderProduct?.product?.CheckoutDiscountProduct);
+
+      if (!orderProduct?.product?.CheckoutDiscountProduct?.deletedAt) {
         // console.log("Product in order:", orderProduct);
         setDiscountProduct(orderProduct?.product);
         // console.log("data for popup", orderProduct?.product);
