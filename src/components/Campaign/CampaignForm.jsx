@@ -89,7 +89,7 @@ const CampaignForm = ({campaigns}) => {
       <img 
         src="${fullImageUrl || "fallback-image.jpg"}"
          onclick="handleImageClick()"
-        style="width:500px;  display:block; margin:0;height: 400px; object-fit: cover; border-radius: 0 0 5px 5px; "
+        style="width:500px;  display:block; margin:0;height: auto; object-fit: cover; "
       />
 
       <!-- Buttons -->
@@ -166,6 +166,7 @@ const CampaignForm = ({campaigns}) => {
         <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-gray-300 pb-2 text-center">
           You Are A Smart Lady
         </h2>
+        <span className=""></span>
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
             <label
