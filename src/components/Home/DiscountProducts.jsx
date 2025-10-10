@@ -32,7 +32,7 @@ const DiscountProducts = () => {
     return (
         // protom line e items-center hobe 
         <>
-            {discountPercent &&
+            {discountPercent!=0 &&
                 <div className="container mx-auto  flex flex-col py-2 md:py-5 ">
                     <div className="flex flex-col items-center md:flex-row md:justify-between md:items-center">
                         <h2 className="text-xl lg:text-3xl my-3 md:my-5">🔥  Upto <span className="text-amber-500 font-bold">{discountPercent}% Discount</span></h2>
