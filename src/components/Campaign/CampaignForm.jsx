@@ -164,7 +164,7 @@ const CampaignForm = ({campaigns}) => {
       {/* Left Section: Send Message Form */}
       <div className="w-full md:w-1/2">
         <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-gray-300 pb-2 text-center">
-          You are Smart Lady
+          You Are A Smart Lady
         </h2>
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
