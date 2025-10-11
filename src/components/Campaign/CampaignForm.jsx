@@ -40,7 +40,7 @@ const CampaignForm = ({ campaigns }) => {
   };
 
   const validatePhone = (value) => {
-    const phoneRegex = /^01[0-9]{9}$/;
+    const phoneRegex = /^(01|০১)(\d|[০-৯]){9}$/;
     setPhone(value);
     if (!phoneRegex.test(value)) {
       setPhoneError("Please enter a valid Bangladeshi phone number");
@@ -164,7 +164,7 @@ const CampaignForm = ({ campaigns }) => {
       {/* Left Section: Send Message Form */}
       <div className="w-full md:w-1/2">
         <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-gray-300 pb-2 text-center">
-          You Are A Smart Lady
+          Smart Kitchen Tips & Tricks.
         </h2>
         <span className=""></span>
         <form onSubmit={handleSubmit} className="space-y-6">

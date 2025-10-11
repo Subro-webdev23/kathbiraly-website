@@ -2,12 +2,13 @@ import { CheckCircle, Gift } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import peyment from "./../../../assets/peyment.png";
 import OrderSummary from "../Order Summary/OrderSummary";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import NewPopup from "../Payment Method/NewPopup";
 import SuccessOrderSummary from "../Order Summary/SuccessOrderSummary";
 
 const PaymentSuccess = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const [isPopupVisible, setIsPopupVisible] = useState(true);
   const { successData } = location.state || {};
   const [discountProduct, setDiscountProduct] = useState(null);
@@ -17,7 +18,7 @@ const PaymentSuccess = () => {
     // console.log("Success Data in useEffect:", successData);
 
     for (const orderProduct of successData?.orderProducts || []) {
-      console.log("ss", orderProduct?.product?.CheckoutDiscountProduct);
+      // console.log("ss", orderProduct?.product?.CheckoutDiscountProduct);
 
       if (!orderProduct?.product?.CheckoutDiscountProduct?.deletedAt) {
         // console.log("Product in order:", orderProduct);
@@ -28,7 +29,13 @@ const PaymentSuccess = () => {
         break;
       }
     }
-  }, []);
+    window.history.pushState(null, "", window.location.href);
+    window.onpopstate = function () {
+      navigate("/", { replace: true }); // Back dile home page e
+    };
+
+
+  }, [navigate, successData]);
   // console.log("Discount Product:", discountProduct);
 
   return (
@@ -50,7 +57,7 @@ const PaymentSuccess = () => {
           />
           {/* <CheckCircle  className="text-green-500 w-20 h-20 mb-4 animate-bounce"  /> */}
           <h2 className="text-3xl font-bold text-gray-800 mb-2">
-            Payment Successful.
+            Order Successful.
           </h2>
           <h3 className="text-2xl font-bold text-gray-800 mb-4">Thank You!</h3>
           <p className="text-gray-600 mb-8">
