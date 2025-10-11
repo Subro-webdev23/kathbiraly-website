@@ -9,34 +9,38 @@ import SuccessOrderSummary from "../Order Summary/SuccessOrderSummary";
 const PaymentSuccess = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
   const [isPopupVisible, setIsPopupVisible] = useState(true);
   const { successData } = location.state || {};
   const [discountProduct, setDiscountProduct] = useState(null);
 
-  // console.log("Success Data payment:", successData);
   useEffect(() => {
-    // console.log("Success Data in useEffect:", successData);
-
     for (const orderProduct of successData?.orderProducts || []) {
-      // console.log("ss", orderProduct?.product?.CheckoutDiscountProduct);
-
       if (!orderProduct?.product?.CheckoutDiscountProduct?.deletedAt) {
-        // console.log("Product in order:", orderProduct);
         setDiscountProduct(orderProduct?.product);
-        // console.log("data for popup", orderProduct?.product);
-
         setIsPopupVisible(true);
         break;
       }
     }
-    window.history.pushState(null, "", window.location.href);
-    window.onpopstate = function () {
-      navigate("/", { replace: true }); // Back dile home page e
+    // window.history.pushState(window.location.href);
+    window.onpopstate = () => {
+      setLoading(true);
+      navigate("/", { replace: true });
+      setLoading(false);
+
     };
+
 
 
   }, [navigate, successData]);
   // console.log("Discount Product:", discountProduct);
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-screen">
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-gray-900"></div>
+      </div>
+    );
+  }
 
   return (
     <div className=" w-full">
