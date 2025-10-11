@@ -33,7 +33,7 @@ const Shipping = () => {
           (prev) =>
             prev +
             cartProducts[cartProduct].price *
-              cartProducts[cartProduct].cartQuantity
+            cartProducts[cartProduct].cartQuantity
         );
         productIds.push({
           id: cartProducts[cartProduct].productId,
@@ -54,7 +54,7 @@ const Shipping = () => {
     if (!data.name.trim()) {
       newErrors.name = "Name is required";
     }
-    if (!/^\d{11}$/.test(data.mobile)) {
+    if (!/^(\d|[০-৯]){11}$/.test(data.mobile)) {
       newErrors.mobile = "Mobile number must be exactly 11 digits";
     }
     if (!data.address.trim()) {
