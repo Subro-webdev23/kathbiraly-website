@@ -35,6 +35,7 @@ const ProductDetails = () => {
           setSignleProduct({ ...data.data, rating: 5, reviews: 500 });
         })
         .catch((err) => {
+          setSignleProduct({rating: 5, reviews: 500 });
           console.log("Product fetch failed:", err);
         })
         .finally(() => {
