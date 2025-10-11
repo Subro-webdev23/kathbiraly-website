@@ -21,7 +21,7 @@ const NewPopup = ({ data, setIsPopupVisible, successData }) => {
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-xl max-h-[85vh] rounded-lg overflow-hidden shadow-2xl bg-transparent"
+        className="relative w-[500px] max-w-xl h-auto rounded-lg overflow-hidden shadow-2xl bg-transparent"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
