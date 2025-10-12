@@ -17,7 +17,7 @@ const OfferProduct = ({campaigns}) => {
     if(!Object.keys(campaigns).length) return;
     let prod=[];
     campaigns?.campaignProducts?.map(camProduct=>{
-      prod.push(camProduct.product)
+      if(camProduct.product) prod.push(camProduct.product)
     })
     setProducts(prod)
   }, [campaigns]);
