@@ -168,7 +168,7 @@ const CampaignForm = ({ campaigns }) => {
   };
 
   return (
-    <div className="w-full max-w-7xl bg-white rounded-3xl  p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row gap-8 md:gap-12 items-center justify-center">
+    <div className="w-full max-w-7xl mx-auto bg-white rounded-3xl  p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row gap-8 md:gap-12 items-center justify-center">
       {/* Left Section: Send Message Form */}
       <div className="w-full md:w-1/2">
         <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-gray-300 pb-2 text-center">
