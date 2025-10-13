@@ -24,25 +24,25 @@ const BannerSlider = () => {
                     id: 1,
                     image: image1,
                     alt: "Grinder Machine",
-                    link: "https://kathbiraly.com/product-details/4"
+                    link: "https://kathbiraly.com/product-details/58/Kitchen/Mini%20High%20Power%20Electric%20Grinder%20Machine"
                 },
                 {
                     id: 2,
                     image: image2,
                     alt: "Masic Brhush",
-                    link: "https://kathbiraly.com/product-details/3"
+                    link: "https://kathbiraly.com/product-details/50/Kitchen/5-in-1%20Magic%20Cleaning%20Brush%20(Electric%20Cleaning%20Brush%20for%20Kitchen%20%26%20Home)"
                 },
                 {
                     id: 3,
                     image: image1,
                     alt: "Grinder Machine",
-                    link: "https://kathbiraly.com/product-details/4"
+                    link: "https://kathbiraly.com/product-details/58/Kitchen/Mini%20High%20Power%20Electric%20Grinder%20Machine"
                 },
                 {
                     id: 4,
                     image: image2,
                     alt: "Masic Brhush",
-                    link: "https://kathbiraly.com/product-details/3"
+                    link: "https://kathbiraly.com/product-details/50/Kitchen/5-in-1%20Magic%20Cleaning%20Brush%20(Electric%20Cleaning%20Brush%20for%20Kitchen%20%26%20Home)"
                 },
             ];
             setSlides(fetchedSlides);
