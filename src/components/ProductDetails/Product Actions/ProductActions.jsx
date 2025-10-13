@@ -161,7 +161,7 @@ const ProductActions = ({ product }) => {
           />
           <button
             onClick={() => handleQuantityChange("increment")}
-            disabled={quantity >= product.quantity}
+            disabled={quantity >= product.quantity || product.campaign_id}
             className={`p-2 border-l cursor-pointer border-gray-300 text-gray-600 transition-colors 
               ${quantity >= product.quantity
                 ? "opacity-50 cursor-not-allowed"

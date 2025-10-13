@@ -75,7 +75,15 @@ const CampaignForm = ({ campaigns }) => {
 
     try {
       const response = await createCampaign(payload);
-      console.log("Server Response:", response);
+      if(!Object.keys(response.data).length) {
+        Swal.fire({
+          title: "Validation Error!",
+          text: response.message,
+          icon: "warning",
+        });
+        return;
+      }
+      // console.log("Server Response:", response);
 
       Swal.fire({
         html: `

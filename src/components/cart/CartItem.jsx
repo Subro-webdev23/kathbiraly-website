@@ -65,7 +65,7 @@ const CartItem = ({ item, onQuantityChange, onRemove }) => {
 
                         <button
                             onClick={handleIncrement}
-                            disabled={item.cartQuantity >= item.quantity}
+                            disabled={item.cartQuantity >= item.quantity || item.campaign_id}
                             className={`px-3 py-1 cursor-pointer transition-colors 
                            ${item.cartQuantity >= item.quantity
                                     ? "opacity-50 cursor-not-allowed"
