@@ -77,7 +77,7 @@ const CampaignForm = ({ campaigns }) => {
       const response = await createCampaign(payload);
       if(!Object.keys(response.data).length) {
         Swal.fire({
-          title: "Validation Error!",
+          title: "Trip and Tricks Alert!",
           text: response.message,
           icon: "warning",
         });
