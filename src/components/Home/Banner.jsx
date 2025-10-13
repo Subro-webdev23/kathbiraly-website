@@ -38,26 +38,26 @@ const Banner = () => {
       id: 1,
       image: image1,
       alt: "VISION Rice Cooker 1.8 L REL-40-06 SS Red (Double Pot)",
-      link: "https://vision.com.bd/home-appliance/rice-cooker/vision-rc-1-8-l-rel-40-06-ss-red-double-pot-en-2/"
+      link: "https://kathbiraly.com/product-details/57/Kitchen/%20Rice%20Cooker%203.0%20Liter%20REL-50-05%20SS%20(Double%20Pot)"
 
     },
     {
       id: 2,
       image: image2,
       alt: "Mini High Power Electric Grinder Machine",
-      link: "https://kathbiraly.com/product-details/3"
+      link: "https://kathbiraly.com/product-details/58/Kitchen/Mini%20High%20Power%20Electric%20Grinder%20Machine"
     },
     {
       id: 3,
       image: image3,
       alt: "5in1 Magic Brush",
-      link: "https://kathbiraly.com/product-details/4"
+      link: "https://kathbiraly.com/product-details/50/Kitchen/5-in-1%20Magic%20Cleaning%20Brush%20(Electric%20Cleaning%20Brush%20for%20Kitchen%20%26%20Home)"
     },
     {
       id: 4,
       image: image4,
       alt: "Vision Electric Kettle",
-      link: "https://vision.com.bd/home-appliance/electric-kettle/vision-electric-kettle-1-8-liter-vis-ek-018-glass"
+      link: "https://kathbiraly.com/product-details/48/Kitchen/Electric%20Kettle%201.8%20Liter%20VIS-EK-018%20(Glass)"
     },
 
   ];
